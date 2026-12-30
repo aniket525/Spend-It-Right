@@ -1,0 +1,210 @@
+{
+  "assessment_type": "read_only",
+  "final_test_used_for_selection": false,
+  "dataset_integrity": {
+    "total_creators": 300,
+    "unique_creator_ids": 300,
+    "total_videos": 12000,
+    "unique_video_ids": 12000,
+    "duplicate_video_ids": 0,
+    "date_min_utc": "2017-12-09 15:21:22+00:00",
+    "date_max_utc": "2026-12-26 15:30:37+00:00",
+    "posts_per_creator": {
+      "min": 40,
+      "median": 40,
+      "mean": 40,
+      "max": 40
+    },
+    "creator_span_days": {
+      "min": 0.1,
+      "p25": 39.0,
+      "median": 93.1,
+      "mean": 261.9,
+      "p75": 274.0,
+      "p90": 743.5,
+      "max": 2728.8
+    },
+    "creators_at_least_days": {
+      "30": 237,
+      "40": 224,
+      "60": 184,
+      "100": 145,
+      "180": 101,
+      "365": 64,
+      "540": 46
+    },
+    "creators_at_least_usable_posts": {
+      "10": 300,
+      "20": 300,
+      "30": 300,
+      "40": 300,
+      "60": 0,
+      "100": 0,
+      "200": 0
+    },
+    "missing_creator_metadata": {
+      "channel_url": 64,
+      "available_video_count": 139,
+      "collected_at": 64,
+      "channel_title": 57
+    },
+    "missing_video_metadata": {
+      "views": 0,
+      "likes": 0,
+      "comments": 51,
+      "title_clean": 0,
+      "description_clean": 2684,
+      "duration_seconds": 2,
+      "published_at": 0
+    }
+  },
+  "influencer_intel_learning_curve_tuning": {},
+  "trend_scout_bucket_coverage_2026_09_03": [
+    {
+      "bucket": "w-4..w-0",
+      "posts": 332,
+      "active_creators": 84,
+      "non_noise_topics_ge1": 48,
+      "non_noise_topics_ge5": 38
+    },
+    {
+      "bucket": "w-8..w-4",
+      "posts": 322,
+      "active_creators": 71,
+      "non_noise_topics_ge1": 49,
+      "non_noise_topics_ge5": 40
+    },
+    {
+      "bucket": "w-12..w-8",
+      "posts": 221,
+      "active_creators": 57,
+      "non_noise_topics_ge1": 46,
+      "non_noise_topics_ge5": 28
+    },
+    {
+      "bucket": "w-16..w-12",
+      "posts": 192,
+      "active_creators": 51,
+      "non_noise_topics_ge1": 46,
+      "non_noise_topics_ge5": 26
+    },
+    {
+      "bucket": "w-20..w-16",
+      "posts": 142,
+      "active_creators": 51,
+      "non_noise_topics_ge1": 44,
+      "non_noise_topics_ge5": 28
+    },
+    {
+      "bucket": "w-24..w-20",
+      "posts": 169,
+      "active_creators": 43,
+      "non_noise_topics_ge1": 44,
+      "non_noise_topics_ge5": 30
+    },
+    {
+      "bucket": "w-28..w-24",
+      "posts": 108,
+      "active_creators": 35,
+      "non_noise_topics_ge1": 39,
+      "non_noise_topics_ge5": 25
+    },
+    {
+      "bucket": "w-32..w-28",
+      "posts": 135,
+      "active_creators": 40,
+      "non_noise_topics_ge1": 43,
+      "non_noise_topics_ge5": 24
+    },
+    {
+      "bucket": "w-36..w-32",
+      "posts": 145,
+      "active_creators": 33,
+      "non_noise_topics_ge1": 41,
+      "non_noise_topics_ge5": 23
+    },
+    {
+      "bucket": "w-40..w-36",
+      "posts": 97,
+      "active_creators": 29,
+      "non_noise_topics_ge1": 40,
+      "non_noise_topics_ge5": 23
+    },
+    {
+      "bucket": "w-44..w-40",
+      "posts": 78,
+      "active_creators": 23,
+      "non_noise_topics_ge1": 36,
+      "non_noise_topics_ge5": 16
+    },
+    {
+      "bucket": "w-48..w-44",
+      "posts": 97,
+      "active_creators": 24,
+      "non_noise_topics_ge1": 36,
+      "non_noise_topics_ge5": 15
+    }
+  ],
+  "youtube_api_quota_scenarios": {
+    "A_existing_300x40": {
+      "n_creators": 300,
+      "posts_per_creator": 40,
+      "target_videos": 12000,
+      "est_videos_fetched_with_10pct_buffer": 13201,
+      "official_channel_list_units": 6,
+      "official_playlist_items_units": 300,
+      "official_videos_list_units": 265,
+      "assumed_search_discovery_units": 0,
+      "total_estimated_units": 571,
+      "days_at_10k_free_quota": 0.06
+    },
+    "B1_expanded_history_300x100": {
+      "n_creators": 300,
+      "posts_per_creator": 100,
+      "target_videos": 30000,
+      "est_videos_fetched_with_10pct_buffer": 33000,
+      "official_channel_list_units": 6,
+      "official_playlist_items_units": 600,
+      "official_videos_list_units": 660,
+      "assumed_search_discovery_units": 0,
+      "total_estimated_units": 1266,
+      "days_at_10k_free_quota": 0.13
+    },
+    "B2_expanded_history_300x200": {
+      "n_creators": 300,
+      "posts_per_creator": 200,
+      "target_videos": 60000,
+      "est_videos_fetched_with_10pct_buffer": 66000,
+      "official_channel_list_units": 6,
+      "official_playlist_items_units": 1200,
+      "official_videos_list_units": 1320,
+      "assumed_search_discovery_units": 0,
+      "total_estimated_units": 2526,
+      "days_at_10k_free_quota": 0.25
+    },
+    "C1_expanded_creators_500x100": {
+      "n_creators": 500,
+      "posts_per_creator": 100,
+      "target_videos": 50000,
+      "est_videos_fetched_with_10pct_buffer": 55001,
+      "official_channel_list_units": 10,
+      "official_playlist_items_units": 1000,
+      "official_videos_list_units": 1101,
+      "assumed_search_discovery_units": 50000,
+      "total_estimated_units": 52111,
+      "days_at_10k_free_quota": 5.21
+    },
+    "C2_expanded_creators_1000x100": {
+      "n_creators": 1000,
+      "posts_per_creator": 100,
+      "target_videos": 100000,
+      "est_videos_fetched_with_10pct_buffer": 110001,
+      "official_channel_list_units": 20,
+      "official_playlist_items_units": 2000,
+      "official_videos_list_units": 2201,
+      "assumed_search_discovery_units": 100000,
+      "total_estimated_units": 104221,
+      "days_at_10k_free_quota": 10.42
+    }
+  }
+}

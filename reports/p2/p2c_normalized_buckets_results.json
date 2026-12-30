@@ -1,0 +1,1188 @@
+{
+  "split": "tuning_only",
+  "final_test_accessed": false,
+  "tuning_dates": [
+    "2026-08-06",
+    "2026-08-13",
+    "2026-08-20",
+    "2026-08-27",
+    "2026-09-03"
+  ],
+  "causality_check_passed": true,
+  "bucket_coverage_2026_09_03": [
+    {
+      "bucket": "w-4..w-0",
+      "posts": 332,
+      "active_creators": 84
+    },
+    {
+      "bucket": "w-8..w-4",
+      "posts": 322,
+      "active_creators": 71
+    },
+    {
+      "bucket": "w-12..w-8",
+      "posts": 221,
+      "active_creators": 57
+    },
+    {
+      "bucket": "w-16..w-12",
+      "posts": 192,
+      "active_creators": 51
+    },
+    {
+      "bucket": "w-20..w-16",
+      "posts": 142,
+      "active_creators": 51
+    },
+    {
+      "bucket": "w-24..w-20",
+      "posts": 169,
+      "active_creators": 43
+    },
+    {
+      "bucket": "w-28..w-24",
+      "posts": 108,
+      "active_creators": 35
+    },
+    {
+      "bucket": "w-32..w-28",
+      "posts": 135,
+      "active_creators": 40
+    },
+    {
+      "bucket": "w-36..w-32",
+      "posts": 145,
+      "active_creators": 33
+    },
+    {
+      "bucket": "w-40..w-36",
+      "posts": 97,
+      "active_creators": 29
+    },
+    {
+      "bucket": "w-44..w-40",
+      "posts": 78,
+      "active_creators": 23
+    },
+    {
+      "bucket": "w-48..w-44",
+      "posts": 97,
+      "active_creators": 24
+    }
+  ],
+  "non_noise_results": [
+    {
+      "candidate": "prod_ExpSmooth_3b_a0.40_raw",
+      "exclude_noise": true,
+      "n_buckets": 3,
+      "alpha": 0.4,
+      "norm": "none",
+      "avg_hits_at_10": 5.0,
+      "precision_at_10": 0.5,
+      "hits_std": 1.095,
+      "hits_per_date": [
+        3,
+        5,
+        5,
+        6,
+        6
+      ],
+      "avg_mae": 0.4099,
+      "avg_spearman": 0.3253,
+      "avg_rising_pct": 26.0,
+      "avg_neutral_pct": 4.8,
+      "avg_declining_pct": 69.2,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "HistoricalAverage",
+      "exclude_noise": true,
+      "n_buckets": 0,
+      "alpha": 0.0,
+      "norm": "none",
+      "avg_hits_at_10": 4.2,
+      "precision_at_10": 0.42,
+      "hits_std": 0.748,
+      "hits_per_date": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "avg_mae": 0.8264,
+      "avg_spearman": 0.3837,
+      "avg_rising_pct": 1.1,
+      "avg_neutral_pct": 0.0,
+      "avg_declining_pct": 98.9,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "FlatBaseline_1.0",
+      "exclude_noise": true,
+      "n_buckets": 0,
+      "alpha": 0.0,
+      "norm": "none",
+      "avg_hits_at_10": 2.6,
+      "precision_at_10": 0.26,
+      "hits_std": 1.02,
+      "hits_per_date": [
+        4,
+        3,
+        1,
+        3,
+        2
+      ],
+      "avg_mae": 0.3426,
+      "avg_spearman": 0.0,
+      "avg_rising_pct": 0.0,
+      "avg_neutral_pct": 100.0,
+      "avg_declining_pct": 0.0,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.25_raw_count_ratio",
+      "exclude_noise": true,
+      "n_buckets": 6,
+      "alpha": 0.25,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 5.2,
+      "precision_at_10": 0.52,
+      "hits_std": 0.4,
+      "hits_per_date": [
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "avg_mae": 0.3692,
+      "avg_spearman": 0.425,
+      "avg_rising_pct": 37.7,
+      "avg_neutral_pct": 4.3,
+      "avg_declining_pct": 58.1,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.25_share_of_posts",
+      "exclude_noise": true,
+      "n_buckets": 6,
+      "alpha": 0.25,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 5.0,
+      "precision_at_10": 0.5,
+      "hits_std": 0.632,
+      "hits_per_date": [
+        4,
+        6,
+        5,
+        5,
+        5
+      ],
+      "avg_mae": 0.3665,
+      "avg_spearman": 0.4174,
+      "avg_rising_pct": 46.3,
+      "avg_neutral_pct": 2.6,
+      "avg_declining_pct": 51.1,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.40_raw_count_ratio",
+      "exclude_noise": true,
+      "n_buckets": 6,
+      "alpha": 0.4,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 5.0,
+      "precision_at_10": 0.5,
+      "hits_std": 0.894,
+      "hits_per_date": [
+        4,
+        6,
+        4,
+        5,
+        6
+      ],
+      "avg_mae": 0.3469,
+      "avg_spearman": 0.3804,
+      "avg_rising_pct": 37.7,
+      "avg_neutral_pct": 4.8,
+      "avg_declining_pct": 57.5,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.40_share_of_posts",
+      "exclude_noise": true,
+      "n_buckets": 6,
+      "alpha": 0.4,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 5.2,
+      "precision_at_10": 0.52,
+      "hits_std": 0.98,
+      "hits_per_date": [
+        4,
+        6,
+        4,
+        6,
+        6
+      ],
+      "avg_mae": 0.3407,
+      "avg_spearman": 0.3843,
+      "avg_rising_pct": 43.6,
+      "avg_neutral_pct": 9.1,
+      "avg_declining_pct": 47.3,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.55_raw_count_ratio",
+      "exclude_noise": true,
+      "n_buckets": 6,
+      "alpha": 0.55,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 5.2,
+      "precision_at_10": 0.52,
+      "hits_std": 1.166,
+      "hits_per_date": [
+        3,
+        6,
+        5,
+        6,
+        6
+      ],
+      "avg_mae": 0.3358,
+      "avg_spearman": 0.3479,
+      "avg_rising_pct": 35.6,
+      "avg_neutral_pct": 10.6,
+      "avg_declining_pct": 53.8,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.55_share_of_posts",
+      "exclude_noise": true,
+      "n_buckets": 6,
+      "alpha": 0.55,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 5.4,
+      "precision_at_10": 0.54,
+      "hits_std": 1.356,
+      "hits_per_date": [
+        3,
+        6,
+        5,
+        6,
+        7
+      ],
+      "avg_mae": 0.3319,
+      "avg_spearman": 0.3444,
+      "avg_rising_pct": 41.5,
+      "avg_neutral_pct": 7.4,
+      "avg_declining_pct": 51.1,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.25_raw_count_ratio",
+      "exclude_noise": true,
+      "n_buckets": 12,
+      "alpha": 0.25,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 5.4,
+      "precision_at_10": 0.54,
+      "hits_std": 1.02,
+      "hits_per_date": [
+        4,
+        5,
+        5,
+        6,
+        7
+      ],
+      "avg_mae": 0.368,
+      "avg_spearman": 0.4117,
+      "avg_rising_pct": 38.9,
+      "avg_neutral_pct": 6.4,
+      "avg_declining_pct": 54.8,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.25_share_of_posts",
+      "exclude_noise": true,
+      "n_buckets": 12,
+      "alpha": 0.25,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 5.4,
+      "precision_at_10": 0.54,
+      "hits_std": 1.02,
+      "hits_per_date": [
+        4,
+        5,
+        5,
+        6,
+        7
+      ],
+      "avg_mae": 0.3685,
+      "avg_spearman": 0.4094,
+      "avg_rising_pct": 45.3,
+      "avg_neutral_pct": 7.4,
+      "avg_declining_pct": 47.3,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.40_raw_count_ratio",
+      "exclude_noise": true,
+      "n_buckets": 12,
+      "alpha": 0.4,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 5.4,
+      "precision_at_10": 0.54,
+      "hits_std": 1.356,
+      "hits_per_date": [
+        3,
+        6,
+        5,
+        6,
+        7
+      ],
+      "avg_mae": 0.35,
+      "avg_spearman": 0.3819,
+      "avg_rising_pct": 35.1,
+      "avg_neutral_pct": 8.5,
+      "avg_declining_pct": 56.5,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.40_share_of_posts",
+      "exclude_noise": true,
+      "n_buckets": 12,
+      "alpha": 0.4,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 5.4,
+      "precision_at_10": 0.54,
+      "hits_std": 1.2,
+      "hits_per_date": [
+        4,
+        6,
+        4,
+        6,
+        7
+      ],
+      "avg_mae": 0.3439,
+      "avg_spearman": 0.3757,
+      "avg_rising_pct": 43.7,
+      "avg_neutral_pct": 8.0,
+      "avg_declining_pct": 48.4,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.55_raw_count_ratio",
+      "exclude_noise": true,
+      "n_buckets": 12,
+      "alpha": 0.55,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 5.2,
+      "precision_at_10": 0.52,
+      "hits_std": 1.166,
+      "hits_per_date": [
+        3,
+        6,
+        5,
+        6,
+        6
+      ],
+      "avg_mae": 0.3367,
+      "avg_spearman": 0.3377,
+      "avg_rising_pct": 36.1,
+      "avg_neutral_pct": 8.0,
+      "avg_declining_pct": 55.9,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.55_share_of_posts",
+      "exclude_noise": true,
+      "n_buckets": 12,
+      "alpha": 0.55,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 5.4,
+      "precision_at_10": 0.54,
+      "hits_std": 1.356,
+      "hits_per_date": [
+        3,
+        6,
+        5,
+        6,
+        7
+      ],
+      "avg_mae": 0.3328,
+      "avg_spearman": 0.3459,
+      "avg_rising_pct": 41.0,
+      "avg_neutral_pct": 8.0,
+      "avg_declining_pct": 51.1,
+      "valid_topics_per_date": [
+        36,
+        38,
+        38,
+        38,
+        38
+      ],
+      "excluded_topics_per_date": [
+        29,
+        27,
+        27,
+        27,
+        27
+      ],
+      "meets_all_targets": true
+    }
+  ],
+  "all_65_topics_results": [
+    {
+      "candidate": "prod_ExpSmooth_3b_a0.40_raw",
+      "exclude_noise": false,
+      "n_buckets": 3,
+      "alpha": 0.4,
+      "norm": "none",
+      "avg_hits_at_10": 3.8,
+      "precision_at_10": 0.38,
+      "hits_std": 0.4,
+      "hits_per_date": [
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "avg_mae": 0.4311,
+      "avg_spearman": 0.3933,
+      "avg_rising_pct": 22.8,
+      "avg_neutral_pct": 3.4,
+      "avg_declining_pct": 73.8,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "HistoricalAverage",
+      "exclude_noise": false,
+      "n_buckets": 0,
+      "alpha": 0.0,
+      "norm": "none",
+      "avg_hits_at_10": 4.4,
+      "precision_at_10": 0.44,
+      "hits_std": 0.8,
+      "hits_per_date": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "avg_mae": 0.8478,
+      "avg_spearman": 0.3953,
+      "avg_rising_pct": 0.8,
+      "avg_neutral_pct": 0.0,
+      "avg_declining_pct": 99.2,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "FlatBaseline_1.0",
+      "exclude_noise": false,
+      "n_buckets": 0,
+      "alpha": 0.0,
+      "norm": "none",
+      "avg_hits_at_10": 1.8,
+      "precision_at_10": 0.18,
+      "hits_std": 1.166,
+      "hits_per_date": [
+        4,
+        1,
+        1,
+        1,
+        2
+      ],
+      "avg_mae": 0.3668,
+      "avg_spearman": 0.0,
+      "avg_rising_pct": 0.0,
+      "avg_neutral_pct": 100.0,
+      "avg_declining_pct": 0.0,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.25_raw_count_ratio",
+      "exclude_noise": false,
+      "n_buckets": 6,
+      "alpha": 0.25,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 3.4,
+      "precision_at_10": 0.34,
+      "hits_std": 1.2,
+      "hits_per_date": [
+        4,
+        2,
+        2,
+        4,
+        5
+      ],
+      "avg_mae": 0.3974,
+      "avg_spearman": 0.3726,
+      "avg_rising_pct": 40.2,
+      "avg_neutral_pct": 4.9,
+      "avg_declining_pct": 54.8,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.25_share_of_posts",
+      "exclude_noise": false,
+      "n_buckets": 6,
+      "alpha": 0.25,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 3.6,
+      "precision_at_10": 0.36,
+      "hits_std": 1.02,
+      "hits_per_date": [
+        4,
+        2,
+        3,
+        4,
+        5
+      ],
+      "avg_mae": 0.404,
+      "avg_spearman": 0.3582,
+      "avg_rising_pct": 51.7,
+      "avg_neutral_pct": 3.0,
+      "avg_declining_pct": 45.2,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.40_raw_count_ratio",
+      "exclude_noise": false,
+      "n_buckets": 6,
+      "alpha": 0.4,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 3.8,
+      "precision_at_10": 0.38,
+      "hits_std": 0.748,
+      "hits_per_date": [
+        4,
+        3,
+        4,
+        3,
+        5
+      ],
+      "avg_mae": 0.3563,
+      "avg_spearman": 0.3712,
+      "avg_rising_pct": 38.3,
+      "avg_neutral_pct": 5.7,
+      "avg_declining_pct": 56.0,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.40_share_of_posts",
+      "exclude_noise": false,
+      "n_buckets": 6,
+      "alpha": 0.4,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 3.6,
+      "precision_at_10": 0.36,
+      "hits_std": 0.8,
+      "hits_per_date": [
+        3,
+        3,
+        3,
+        4,
+        5
+      ],
+      "avg_mae": 0.3513,
+      "avg_spearman": 0.3713,
+      "avg_rising_pct": 45.6,
+      "avg_neutral_pct": 10.7,
+      "avg_declining_pct": 43.7,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.55_raw_count_ratio",
+      "exclude_noise": false,
+      "n_buckets": 6,
+      "alpha": 0.55,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 3.8,
+      "precision_at_10": 0.38,
+      "hits_std": 0.4,
+      "hits_per_date": [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "avg_mae": 0.3498,
+      "avg_spearman": 0.3834,
+      "avg_rising_pct": 35.3,
+      "avg_neutral_pct": 12.2,
+      "avg_declining_pct": 52.5,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_6b_a0.55_share_of_posts",
+      "exclude_noise": false,
+      "n_buckets": 6,
+      "alpha": 0.55,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 3.8,
+      "precision_at_10": 0.38,
+      "hits_std": 0.4,
+      "hits_per_date": [
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "avg_mae": 0.3467,
+      "avg_spearman": 0.3737,
+      "avg_rising_pct": 41.5,
+      "avg_neutral_pct": 9.1,
+      "avg_declining_pct": 49.4,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.25_raw_count_ratio",
+      "exclude_noise": false,
+      "n_buckets": 12,
+      "alpha": 0.25,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 4.0,
+      "precision_at_10": 0.4,
+      "hits_std": 0.894,
+      "hits_per_date": [
+        3,
+        3,
+        4,
+        5,
+        5
+      ],
+      "avg_mae": 0.3881,
+      "avg_spearman": 0.3905,
+      "avg_rising_pct": 41.4,
+      "avg_neutral_pct": 5.7,
+      "avg_declining_pct": 52.9,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.25_share_of_posts",
+      "exclude_noise": false,
+      "n_buckets": 12,
+      "alpha": 0.25,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 4.0,
+      "precision_at_10": 0.4,
+      "hits_std": 0.894,
+      "hits_per_date": [
+        3,
+        3,
+        4,
+        5,
+        5
+      ],
+      "avg_mae": 0.3914,
+      "avg_spearman": 0.3886,
+      "avg_rising_pct": 49.5,
+      "avg_neutral_pct": 6.8,
+      "avg_declining_pct": 43.7,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.40_raw_count_ratio",
+      "exclude_noise": false,
+      "n_buckets": 12,
+      "alpha": 0.4,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 4.0,
+      "precision_at_10": 0.4,
+      "hits_std": 0.632,
+      "hits_per_date": [
+        4,
+        3,
+        4,
+        4,
+        5
+      ],
+      "avg_mae": 0.3596,
+      "avg_spearman": 0.3842,
+      "avg_rising_pct": 36.5,
+      "avg_neutral_pct": 9.1,
+      "avg_declining_pct": 54.4,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.40_share_of_posts",
+      "exclude_noise": false,
+      "n_buckets": 12,
+      "alpha": 0.4,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 3.8,
+      "precision_at_10": 0.38,
+      "hits_std": 0.748,
+      "hits_per_date": [
+        4,
+        3,
+        3,
+        4,
+        5
+      ],
+      "avg_mae": 0.3536,
+      "avg_spearman": 0.3801,
+      "avg_rising_pct": 47.2,
+      "avg_neutral_pct": 8.4,
+      "avg_declining_pct": 44.4,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.55_raw_count_ratio",
+      "exclude_noise": false,
+      "n_buckets": 12,
+      "alpha": 0.55,
+      "norm": "raw_count_ratio",
+      "avg_hits_at_10": 4.0,
+      "precision_at_10": 0.4,
+      "hits_std": 0.632,
+      "hits_per_date": [
+        4,
+        4,
+        4,
+        3,
+        5
+      ],
+      "avg_mae": 0.3511,
+      "avg_spearman": 0.3781,
+      "avg_rising_pct": 35.3,
+      "avg_neutral_pct": 10.3,
+      "avg_declining_pct": 54.4,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    },
+    {
+      "candidate": "ExpSmooth_12b_a0.55_share_of_posts",
+      "exclude_noise": false,
+      "n_buckets": 12,
+      "alpha": 0.55,
+      "norm": "share_of_posts",
+      "avg_hits_at_10": 4.0,
+      "precision_at_10": 0.4,
+      "hits_std": 0.632,
+      "hits_per_date": [
+        4,
+        4,
+        4,
+        3,
+        5
+      ],
+      "avg_mae": 0.3476,
+      "avg_spearman": 0.3787,
+      "avg_rising_pct": 41.1,
+      "avg_neutral_pct": 9.8,
+      "avg_declining_pct": 49.1,
+      "valid_topics_per_date": [
+        51,
+        53,
+        53,
+        53,
+        53
+      ],
+      "excluded_topics_per_date": [
+        14,
+        12,
+        12,
+        12,
+        12
+      ],
+      "meets_all_targets": false
+    }
+  ]
+}

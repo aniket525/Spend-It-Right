@@ -1,0 +1,143 @@
+{
+  "split": "tuning_only",
+  "final_test_accessed": false,
+  "campaign_auditor_p2_enabled": false,
+  "tuning_dates": [
+    "2026-08-06",
+    "2026-08-13",
+    "2026-08-20",
+    "2026-08-27",
+    "2026-09-03"
+  ],
+  "budget_per_date_inr": 1000000.0,
+  "summary": {
+    "most_followed": {
+      "realized_28d_views": 51132378,
+      "expected_views": 44883520,
+      "calibration_ratio": 1.139,
+      "budget_util_pct": 97.04,
+      "total_creators": 46,
+      "total_posts": 99,
+      "avg_top2_view_share_pct": 96.1,
+      "avg_top5_view_share_pct": 99.87,
+      "avg_spend_hhi": 0.2227,
+      "avg_view_hhi": 0.7208,
+      "avg_spend_gini": 0.4942,
+      "avg_view_gini": 0.842,
+      "constraint_errors": 0
+    },
+    "planner_baseline": {
+      "realized_28d_views": 53595231,
+      "expected_views": 55077723,
+      "calibration_ratio": 0.973,
+      "budget_util_pct": 96.16,
+      "total_creators": 42,
+      "total_posts": 100,
+      "avg_top2_view_share_pct": 92.31,
+      "avg_top5_view_share_pct": 99.86,
+      "avg_spend_hhi": 0.2275,
+      "avg_view_hhi": 0.5488,
+      "avg_spend_gini": 0.4638,
+      "avg_view_gini": 0.7869,
+      "constraint_errors": 0
+    },
+    "max_views__full": {
+      "realized_28d_views": 53599442,
+      "expected_views": 53558705,
+      "calibration_ratio": 1.001,
+      "budget_util_pct": 95.6,
+      "total_creators": 42,
+      "total_posts": 100,
+      "avg_top2_view_share_pct": 98.99,
+      "avg_top5_view_share_pct": 99.89,
+      "avg_spend_hhi": 0.23,
+      "avg_view_hhi": 0.6513,
+      "avg_spend_gini": 0.4686,
+      "avg_view_gini": 0.8165,
+      "constraint_errors": 0
+    },
+    "risk_adjusted_portfolio__full": {
+      "realized_28d_views": 53599442,
+      "expected_views": 53558705,
+      "calibration_ratio": 1.001,
+      "budget_util_pct": 95.6,
+      "total_creators": 42,
+      "total_posts": 100,
+      "avg_top2_view_share_pct": 98.99,
+      "avg_top5_view_share_pct": 99.89,
+      "avg_spend_hhi": 0.23,
+      "avg_view_hhi": 0.6513,
+      "avg_spend_gini": 0.4686,
+      "avg_view_gini": 0.8165,
+      "constraint_errors": 0
+    },
+    "engagement_weighted_reach__full": {
+      "realized_28d_views": 53595231,
+      "expected_views": 53558786,
+      "calibration_ratio": 1.001,
+      "budget_util_pct": 95.68,
+      "total_creators": 42,
+      "total_posts": 98,
+      "avg_top2_view_share_pct": 98.99,
+      "avg_top5_view_share_pct": 99.89,
+      "avg_spend_hhi": 0.2297,
+      "avg_view_hhi": 0.6513,
+      "avg_spend_gini": 0.4685,
+      "avg_view_gini": 0.8165,
+      "constraint_errors": 0
+    }
+  },
+  "ablation_sensitivity": {
+    "max_views": {
+      "no_trend_scout": {
+        "realized_delta": 0,
+        "util_delta": 748970,
+        "dates_with_different_allocation": 0
+      },
+      "no_influencer_intel": {
+        "realized_delta": -4211,
+        "util_delta": -1144450,
+        "dates_with_different_allocation": 1
+      },
+      "no_campaign_auditor": {
+        "realized_delta": -7814,
+        "util_delta": 2074330,
+        "dates_with_different_allocation": 3
+      }
+    },
+    "risk_adjusted_portfolio": {
+      "no_trend_scout": {
+        "realized_delta": 0,
+        "util_delta": 367751,
+        "dates_with_different_allocation": 0
+      },
+      "no_influencer_intel": {
+        "realized_delta": -4211,
+        "util_delta": 6319784,
+        "dates_with_different_allocation": 1
+      },
+      "no_campaign_auditor": {
+        "realized_delta": -7814,
+        "util_delta": 1000076,
+        "dates_with_different_allocation": 3
+      }
+    },
+    "engagement_weighted_reach": {
+      "no_trend_scout": {
+        "realized_delta": 0,
+        "util_delta": 963475,
+        "dates_with_different_allocation": 0
+      },
+      "no_influencer_intel": {
+        "realized_delta": 0,
+        "util_delta": -2153885,
+        "dates_with_different_allocation": 0
+      },
+      "no_campaign_auditor": {
+        "realized_delta": -3603,
+        "util_delta": 2588411,
+        "dates_with_different_allocation": 3
+      }
+    }
+  }
+}

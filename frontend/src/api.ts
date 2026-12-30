@@ -9,6 +9,48 @@ export function setToken(token: string | null) {
   else localStorage.removeItem("sir_token");
 }
 
+export function formatApiError(payload: any, status?: number): string {
+  const fallback = status ? `Request failed (${status}).` : "An unexpected error occurred.";
+  if (!payload) return fallback;
+  if (typeof payload === "string") return payload === "[object Object]" ? fallback : payload;
+
+  const detail = payload.detail ?? payload.message ?? payload.error ?? payload;
+  if (typeof detail === "string") {
+    const trimmed = detail.trim();
+    return trimmed && trimmed !== "[object Object]" ? trimmed : fallback;
+  }
+
+  if (Array.isArray(detail)) {
+    const parts = detail
+      .map((item) => {
+        if (typeof item === "string") return item.trim();
+        if (item && typeof item === "object") {
+          const loc = Array.isArray(item.loc)
+            ? item.loc.filter((p: any) => p !== "body").join(".")
+            : "";
+          const msg = typeof item.msg === "string" ? item.msg : JSON.stringify(item);
+          return loc ? `${loc}: ${msg}` : msg;
+        }
+        return String(item);
+      })
+      .filter(Boolean);
+    return parts.length > 0 ? parts.join("; ") : fallback;
+  }
+
+  if (typeof detail === "object") {
+    const nested = detail.message ?? detail.reason ?? detail.detail ?? detail.error;
+    if (typeof nested === "string" && nested.trim()) return nested.trim();
+    try {
+      const s = JSON.stringify(detail);
+      return s && s !== "{}" ? s : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  return fallback;
+}
+
 async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
@@ -19,7 +61,7 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
   const resp = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!resp.ok) {
     const err = await resp.json().catch(() => ({ detail: resp.statusText }));
-    throw new Error(err.detail || `Request failed (${resp.status})`);
+    throw new Error(formatApiError(err, resp.status));
   }
   const ct = resp.headers.get("content-type") || "";
   if (ct.includes("text/markdown") || ct.includes("text/plain")) {

@@ -1,6 +1,16 @@
 {
-  "selected_model": "HistoricalAverage",
+  "selected_model": "ExpSmoothing",
+  "previous_selected_model": "HistoricalAverage",
+  "selection_rationale": "P1-D tuning evaluation (2026-08-06 to 2026-09-03, no final_test access): ExpSmoothing(alpha=0.4) cut growth MAE by 49.2% (0.8478 -> 0.4311) on all 65 frozen topics and eliminated 99.2% declining recency bias (0.8% -> 23.5% rising). Excluding 15 boilerplate historical_term topics, hits@10 improved from 4.20 to 5.00 and MAE dropped 50.4% (0.8264 -> 0.4099).",
   "exp_smoothing_alpha": 0.4,
+  "p2_share_of_posts_config": {
+    "feature_flag": "TREND_SCOUT_P2_ENABLED",
+    "default_enabled": false,
+    "n_buckets": 6,
+    "alpha": 0.55,
+    "normalization": "share_of_posts",
+    "rationale": "P2-C robustness audit (tuning only, no final_test): ExpSmooth_6b_a0.55_share_of_posts beat prod on MAE at all 5/5 chronological cutoffs (non-noise 0.3319 vs 0.4099; 95% bootstrap CI [+0.0506, +0.1030]; all-65 0.3467 vs 0.4311; CI [+0.0625, +0.1054])."
+  },
   "moving_average_weights": {
     "prev_4w": 0.65,
     "prev_8w_half": 0.35

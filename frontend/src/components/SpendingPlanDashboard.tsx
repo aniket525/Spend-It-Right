@@ -487,7 +487,22 @@ export const SpendingPlanDashboard: React.FC<SpendingPlanDashboardProps> = ({
                 </div>
               );
             })()}
-            <p><strong className="text-slate-800">Campaign Auditor:</strong> Pre-filtered {plan.agent_insights.campaign_auditor?.pre_rejected_count || 0} ineligible/low-trust candidates.</p>
+            {(() => {
+              const ca = plan.agent_insights.campaign_auditor;
+              if (ca && typeof ca.recency_rejected_count === "number") {
+                return (
+                  <p>
+                    <strong className="text-slate-800">Eligibility &amp; Audit Funnel:</strong>{" "}
+                    Recency (&lt;3 in 28d): {ca.recency_rejected_count} • History (&lt;10 posts): {ca.history_rejected_count ?? 0} • Topic mismatch: {ca.topic_rejected_count ?? 0} • Campaign Auditor (trust/avoid): {ca.auditor_rejected_count ?? 0} • Final eligible: {ca.final_eligible_count ?? plan.selected_creators.length}.
+                  </p>
+                );
+              }
+              return (
+                <p>
+                  <strong className="text-slate-800">Pre-Filter &amp; Audit:</strong> Excluded {ca?.pre_rejected_count || 0} ineligible or low-trust candidates across eligibility and audit checks.
+                </p>
+              );
+            })()}
             {plan.agent_insights.disagreements_and_resolutions?.map((d, i) => (
               <div key={i} className="rounded-lg bg-amber-50/70 p-2.5 text-amber-900">{d}</div>
             ))}

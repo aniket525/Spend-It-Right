@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Loader2, Sparkles } from "lucide-react";
-import { api } from "../api";
+import { api, formatApiError } from "../api";
 import { Campaign } from "../types";
 
 interface CampaignWizardProps {
@@ -108,7 +108,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
       const res = await api.updateCampaign(editingCampaign.id, buildPayload());
       if (onSavedWithoutRegen) onSavedWithoutRegen(editingCampaign.id, res.message);
     } catch (err: any) {
-      setError(err.message || "Failed to save campaign changes.");
+      setError(formatApiError(err, undefined) || "Failed to save campaign changes.");
     } finally {
       setRunning(false);
     }
@@ -133,7 +133,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
       setStatusMsg(null);
       onPlanGenerated(targetId);
     } catch (err: any) {
-      setError(err.message || "Failed to generate campaign plan.");
+      setError(formatApiError(err, undefined) || "Failed to generate campaign plan.");
       setStatusMsg(null);
     } finally {
       setRunning(false);

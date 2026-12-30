@@ -23,6 +23,8 @@ RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
 RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "dev-webhook-secret")
 DEFAULT_PREDICTION_DATE = os.getenv("DEFAULT_PREDICTION_DATE", "2026-10-01T00:00:00Z")
 INFLUENCER_INTEL_V2_ENABLED = os.getenv("INFLUENCER_INTEL_V2_ENABLED", "false").lower() == "true"
+CAMPAIGN_AUDITOR_P2_ENABLED = os.getenv("CAMPAIGN_AUDITOR_P2_ENABLED", "false").lower() == "true"
+TREND_SCOUT_P2_ENABLED = os.getenv("TREND_SCOUT_P2_ENABLED", "false").lower() == "true"
 LLM_PROVIDER_DEFAULT = os.getenv("LLM_PROVIDER", "gemini" if os.getenv("GEMINI_API_KEY") else "mock")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
 GST_RATE = float(os.getenv("GST_RATE", "0.18"))

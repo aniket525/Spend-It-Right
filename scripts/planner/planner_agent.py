@@ -17,7 +17,7 @@ from trend_scout_agent import TrendScoutAgent
 from topic_mapper import load_frozen_topics, build_topic_hit_matrix
 from campaign_auditor_agent import CampaignAuditorAgent
 from rate_card import get_rate_card_price
-from eligibility import filter_eligible_creators
+from eligibility import filter_eligible_creators, match_brief_topics
 from optimizer import solve_budget_allocation
 from baselines import run_most_followed_baseline, run_planner_baseline
 
@@ -55,6 +55,9 @@ class PlannerAgent:
         use_influencer_intel: bool = True,
         use_trend_scout: bool = True,
         use_campaign_auditor: bool = True,
+        max_creators: int | None = None,
+        max_posts_per_creator: int | None = None,
+        min_trust_score: float | None = None,
     ) -> dict:
         # 1. Input validation
         if not isinstance(campaign_brief, dict) or not campaign_brief.get("topics"):
@@ -66,6 +69,35 @@ class PlannerAgent:
         pred_dt = pd.to_datetime(prediction_date, utc=True, errors="coerce")
         if pd.isna(pred_dt):
             raise ValueError(f"Invalid prediction_date: {prediction_date!r}")
+
+        c_cfg = self.config["constraints"]
+        min_creators_cfg = int(c_cfg["min_creators"])
+        cfg_max_posts = int(c_cfg["max_posts_per_creator"])
+
+        # Validate user-provided limits strictly (never silently ignore invalid values)
+        if max_posts_per_creator is None:
+            effective_max_posts = cfg_max_posts
+        elif isinstance(max_posts_per_creator, bool) or not isinstance(max_posts_per_creator, int) or not (1 <= max_posts_per_creator <= cfg_max_posts):
+            raise ValueError(f"Invalid max_posts_per_creator: {max_posts_per_creator!r} must be an integer in [1, {cfg_max_posts}].")
+        else:
+            effective_max_posts = max_posts_per_creator
+
+        if max_creators is not None:
+            if isinstance(max_creators, bool) or not isinstance(max_creators, int) or max_creators < min_creators_cfg:
+                raise ValueError(f"Invalid max_creators: {max_creators!r} must be an integer >= min_creators ({min_creators_cfg}).")
+        effective_max_creators = max_creators
+
+        if min_trust_score is not None:
+            if isinstance(min_trust_score, bool):
+                raise ValueError(f"Invalid min_trust_score: {min_trust_score!r} must be numeric in [0, 100].")
+            try:
+                user_min_trust = float(min_trust_score)
+            except (TypeError, ValueError):
+                raise ValueError(f"Invalid min_trust_score: {min_trust_score!r} must be numeric in [0, 100].")
+            if not np.isfinite(user_min_trust) or user_min_trust < 0.0 or user_min_trust > 100.0:
+                raise ValueError(f"Invalid min_trust_score: {min_trust_score!r} must be finite and in [0, 100].")
+        else:
+            user_min_trust = None
 
         brief = dict(campaign_brief)
         if restrictions:
@@ -103,10 +135,16 @@ class PlannerAgent:
 
         candidates = []
         rejected = list(pre_rejected)
+        recency_rejected_count = sum(1 for r in pre_rejected if r.get("stage") == "recency")
+        history_rejected_count = sum(1 for r in pre_rejected if r.get("stage") == "history")
+        topic_rejected_count = sum(1 for r in pre_rejected if r.get("stage") == "topic")
+        auditor_rejected_count = 0
         params = self.config["objective_parameters"]
         lam = float(params["risk_aversion_lambda"])
         alpha = float(params["trend_boost_alpha"])
         low_trust_thresh = float(params["low_trust_threshold"])
+        effective_min_trust = max(low_trust_thresh, user_min_trust) if user_min_trust is not None else low_trust_thresh
+        rejected_by_trust = 0
 
         brief_topics = [str(t).strip().lower() for t in brief.get("topics", [])]
         sample_title = " ".join(brief_topics) if brief_topics else "campaign post"
@@ -207,16 +245,34 @@ class PlannerAgent:
                     trust_cat = audit_res["trust_assessment"]["trust_category"]
                     anomalies = audit_res["trust_assessment"]["anomalies_detected"]
                     suitable = bool(audit_res["campaign_suitability"]["is_suitable"])
+                    avoid_hits = list(audit_res["campaign_suitability"].get("avoid_hits", []))
                 except Exception as exc:
                     agent_failures.append(f"CampaignAuditor failed for {cname}: {exc}")
-                    rejected.append({"channel_id": cid, "creator_name": cname, "reason": f"CampaignAuditor failure: {exc}"})
+                    auditor_rejected_count += 1
+                    rejected.append({"channel_id": cid, "creator_name": cname, "stage": "auditor", "reason": f"CampaignAuditor failure: {exc}"})
                     continue
 
-                if not suitable:
-                    rejected.append({"channel_id": cid, "creator_name": cname, "reason": f"CampaignAuditor unsuitable: {audit_res['campaign_suitability']['reasons']}"})
+                # Preserve avoid-term exclusions strictly; allow category-relevant multi-word matches
+                # already verified by eligibility.match_brief_topics() so the auditor doesn't double-reject them.
+                has_elig_topic_match = bool(crow.get("topic_match_types"))
+                if not suitable and (avoid_hits or not has_elig_topic_match):
+                    auditor_rejected_count += 1
+                    rejected.append({"channel_id": cid, "creator_name": cname, "stage": "auditor", "reason": f"CampaignAuditor unsuitable: {audit_res['campaign_suitability']['reasons']}"})
                     continue
-                if trust_score < low_trust_thresh:
-                    rejected.append({"channel_id": cid, "creator_name": cname, "reason": f"Low trust score ({trust_score:.1f} < {low_trust_thresh}): {anomalies}"})
+                n_anoms = 0 if anomalies == ["None"] else len(anomalies)
+                # Always hard-enforce an explicit user-provided min_trust_score (P0-3 contract).
+                if user_min_trust is not None and trust_score < effective_min_trust:
+                    rejected_by_trust += 1
+                    auditor_rejected_count += 1
+                    rejected.append({"channel_id": cid, "creator_name": cname, "stage": "auditor", "reason": f"Low trust score ({trust_score:.1f} < {effective_min_trust:.1f}): {anomalies}"})
+                    continue
+                # Under the default auditor threshold, hard-reject multi-signal compromised creators,
+                # while allowing single-signal borderline creators (e.g., organic viral surge or hiatus)
+                # to enter MILP heavily penalized by trust_factor = trust_score / 100.
+                if user_min_trust is None and trust_score < low_trust_thresh and n_anoms >= 2:
+                    rejected_by_trust += 1
+                    auditor_rejected_count += 1
+                    rejected.append({"channel_id": cid, "creator_name": cname, "stage": "auditor", "reason": f"Multi-signal low trust ({trust_score:.1f} < {low_trust_thresh:.1f}, {n_anoms} signals): {anomalies}"})
                     continue
                 trust_factor = trust_score / 100.0
             else:
@@ -263,8 +319,8 @@ class PlannerAgent:
 
             downside = max(0.0, exp_views - low_views)
             risk_adj_views = max(0.0, exp_views - lam * downside)
-            # Log-scale concave reach utility places Influencer Intel, Trend Scout, and Trust on compatible scales
-            utility_per_post = float(np.log1p(risk_adj_views) * trend_boost * trust_factor)
+            # Linear expected-value reach aligns the additive MILP objective with total campaign views across rate-card tiers
+            utility_per_post = float(risk_adj_views * trend_boost * trust_factor)
 
             candidates.append({
                 "channel_id": cid,
@@ -301,15 +357,28 @@ class PlannerAgent:
             })
 
         # 5. Solve exact MILP
-        c_cfg = self.config["constraints"]
         opt_res = solve_budget_allocation(
             candidates,
             budget=float(total_budget),
-            min_creators=int(c_cfg["min_creators"]),
+            min_creators=min_creators_cfg,
             max_million_creators=int(c_cfg["max_million_plus_creators"]),
-            max_posts_per_creator=int(c_cfg["max_posts_per_creator"]),
+            max_posts_per_creator=effective_max_posts,
             max_budget_share=float(c_cfg["max_budget_share_per_creator"]),
+            max_creators=effective_max_creators,
         )
+        status_reason = opt_res["reason"]
+        if not opt_res["feasible"] and rejected_by_trust > 0:
+            if len(candidates) < min_creators_cfg:
+                status_reason = (
+                    f"Only {len(candidates)} eligible candidates remained after filtering "
+                    f"({rejected_by_trust} creator(s) excluded for trust_score < {effective_min_trust:.1f}); "
+                    f"at least {min_creators_cfg} creators are required."
+                )
+            else:
+                status_reason = (
+                    f"Infeasible after trust filtering ({rejected_by_trust} creator(s) excluded for "
+                    f"trust_score < {effective_min_trust:.1f}; {len(candidates)} remained): {opt_res['reason']}"
+                )
 
         selected_cids = {a["channel_id"] for a in opt_res.get("allocations", [])}
         strongest_rejected = sorted(
@@ -318,18 +387,34 @@ class PlannerAgent:
             reverse=True,
         )[:5]
 
+        applied_limits = {
+            "min_creators": min_creators_cfg,
+            "max_creators": effective_max_creators,
+            "max_posts_per_creator": effective_max_posts,
+            "min_trust_score": user_min_trust,
+            "effective_min_trust_score": effective_min_trust if use_campaign_auditor else None,
+            "max_million_plus_creators": int(c_cfg["max_million_plus_creators"]),
+            "max_budget_share_per_creator": float(c_cfg["max_budget_share_per_creator"]),
+        }
+
         total_spent = sum(a["total_cost"] for a in opt_res.get("allocations", []))
         return {
             "feasible": opt_res["feasible"],
-            "status_reason": opt_res["reason"],
+            "status_reason": status_reason,
             "prediction_date": pred_dt.isoformat(),
             "total_budget": float(total_budget),
             "total_expenditure": float(total_spent),
             "remaining_budget": float(total_budget - total_spent),
             "eligible_candidates_count": len(candidates),
+            "applied_limits": applied_limits,
             "selected_creators": opt_res.get("allocations", []),
             "strongest_rejected_candidates": strongest_rejected,
             "pre_rejected_count": len(rejected),
+            "recency_rejected_count": recency_rejected_count,
+            "history_rejected_count": history_rejected_count,
+            "topic_rejected_count": topic_rejected_count,
+            "auditor_rejected_count": auditor_rejected_count,
+            "final_eligible_count": len(candidates),
             "sample_rejected_reasons": rejected[:5],
             "agent_failures": agent_failures,
             "uncertainties_and_change_triggers": [

@@ -1,0 +1,5572 @@
+{
+  "split": "training_to_tuning_only",
+  "final_test_accessed": false,
+  "train_n": 3471,
+  "tune_n": 757,
+  "labels": [
+    "Beauty",
+    "Education",
+    "Entertainment",
+    "Finance",
+    "Fitness",
+    "Food",
+    "Gaming",
+    "Lifestyle",
+    "News",
+    "Sports",
+    "Technology",
+    "Travel"
+  ],
+  "protected_floors": {
+    "Education": 0.9,
+    "Fitness": 0.87,
+    "Gaming": 0.85
+  },
+  "full_coverage_results": [
+    {
+      "name": "01_p1_balanced_unigram",
+      "accuracy": 0.753,
+      "macro_precision": 0.7701,
+      "macro_recall": 0.7553,
+      "macro_f1": 0.7443,
+      "focus_precision": {
+        "Beauty": 0.3805,
+        "Lifestyle": 0.3571,
+        "Entertainment": 0.5738
+      },
+      "protected_recall": {
+        "Education": 0.9121,
+        "Fitness": 0.8913,
+        "Gaming": 0.7934
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.3805,
+          "recall": 0.86,
+          "f1": 0.5276,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.9326,
+          "recall": 0.9121,
+          "f1": 0.9222,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.5738,
+          "recall": 0.625,
+          "f1": 0.5983,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.8846,
+          "recall": 0.5476,
+          "f1": 0.6765,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.8817,
+          "recall": 0.8913,
+          "f1": 0.8865,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.64,
+          "recall": 0.8421,
+          "f1": 0.7273,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9697,
+          "recall": 0.7934,
+          "f1": 0.8727,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.3571,
+          "recall": 0.5556,
+          "f1": 0.4348,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.8511,
+          "recall": 0.7547,
+          "f1": 0.8,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.8194,
+          "recall": 0.6146,
+          "f1": 0.7024,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.9508,
+          "recall": 0.6667,
+          "f1": 0.7838,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          3,
+          83,
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          35,
+          1,
+          1,
+          0,
+          0,
+          4,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          23,
+          7,
+          1,
+          0,
+          4,
+          1,
+          0,
+          2,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          1,
+          82,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          3,
+          1,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          17,
+          0,
+          0,
+          2,
+          96,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          10,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          0,
+          0,
+          3,
+          0,
+          1,
+          40,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          19,
+          6,
+          5,
+          1,
+          0,
+          3,
+          0,
+          2,
+          1,
+          0,
+          59,
+          0
+        ],
+        [
+          11,
+          0,
+          0,
+          0,
+          2,
+          6,
+          0,
+          7,
+          2,
+          0,
+          1,
+          58
+        ]
+      ]
+    },
+    {
+      "name": "02_unweighted_unigram",
+      "accuracy": 0.7477,
+      "macro_precision": 0.8032,
+      "macro_recall": 0.7378,
+      "macro_f1": 0.7458,
+      "focus_precision": {
+        "Beauty": 0.4118,
+        "Lifestyle": 0.7692,
+        "Entertainment": 0.4314
+      },
+      "protected_recall": {
+        "Education": 0.8352,
+        "Fitness": 0.8913,
+        "Gaming": 0.8017
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.4118,
+          "recall": 0.84,
+          "f1": 0.5526,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.962,
+          "recall": 0.8352,
+          "f1": 0.8941,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.4314,
+          "recall": 0.7857,
+          "f1": 0.557,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.8148,
+          "recall": 0.5238,
+          "f1": 0.6377,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.8817,
+          "recall": 0.8913,
+          "f1": 0.8865,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.8611,
+          "recall": 0.8158,
+          "f1": 0.8378,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9604,
+          "recall": 0.8017,
+          "f1": 0.8739,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.7692,
+          "recall": 0.3704,
+          "f1": 0.5,
+          "support": 27
+        },
+        "News": {
+          "precision": 1.0,
+          "recall": 0.6226,
+          "f1": 0.7674,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.65,
+          "recall": 0.6771,
+          "f1": 0.6633,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.8955,
+          "recall": 0.6897,
+          "f1": 0.7792,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          42,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          6,
+          76,
+          5,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          7,
+          0,
+          44,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          4,
+          22,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          1
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          82,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          3,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          20,
+          0,
+          0,
+          1,
+          97,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          10,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          4,
+          2,
+          0,
+          1,
+          0,
+          0,
+          33,
+          0,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          16,
+          3,
+          10,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          65,
+          0
+        ],
+        [
+          9,
+          0,
+          8,
+          0,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          6,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "03_sqrt_weight_unigram",
+      "accuracy": 0.7649,
+      "macro_precision": 0.7909,
+      "macro_recall": 0.7578,
+      "macro_f1": 0.759,
+      "focus_precision": {
+        "Beauty": 0.4037,
+        "Lifestyle": 0.52,
+        "Entertainment": 0.481
+      },
+      "protected_recall": {
+        "Education": 0.8901,
+        "Fitness": 0.9022,
+        "Gaming": 0.8099
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.4037,
+          "recall": 0.88,
+          "f1": 0.5535,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.9529,
+          "recall": 0.8901,
+          "f1": 0.9205,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.481,
+          "recall": 0.6786,
+          "f1": 0.563,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.8846,
+          "recall": 0.5476,
+          "f1": 0.6765,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.883,
+          "recall": 0.9022,
+          "f1": 0.8925,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.8158,
+          "recall": 0.8158,
+          "f1": 0.8158,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9608,
+          "recall": 0.8099,
+          "f1": 0.8789,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.52,
+          "recall": 0.4815,
+          "f1": 0.5,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.925,
+          "recall": 0.6981,
+          "f1": 0.7957,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.7386,
+          "recall": 0.6771,
+          "f1": 0.7065,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.9254,
+          "recall": 0.7126,
+          "f1": 0.8052,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          44,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          5,
+          81,
+          3,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          12,
+          0,
+          38,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          23,
+          7,
+          1,
+          0,
+          2,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          1,
+          83,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          3,
+          1,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          19,
+          0,
+          0,
+          1,
+          98,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          10,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          1,
+          37,
+          0,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          17,
+          4,
+          6,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          65,
+          0
+        ],
+        [
+          10,
+          0,
+          4,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          5,
+          62
+        ]
+      ]
+    },
+    {
+      "name": "04a_tfidf_1_2gram_min5_unweighted",
+      "accuracy": 0.7305,
+      "macro_precision": 0.7881,
+      "macro_recall": 0.7197,
+      "macro_f1": 0.7293,
+      "focus_precision": {
+        "Beauty": 0.3611,
+        "Lifestyle": 0.7692,
+        "Entertainment": 0.41
+      },
+      "protected_recall": {
+        "Education": 0.7912,
+        "Fitness": 0.913,
+        "Gaming": 0.8099
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.3611,
+          "recall": 0.78,
+          "f1": 0.4937,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.973,
+          "recall": 0.7912,
+          "f1": 0.8727,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.41,
+          "recall": 0.7321,
+          "f1": 0.5256,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.7333,
+          "recall": 0.5238,
+          "f1": 0.6111,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.875,
+          "recall": 0.913,
+          "f1": 0.8936,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.8611,
+          "recall": 0.8158,
+          "f1": 0.8378,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9608,
+          "recall": 0.8099,
+          "f1": 0.8789,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.7692,
+          "recall": 0.3704,
+          "f1": 0.5,
+          "support": 27
+        },
+        "News": {
+          "precision": 1.0,
+          "recall": 0.566,
+          "f1": 0.7229,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.6702,
+          "recall": 0.6562,
+          "f1": 0.6632,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.8429,
+          "recall": 0.6782,
+          "f1": 0.7516,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          39,
+          0,
+          4,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          8,
+          72,
+          6,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          9,
+          0,
+          41,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          4,
+          22,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          2
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          84,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          3,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          18,
+          0,
+          0,
+          1,
+          98,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          9,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          4,
+          0,
+          4,
+          4,
+          0,
+          1,
+          0,
+          0,
+          30,
+          0,
+          9,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          18,
+          2,
+          11,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          63,
+          0
+        ],
+        [
+          11,
+          0,
+          8,
+          0,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          5,
+          59
+        ]
+      ]
+    },
+    {
+      "name": "04b_tfidf_1_2gram_min5_sqrt",
+      "accuracy": 0.7398,
+      "macro_precision": 0.7791,
+      "macro_recall": 0.7362,
+      "macro_f1": 0.7383,
+      "focus_precision": {
+        "Beauty": 0.3525,
+        "Lifestyle": 0.52,
+        "Entertainment": 0.475
+      },
+      "protected_recall": {
+        "Education": 0.8462,
+        "Fitness": 0.9022,
+        "Gaming": 0.8099
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.3525,
+          "recall": 0.86,
+          "f1": 0.5,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.9506,
+          "recall": 0.8462,
+          "f1": 0.8953,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.475,
+          "recall": 0.6786,
+          "f1": 0.5588,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.88,
+          "recall": 0.5238,
+          "f1": 0.6567,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.883,
+          "recall": 0.9022,
+          "f1": 0.8925,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.775,
+          "recall": 0.8158,
+          "f1": 0.7949,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9608,
+          "recall": 0.8099,
+          "f1": 0.8789,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.52,
+          "recall": 0.4815,
+          "f1": 0.5,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.9706,
+          "recall": 0.6226,
+          "f1": 0.7586,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.725,
+          "recall": 0.6042,
+          "f1": 0.6591,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.8571,
+          "recall": 0.6897,
+          "f1": 0.7643,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          8,
+          77,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          12,
+          0,
+          38,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          22,
+          7,
+          1,
+          0,
+          2,
+          0,
+          0,
+          3,
+          2
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          83,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          3,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          18,
+          0,
+          0,
+          1,
+          98,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          9,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          4,
+          0,
+          4,
+          2,
+          0,
+          3,
+          0,
+          0,
+          33,
+          0,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          25,
+          4,
+          6,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          58,
+          0
+        ],
+        [
+          12,
+          0,
+          4,
+          0,
+          2,
+          2,
+          0,
+          2,
+          1,
+          0,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "name": "04c_tfidf_1_2gram_min5_sqrt_C2",
+      "accuracy": 0.745,
+      "macro_precision": 0.7711,
+      "macro_recall": 0.7427,
+      "macro_f1": 0.7419,
+      "focus_precision": {
+        "Beauty": 0.367,
+        "Lifestyle": 0.4828,
+        "Entertainment": 0.481
+      },
+      "protected_recall": {
+        "Education": 0.8791,
+        "Fitness": 0.9022,
+        "Gaming": 0.8099
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.367,
+          "recall": 0.8,
+          "f1": 0.5031,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.9302,
+          "recall": 0.8791,
+          "f1": 0.904,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.481,
+          "recall": 0.6786,
+          "f1": 0.563,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.8276,
+          "recall": 0.5714,
+          "f1": 0.6761,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.883,
+          "recall": 0.9022,
+          "f1": 0.8925,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.7561,
+          "recall": 0.8158,
+          "f1": 0.7848,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9515,
+          "recall": 0.8099,
+          "f1": 0.875,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.4828,
+          "recall": 0.5185,
+          "f1": 0.5,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.9714,
+          "recall": 0.6415,
+          "f1": 0.7727,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.7308,
+          "recall": 0.5938,
+          "f1": 0.6552,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.8714,
+          "recall": 0.7011,
+          "f1": 0.7771,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          7,
+          80,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          11,
+          0,
+          38,
+          1,
+          1,
+          0,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          24,
+          7,
+          1,
+          0,
+          2,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          83,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          31,
+          3,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          18,
+          0,
+          0,
+          1,
+          98,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          9,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          3,
+          2,
+          0,
+          3,
+          0,
+          0,
+          34,
+          0,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          19,
+          6,
+          7,
+          2,
+          1,
+          1,
+          2,
+          1,
+          0,
+          0,
+          57,
+          0
+        ],
+        [
+          11,
+          0,
+          4,
+          0,
+          1,
+          2,
+          0,
+          4,
+          1,
+          0,
+          3,
+          61
+        ]
+      ]
+    },
+    {
+      "name": "05a_rich_desc_hashtag_unweighted",
+      "accuracy": 0.7054,
+      "macro_precision": 0.7584,
+      "macro_recall": 0.7133,
+      "macro_f1": 0.717,
+      "focus_precision": {
+        "Beauty": 0.3551,
+        "Lifestyle": 0.75,
+        "Entertainment": 0.4819
+      },
+      "protected_recall": {
+        "Education": 0.7802,
+        "Fitness": 0.8913,
+        "Gaming": 0.7769
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.3551,
+          "recall": 0.76,
+          "f1": 0.4841,
+          "support": 50
+        },
+        "Education": {
+          "precision": 1.0,
+          "recall": 0.7802,
+          "f1": 0.8765,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.4819,
+          "recall": 0.7143,
+          "f1": 0.5755,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.6154,
+          "recall": 0.5714,
+          "f1": 0.5926,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.9425,
+          "recall": 0.8913,
+          "f1": 0.9162,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.8611,
+          "recall": 0.8158,
+          "f1": 0.8378,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9038,
+          "recall": 0.7769,
+          "f1": 0.8356,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.75,
+          "recall": 0.5556,
+          "f1": 0.6383,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.963,
+          "recall": 0.4906,
+          "f1": 0.65,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.6389,
+          "recall": 0.4792,
+          "f1": 0.5476,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.5888,
+          "recall": 0.7241,
+          "f1": 0.6495,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          38,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          5,
+          71,
+          3,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          4
+        ],
+        [
+          10,
+          0,
+          40,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          0,
+          2,
+          24,
+          2,
+          0,
+          0,
+          1,
+          1,
+          0,
+          7,
+          2
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          82,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          31,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          8,
+          0,
+          15,
+          0,
+          0,
+          1,
+          94,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          26,
+          0,
+          7,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          10,
+          3,
+          0,
+          2,
+          7,
+          0,
+          0,
+          0,
+          46,
+          14
+        ],
+        [
+          16,
+          0,
+          2,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          63
+        ]
+      ]
+    },
+    {
+      "name": "05b_rich_desc_hashtag_sqrt",
+      "accuracy": 0.7094,
+      "macro_precision": 0.7318,
+      "macro_recall": 0.7165,
+      "macro_f1": 0.7091,
+      "focus_precision": {
+        "Beauty": 0.3524,
+        "Lifestyle": 0.3409,
+        "Entertainment": 0.5312
+      },
+      "protected_recall": {
+        "Education": 0.8352,
+        "Fitness": 0.9022,
+        "Gaming": 0.7769
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.3524,
+          "recall": 0.74,
+          "f1": 0.4774,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.987,
+          "recall": 0.8352,
+          "f1": 0.9048,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.5312,
+          "recall": 0.6071,
+          "f1": 0.5667,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.6486,
+          "recall": 0.5714,
+          "f1": 0.6076,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.954,
+          "recall": 0.9022,
+          "f1": 0.9274,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.8205,
+          "recall": 0.8421,
+          "f1": 0.8312,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.94,
+          "recall": 0.7769,
+          "f1": 0.8507,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.3409,
+          "recall": 0.5556,
+          "f1": 0.4225,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.8611,
+          "recall": 0.5849,
+          "f1": 0.6966,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.7458,
+          "recall": 0.4583,
+          "f1": 0.5677,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.6,
+          "recall": 0.7241,
+          "f1": 0.6562,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          6,
+          76,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          12,
+          0,
+          34,
+          1,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          2,
+          24,
+          3,
+          0,
+          0,
+          1,
+          5,
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          0,
+          2,
+          0,
+          83,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          32,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          5,
+          0,
+          14,
+          0,
+          0,
+          1,
+          94,
+          4,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          15,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          31,
+          0,
+          4,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          15,
+          1,
+          7,
+          3,
+          0,
+          3,
+          3,
+          6,
+          0,
+          0,
+          44,
+          14
+        ],
+        [
+          15,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          3,
+          0,
+          0,
+          2,
+          63
+        ]
+      ]
+    },
+    {
+      "name": "05c_rich_desc_hashtag_sqrt_C2",
+      "accuracy": 0.7173,
+      "macro_precision": 0.7304,
+      "macro_recall": 0.7228,
+      "macro_f1": 0.7149,
+      "focus_precision": {
+        "Beauty": 0.3663,
+        "Lifestyle": 0.4167,
+        "Entertainment": 0.5152
+      },
+      "protected_recall": {
+        "Education": 0.8791,
+        "Fitness": 0.9022,
+        "Gaming": 0.7934
+      },
+      "protected_floors_met": false,
+      "per_class": {
+        "Beauty": {
+          "precision": 0.3663,
+          "recall": 0.74,
+          "f1": 0.4901,
+          "support": 50
+        },
+        "Education": {
+          "precision": 0.9877,
+          "recall": 0.8791,
+          "f1": 0.9302,
+          "support": 91
+        },
+        "Entertainment": {
+          "precision": 0.5152,
+          "recall": 0.6071,
+          "f1": 0.5574,
+          "support": 56
+        },
+        "Finance": {
+          "precision": 0.6154,
+          "recall": 0.5714,
+          "f1": 0.5926,
+          "support": 42
+        },
+        "Fitness": {
+          "precision": 0.954,
+          "recall": 0.9022,
+          "f1": 0.9274,
+          "support": 92
+        },
+        "Food": {
+          "precision": 0.8,
+          "recall": 0.8421,
+          "f1": 0.8205,
+          "support": 38
+        },
+        "Gaming": {
+          "precision": 0.9143,
+          "recall": 0.7934,
+          "f1": 0.8496,
+          "support": 121
+        },
+        "Lifestyle": {
+          "precision": 0.4167,
+          "recall": 0.5556,
+          "f1": 0.4762,
+          "support": 27
+        },
+        "News": {
+          "precision": 0.8462,
+          "recall": 0.6226,
+          "f1": 0.7174,
+          "support": 53
+        },
+        "Sports": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "Technology": {
+          "precision": 0.7288,
+          "recall": 0.4479,
+          "f1": 0.5548,
+          "support": 96
+        },
+        "Travel": {
+          "precision": 0.62,
+          "recall": 0.7126,
+          "f1": 0.6631,
+          "support": 87
+        }
+      },
+      "confusion_matrix": [
+        [
+          37,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          2,
+          80,
+          2,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          14,
+          0,
+          34,
+          1,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          3,
+          0,
+          1,
+          24,
+          3,
+          0,
+          0,
+          1,
+          6,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          83,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          32,
+          3,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          5,
+          0,
+          13,
+          0,
+          0,
+          1,
+          96,
+          3,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          8,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          15,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          33,
+          0,
+          4,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          15,
+          1,
+          8,
+          3,
+          1,
+          4,
+          6,
+          2,
+          0,
+          0,
+          43,
+          13
+        ],
+        [
+          12,
+          0,
+          1,
+          4,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          2,
+          62
+        ]
+      ]
+    }
+  ],
+  "best_full_coverage": "03_sqrt_weight_unigram",
+  "abstention_sweeps": {
+    "01_p1_balanced_unigram": [
+      {
+        "name": "01_p1_balanced_unigram@tau=0.00",
+        "accuracy": 0.753,
+        "macro_precision": 0.7701,
+        "macro_recall": 0.7553,
+        "macro_f1": 0.7443,
+        "focus_precision": {
+          "Beauty": 0.3805,
+          "Lifestyle": 0.3571,
+          "Entertainment": 0.5738
+        },
+        "protected_recall": {
+          "Education": 0.9121,
+          "Fitness": 0.8913,
+          "Gaming": 0.7934
+        },
+        "protected_floors_met": false,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.3805,
+            "recall": 0.86,
+            "f1": 0.5276,
+            "support": 50
+          },
+          "Education": {
+            "precision": 0.9326,
+            "recall": 0.9121,
+            "f1": 0.9222,
+            "support": 91
+          },
+          "Entertainment": {
+            "precision": 0.5738,
+            "recall": 0.625,
+            "f1": 0.5983,
+            "support": 56
+          },
+          "Finance": {
+            "precision": 0.8846,
+            "recall": 0.5476,
+            "f1": 0.6765,
+            "support": 42
+          },
+          "Fitness": {
+            "precision": 0.8817,
+            "recall": 0.8913,
+            "f1": 0.8865,
+            "support": 92
+          },
+          "Food": {
+            "precision": 0.64,
+            "recall": 0.8421,
+            "f1": 0.7273,
+            "support": 38
+          },
+          "Gaming": {
+            "precision": 0.9697,
+            "recall": 0.7934,
+            "f1": 0.8727,
+            "support": 121
+          },
+          "Lifestyle": {
+            "precision": 0.3571,
+            "recall": 0.5556,
+            "f1": 0.4348,
+            "support": 27
+          },
+          "News": {
+            "precision": 0.8511,
+            "recall": 0.7547,
+            "f1": 0.8,
+            "support": 53
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.8194,
+            "recall": 0.6146,
+            "f1": 0.7024,
+            "support": 96
+          },
+          "Travel": {
+            "precision": 0.9508,
+            "recall": 0.6667,
+            "f1": 0.7838,
+            "support": 87
+          }
+        },
+        "confusion_matrix": [
+          [
+            43,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            3,
+            83,
+            2,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            35,
+            1,
+            1,
+            0,
+            0,
+            4,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            23,
+            7,
+            1,
+            0,
+            4,
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            5,
+            0,
+            0,
+            1,
+            82,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            32,
+            3,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            17,
+            0,
+            0,
+            2,
+            96,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            10,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            15,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            1,
+            40,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            19,
+            6,
+            5,
+            1,
+            0,
+            3,
+            0,
+            2,
+            1,
+            0,
+            59,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            2,
+            6,
+            0,
+            7,
+            2,
+            0,
+            1,
+            58
+          ]
+        ],
+        "tau": 0.0,
+        "abstention_pct": 0.0,
+        "covered_n": 757
+      },
+      {
+        "name": "01_p1_balanced_unigram@tau=0.25",
+        "accuracy": 0.901,
+        "macro_precision": 0.8839,
+        "macro_recall": 0.8988,
+        "macro_f1": 0.8868,
+        "focus_precision": {
+          "Beauty": 0.8065,
+          "Lifestyle": 0.6471,
+          "Entertainment": 0.5682
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9701,
+          "Gaming": 0.844
+        },
+        "protected_floors_met": false,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.8065,
+            "recall": 0.8333,
+            "f1": 0.8197,
+            "support": 30
+          },
+          "Education": {
+            "precision": 0.974,
+            "recall": 1.0,
+            "f1": 0.9868,
+            "support": 75
+          },
+          "Entertainment": {
+            "precision": 0.5682,
+            "recall": 0.8929,
+            "f1": 0.6944,
+            "support": 28
+          },
+          "Finance": {
+            "precision": 0.9524,
+            "recall": 0.9524,
+            "f1": 0.9524,
+            "support": 21
+          },
+          "Fitness": {
+            "precision": 0.9701,
+            "recall": 0.9701,
+            "f1": 0.9701,
+            "support": 67
+          },
+          "Food": {
+            "precision": 0.7949,
+            "recall": 0.9118,
+            "f1": 0.8493,
+            "support": 34
+          },
+          "Gaming": {
+            "precision": 0.9684,
+            "recall": 0.844,
+            "f1": 0.902,
+            "support": 109
+          },
+          "Lifestyle": {
+            "precision": 0.6471,
+            "recall": 0.7333,
+            "f1": 0.6875,
+            "support": 15
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 0.931,
+            "f1": 0.9643,
+            "support": 29
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9474,
+            "recall": 0.8372,
+            "f1": 0.8889,
+            "support": 43
+          },
+          "Travel": {
+            "precision": 0.9778,
+            "recall": 0.88,
+            "f1": 0.9263,
+            "support": 50
+          }
+        },
+        "confusion_matrix": [
+          [
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            25,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            20,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            65,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            31,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            15,
+            0,
+            0,
+            1,
+            92,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            27,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            36,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            44
+          ]
+        ],
+        "tau": 0.25,
+        "abstention_pct": 33.29,
+        "covered_n": 505
+      },
+      {
+        "name": "01_p1_balanced_unigram@tau=0.30",
+        "accuracy": 0.9205,
+        "macro_precision": 0.9085,
+        "macro_recall": 0.9216,
+        "macro_f1": 0.9106,
+        "focus_precision": {
+          "Beauty": 0.913,
+          "Lifestyle": 0.7692,
+          "Entertainment": 0.5526
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9677,
+          "Gaming": 0.8491
+        },
+        "protected_floors_met": false,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.913,
+            "recall": 0.875,
+            "f1": 0.8936,
+            "support": 24
+          },
+          "Education": {
+            "precision": 0.973,
+            "recall": 1.0,
+            "f1": 0.9863,
+            "support": 72
+          },
+          "Entertainment": {
+            "precision": 0.5526,
+            "recall": 0.913,
+            "f1": 0.6885,
+            "support": 23
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 0.9836,
+            "recall": 0.9677,
+            "f1": 0.9756,
+            "support": 62
+          },
+          "Food": {
+            "precision": 0.8571,
+            "recall": 0.9091,
+            "f1": 0.8824,
+            "support": 33
+          },
+          "Gaming": {
+            "precision": 0.9677,
+            "recall": 0.8491,
+            "f1": 0.9045,
+            "support": 106
+          },
+          "Lifestyle": {
+            "precision": 0.7692,
+            "recall": 0.7692,
+            "f1": 0.7692,
+            "support": 13
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.9796,
+            "support": 25
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9615,
+            "recall": 0.8621,
+            "f1": 0.9091,
+            "support": 29
+          },
+          "Travel": {
+            "precision": 0.9767,
+            "recall": 0.9545,
+            "f1": 0.9655,
+            "support": 44
+          }
+        },
+        "confusion_matrix": [
+          [
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            30,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            1,
+            90,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            42
+          ]
+        ],
+        "tau": 0.3,
+        "abstention_pct": 40.16,
+        "covered_n": 453
+      },
+      {
+        "name": "01_p1_balanced_unigram@tau=0.35",
+        "accuracy": 0.937,
+        "macro_precision": 0.9237,
+        "macro_recall": 0.9378,
+        "macro_f1": 0.9269,
+        "focus_precision": {
+          "Beauty": 0.9524,
+          "Lifestyle": 0.7778,
+          "Entertainment": 0.5588
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9821,
+          "Gaming": 0.8614
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.9524,
+            "recall": 0.9091,
+            "f1": 0.9302,
+            "support": 22
+          },
+          "Education": {
+            "precision": 0.9861,
+            "recall": 1.0,
+            "f1": 0.993,
+            "support": 71
+          },
+          "Entertainment": {
+            "precision": 0.5588,
+            "recall": 0.9048,
+            "f1": 0.6909,
+            "support": 21
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 1.0,
+            "recall": 0.9821,
+            "f1": 0.991,
+            "support": 56
+          },
+          "Food": {
+            "precision": 0.9677,
+            "recall": 0.9091,
+            "f1": 0.9375,
+            "support": 33
+          },
+          "Gaming": {
+            "precision": 0.9667,
+            "recall": 0.8614,
+            "f1": 0.911,
+            "support": 101
+          },
+          "Lifestyle": {
+            "precision": 0.7778,
+            "recall": 0.7778,
+            "f1": 0.7778,
+            "support": 9
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 16
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9524,
+            "recall": 0.9091,
+            "f1": 0.9302,
+            "support": 22
+          },
+          "Travel": {
+            "precision": 0.9756,
+            "recall": 1.0,
+            "f1": 0.9877,
+            "support": 40
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            71,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            30,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            87,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            40
+          ]
+        ],
+        "tau": 0.35,
+        "abstention_pct": 45.44,
+        "covered_n": 413
+      },
+      {
+        "name": "01_p1_balanced_unigram@tau=0.40",
+        "accuracy": 0.9424,
+        "macro_precision": 0.9299,
+        "macro_recall": 0.9487,
+        "macro_f1": 0.9338,
+        "focus_precision": {
+          "Beauty": 0.9474,
+          "Lifestyle": 0.8571,
+          "Entertainment": 0.5333
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9808,
+          "Gaming": 0.8586
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.9474,
+            "recall": 0.9474,
+            "f1": 0.9474,
+            "support": 19
+          },
+          "Education": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 66
+          },
+          "Entertainment": {
+            "precision": 0.5333,
+            "recall": 0.9412,
+            "f1": 0.6809,
+            "support": 17
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 1.0,
+            "recall": 0.9808,
+            "f1": 0.9903,
+            "support": 52
+          },
+          "Food": {
+            "precision": 0.9667,
+            "recall": 0.9062,
+            "f1": 0.9355,
+            "support": 32
+          },
+          "Gaming": {
+            "precision": 0.9659,
+            "recall": 0.8586,
+            "f1": 0.9091,
+            "support": 99
+          },
+          "Lifestyle": {
+            "precision": 0.8571,
+            "recall": 0.75,
+            "f1": 0.8,
+            "support": 8
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9412,
+            "recall": 1.0,
+            "f1": 0.9697,
+            "support": 16
+          },
+          "Travel": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            66,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            51,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            29,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "tau": 0.4,
+        "abstention_pct": 49.54,
+        "covered_n": 382
+      },
+      {
+        "name": "01_p1_balanced_unigram@tau=0.45",
+        "accuracy": 0.9465,
+        "macro_precision": 0.9267,
+        "macro_recall": 0.9491,
+        "macro_f1": 0.9313,
+        "focus_precision": {
+          "Beauty": 0.9444,
+          "Lifestyle": 0.8571,
+          "Entertainment": 0.4783
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 1.0,
+          "Gaming": 0.8723
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.9444,
+            "recall": 0.9444,
+            "f1": 0.9444,
+            "support": 18
+          },
+          "Education": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 63
+          },
+          "Entertainment": {
+            "precision": 0.4783,
+            "recall": 0.9167,
+            "f1": 0.6286,
+            "support": 12
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 46
+          },
+          "Food": {
+            "precision": 1.0,
+            "recall": 0.9062,
+            "f1": 0.9508,
+            "support": 32
+          },
+          "Gaming": {
+            "precision": 0.9647,
+            "recall": 0.8723,
+            "f1": 0.9162,
+            "support": 94
+          },
+          "Lifestyle": {
+            "precision": 0.8571,
+            "recall": 0.75,
+            "f1": 0.8,
+            "support": 8
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9286,
+            "recall": 1.0,
+            "f1": 0.963,
+            "support": 13
+          },
+          "Travel": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 35
+          }
+        },
+        "confusion_matrix": [
+          [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            46,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            29,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            82,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            35
+          ]
+        ],
+        "tau": 0.45,
+        "abstention_pct": 53.1,
+        "covered_n": 355
+      }
+    ],
+    "03_sqrt_weight_unigram": [
+      {
+        "name": "03_sqrt_weight_unigram@tau=0.00",
+        "accuracy": 0.7649,
+        "macro_precision": 0.7909,
+        "macro_recall": 0.7578,
+        "macro_f1": 0.759,
+        "focus_precision": {
+          "Beauty": 0.4037,
+          "Lifestyle": 0.52,
+          "Entertainment": 0.481
+        },
+        "protected_recall": {
+          "Education": 0.8901,
+          "Fitness": 0.9022,
+          "Gaming": 0.8099
+        },
+        "protected_floors_met": false,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.4037,
+            "recall": 0.88,
+            "f1": 0.5535,
+            "support": 50
+          },
+          "Education": {
+            "precision": 0.9529,
+            "recall": 0.8901,
+            "f1": 0.9205,
+            "support": 91
+          },
+          "Entertainment": {
+            "precision": 0.481,
+            "recall": 0.6786,
+            "f1": 0.563,
+            "support": 56
+          },
+          "Finance": {
+            "precision": 0.8846,
+            "recall": 0.5476,
+            "f1": 0.6765,
+            "support": 42
+          },
+          "Fitness": {
+            "precision": 0.883,
+            "recall": 0.9022,
+            "f1": 0.8925,
+            "support": 92
+          },
+          "Food": {
+            "precision": 0.8158,
+            "recall": 0.8158,
+            "f1": 0.8158,
+            "support": 38
+          },
+          "Gaming": {
+            "precision": 0.9608,
+            "recall": 0.8099,
+            "f1": 0.8789,
+            "support": 121
+          },
+          "Lifestyle": {
+            "precision": 0.52,
+            "recall": 0.4815,
+            "f1": 0.5,
+            "support": 27
+          },
+          "News": {
+            "precision": 0.925,
+            "recall": 0.6981,
+            "f1": 0.7957,
+            "support": 53
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.7386,
+            "recall": 0.6771,
+            "f1": 0.7065,
+            "support": 96
+          },
+          "Travel": {
+            "precision": 0.9254,
+            "recall": 0.7126,
+            "f1": 0.8052,
+            "support": 87
+          }
+        },
+        "confusion_matrix": [
+          [
+            44,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            5,
+            81,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            12,
+            0,
+            38,
+            1,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            23,
+            7,
+            1,
+            0,
+            2,
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            5,
+            0,
+            0,
+            1,
+            83,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            31,
+            3,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            19,
+            0,
+            0,
+            1,
+            98,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            10,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            0,
+            0,
+            2,
+            0,
+            1,
+            37,
+            0,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            17,
+            4,
+            6,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            65,
+            0
+          ],
+          [
+            10,
+            0,
+            4,
+            0,
+            2,
+            1,
+            0,
+            2,
+            1,
+            0,
+            5,
+            62
+          ]
+        ],
+        "tau": 0.0,
+        "abstention_pct": 0.0,
+        "covered_n": 757
+      },
+      {
+        "name": "03_sqrt_weight_unigram@tau=0.25",
+        "accuracy": 0.9038,
+        "macro_precision": 0.9004,
+        "macro_recall": 0.9008,
+        "macro_f1": 0.8958,
+        "focus_precision": {
+          "Beauty": 0.7895,
+          "Lifestyle": 0.8333,
+          "Entertainment": 0.5882
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9714,
+          "Gaming": 0.8393
+        },
+        "protected_floors_met": false,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.7895,
+            "recall": 0.9375,
+            "f1": 0.8571,
+            "support": 32
+          },
+          "Education": {
+            "precision": 0.973,
+            "recall": 1.0,
+            "f1": 0.9863,
+            "support": 72
+          },
+          "Entertainment": {
+            "precision": 0.5882,
+            "recall": 0.9091,
+            "f1": 0.7143,
+            "support": 33
+          },
+          "Finance": {
+            "precision": 0.9524,
+            "recall": 0.9524,
+            "f1": 0.9524,
+            "support": 21
+          },
+          "Fitness": {
+            "precision": 0.9714,
+            "recall": 0.9714,
+            "f1": 0.9714,
+            "support": 70
+          },
+          "Food": {
+            "precision": 0.8529,
+            "recall": 0.8286,
+            "f1": 0.8406,
+            "support": 35
+          },
+          "Gaming": {
+            "precision": 0.9691,
+            "recall": 0.8393,
+            "f1": 0.8995,
+            "support": 112
+          },
+          "Lifestyle": {
+            "precision": 0.8333,
+            "recall": 0.6667,
+            "f1": 0.7407,
+            "support": 15
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 0.9231,
+            "f1": 0.96,
+            "support": 26
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.8958,
+            "recall": 0.8431,
+            "f1": 0.8687,
+            "support": 51
+          },
+          "Travel": {
+            "precision": 0.9787,
+            "recall": 0.9388,
+            "f1": 0.9583,
+            "support": 49
+          }
+        },
+        "confusion_matrix": [
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            30,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            20,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            68,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            29,
+            3,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            1,
+            94,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            43,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            46
+          ]
+        ],
+        "tau": 0.25,
+        "abstention_pct": 31.31,
+        "covered_n": 520
+      },
+      {
+        "name": "03_sqrt_weight_unigram@tau=0.30",
+        "accuracy": 0.9281,
+        "macro_precision": 0.9244,
+        "macro_recall": 0.9256,
+        "macro_f1": 0.9197,
+        "focus_precision": {
+          "Beauty": 0.8889,
+          "Lifestyle": 0.875,
+          "Entertainment": 0.5814
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9841,
+          "Gaming": 0.8585
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.8889,
+            "recall": 0.9231,
+            "f1": 0.9057,
+            "support": 26
+          },
+          "Education": {
+            "precision": 0.9859,
+            "recall": 1.0,
+            "f1": 0.9929,
+            "support": 70
+          },
+          "Entertainment": {
+            "precision": 0.5814,
+            "recall": 0.9615,
+            "f1": 0.7246,
+            "support": 26
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 0.9841,
+            "recall": 0.9841,
+            "f1": 0.9841,
+            "support": 63
+          },
+          "Food": {
+            "precision": 0.9667,
+            "recall": 0.8788,
+            "f1": 0.9206,
+            "support": 33
+          },
+          "Gaming": {
+            "precision": 0.9681,
+            "recall": 0.8585,
+            "f1": 0.91,
+            "support": 106
+          },
+          "Lifestyle": {
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1": 0.7778,
+            "support": 10
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 0.9524,
+            "f1": 0.9756,
+            "support": 21
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9189,
+            "recall": 0.8947,
+            "f1": 0.9067,
+            "support": 38
+          },
+          "Travel": {
+            "precision": 0.9767,
+            "recall": 0.9545,
+            "f1": 0.9655,
+            "support": 44
+          }
+        },
+        "confusion_matrix": [
+          [
+            24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            62,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            29,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            91,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            42
+          ]
+        ],
+        "tau": 0.3,
+        "abstention_pct": 39.37,
+        "covered_n": 459
+      },
+      {
+        "name": "03_sqrt_weight_unigram@tau=0.35",
+        "accuracy": 0.9351,
+        "macro_precision": 0.9287,
+        "macro_recall": 0.9345,
+        "macro_f1": 0.9256,
+        "focus_precision": {
+          "Beauty": 0.913,
+          "Lifestyle": 0.8571,
+          "Entertainment": 0.5526
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 0.9825,
+          "Gaming": 0.8558
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.913,
+            "recall": 0.913,
+            "f1": 0.913,
+            "support": 23
+          },
+          "Education": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 65
+          },
+          "Entertainment": {
+            "precision": 0.5526,
+            "recall": 0.9545,
+            "f1": 0.7,
+            "support": 22
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 1.0,
+            "recall": 0.9825,
+            "f1": 0.9912,
+            "support": 57
+          },
+          "Food": {
+            "precision": 0.9667,
+            "recall": 0.8788,
+            "f1": 0.9206,
+            "support": 33
+          },
+          "Gaming": {
+            "precision": 0.9674,
+            "recall": 0.8558,
+            "f1": 0.9082,
+            "support": 104
+          },
+          "Lifestyle": {
+            "precision": 0.8571,
+            "recall": 0.6667,
+            "f1": 0.75,
+            "support": 9
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.963,
+            "recall": 0.963,
+            "f1": 0.963,
+            "support": 27
+          },
+          "Travel": {
+            "precision": 0.9767,
+            "recall": 1.0,
+            "f1": 0.9882,
+            "support": 42
+          }
+        },
+        "confusion_matrix": [
+          [
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            65,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            29,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            89,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            42
+          ]
+        ],
+        "tau": 0.35,
+        "abstention_pct": 45.05,
+        "covered_n": 416
+      },
+      {
+        "name": "03_sqrt_weight_unigram@tau=0.40",
+        "accuracy": 0.9437,
+        "macro_precision": 0.9362,
+        "macro_recall": 0.9476,
+        "macro_f1": 0.9368,
+        "focus_precision": {
+          "Beauty": 0.95,
+          "Lifestyle": 0.8571,
+          "Entertainment": 0.5588
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 1.0,
+          "Gaming": 0.86
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.95,
+            "support": 20
+          },
+          "Education": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 63
+          },
+          "Entertainment": {
+            "precision": 0.5588,
+            "recall": 0.95,
+            "f1": 0.7037,
+            "support": 20
+          },
+          "Finance": {
+            "precision": 0.9474,
+            "recall": 1.0,
+            "f1": 0.973,
+            "support": 18
+          },
+          "Fitness": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 53
+          },
+          "Food": {
+            "precision": 1.0,
+            "recall": 0.9062,
+            "f1": 0.9508,
+            "support": 32
+          },
+          "Gaming": {
+            "precision": 0.9663,
+            "recall": 0.86,
+            "f1": 0.9101,
+            "support": 100
+          },
+          "Lifestyle": {
+            "precision": 0.8571,
+            "recall": 0.75,
+            "f1": 0.8,
+            "support": 8
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9545,
+            "recall": 0.9545,
+            "f1": 0.9545,
+            "support": 22
+          },
+          "Travel": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            29,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            86,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "tau": 0.4,
+        "abstention_pct": 48.35,
+        "covered_n": 391
+      },
+      {
+        "name": "03_sqrt_weight_unigram@tau=0.45",
+        "accuracy": 0.942,
+        "macro_precision": 0.919,
+        "macro_recall": 0.9295,
+        "macro_f1": 0.9186,
+        "focus_precision": {
+          "Beauty": 0.9444,
+          "Lifestyle": 0.6667,
+          "Entertainment": 0.5625
+        },
+        "protected_recall": {
+          "Education": 1.0,
+          "Fitness": 1.0,
+          "Gaming": 0.8586
+        },
+        "protected_floors_met": true,
+        "per_class": {
+          "Beauty": {
+            "precision": 0.9444,
+            "recall": 0.9444,
+            "f1": 0.9444,
+            "support": 18
+          },
+          "Education": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 59
+          },
+          "Entertainment": {
+            "precision": 0.5625,
+            "recall": 0.9474,
+            "f1": 0.7059,
+            "support": 19
+          },
+          "Finance": {
+            "precision": 0.9444,
+            "recall": 1.0,
+            "f1": 0.9714,
+            "support": 17
+          },
+          "Fitness": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 48
+          },
+          "Food": {
+            "precision": 1.0,
+            "recall": 0.9032,
+            "f1": 0.9492,
+            "support": 31
+          },
+          "Gaming": {
+            "precision": 0.9659,
+            "recall": 0.8586,
+            "f1": 0.9091,
+            "support": 99
+          },
+          "Lifestyle": {
+            "precision": 0.6667,
+            "recall": 0.5,
+            "f1": 0.5714,
+            "support": 4
+          },
+          "News": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "Sports": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Technology": {
+            "precision": 0.9444,
+            "recall": 1.0,
+            "f1": 0.9714,
+            "support": 17
+          },
+          "Travel": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 36
+          }
+        },
+        "confusion_matrix": [
+          [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            59,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            28,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0,
+            0,
+            0,
+            85,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            36
+          ]
+        ],
+        "tau": 0.45,
+        "abstention_pct": 52.18,
+        "covered_n": 362
+      }
+    ]
+  }
+}

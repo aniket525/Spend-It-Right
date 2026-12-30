@@ -12,12 +12,12 @@
   {
     "test": "08_planner_tool_invocation",
     "passed": true,
-    "detail": "selected=8"
+    "detail": "selected=9"
   },
   {
     "test": "09_plan_generation_and_usage",
     "passed": true,
-    "detail": "tokens=759, planner_ms=1217.7"
+    "detail": "tokens=894, planner_ms=1574.3"
   },
   {
     "test": "15_planner_constraint_validation",
@@ -52,12 +52,12 @@
   {
     "test": "10_agent_disagreement_explanation",
     "passed": true,
-    "detail": "Agent conflict: Influencer Intel forecasts strong reach (11,143,975 views/post), but Campaign Auditor flagged reduced trust (45.0/100: ['Sudden 2-week view spike']), penalising utility_per_post to 13.728803.; Trend Scout note: matched historical topics have slowing growth (trend_boost=0.8808), slightly tempering utility."
+    "detail": "Agent conflict: Influencer Intel forecasts strong reach (11,425,024 views/post), but Campaign Auditor flagged reduced trust (45.0/100: ['Sudden 2-week view spike']), penalising utility_per_post to 8970017.642943.; Trend Scout note: matched historical topics have slowing growth (trend_boost=0.9692), slightly tempering utility."
   },
   {
     "test": "11_followup_budget_modification",
     "passed": true,
-    "detail": "new_budget=1200000.0, spent=1104000.0"
+    "detail": "new_budget=1200000.0, spent=1140000.0"
   },
   {
     "test": "12_creator_replacement_request",
@@ -72,7 +72,7 @@
   {
     "test": "14_numerical_hallucination_prevention",
     "passed": true,
-    "detail": "caught_issues=['Missing human approval requirement notice.', 'Response claims results are guaranteed.', 'Total expenditure INR 984,000 missing from explanation.']"
+    "detail": "caught_issues=['Missing human approval requirement notice.', 'Response claims results are guaranteed.', 'Total expenditure INR 996,000 missing from explanation.', 'Unsupported INR amount INR 999,999,999 (does not match verified budget, cost, or rate card values).']"
   },
   {
     "test": "16_llm_api_failure",
@@ -87,6 +87,6 @@
   {
     "test": "18_reproducible_mock_provider",
     "passed": true,
-    "detail": "tokens=755"
+    "detail": "tokens=890"
   }
 ]

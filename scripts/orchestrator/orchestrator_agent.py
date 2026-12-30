@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from llm_provider import BaseLLMProvider, LLMProviderError, create_provider
-from planner_tools import PlannerToolkit, verify_numerical_integrity
+from planner_tools import PlannerToolkit, verify_evidence_integrity, verify_numerical_integrity
 
 
 class CampaignOrchestrator:
@@ -56,6 +56,53 @@ class CampaignOrchestrator:
         }
         self.usage_log.append(entry)
         return entry
+
+    def _generate_verified_text(
+        self,
+        system_prompt: str,
+        draft: str,
+        verify_fn,
+        llm_resps: list[Any],
+    ) -> tuple[str, dict[str, Any]]:
+        """
+        Enforce numerical integrity on the ACTUAL LLM response content before it reaches the user:
+          1. Generate LLM response and validate resp.content.
+          2. On failure, perform ONE safe regeneration retry citing exact issues.
+          3. If retry still fails (or raises), block the unverified LLM output and return
+             the deterministic grounded draft with safe_fallback_used=True.
+        """
+        r1 = self.provider.generate_text(system_prompt, draft)
+        llm_resps.append(r1)
+        integrity = verify_fn(r1.content)
+        if integrity["passed"]:
+            integrity["safe_fallback_used"] = False
+            integrity["retry_attempted"] = False
+            return r1.content, integrity
+
+        blocked_issues = list(integrity["issues"])
+        retry_prompt = (
+            f"{system_prompt} CRITICAL: Your previous draft failed numerical integrity validation with issues: "
+            f"{blocked_issues}. Use ONLY exact numbers present in the supplied grounded data. Do not invent or alter any number."
+        )
+        try:
+            r2 = self.provider.generate_text(retry_prompt, draft)
+            llm_resps.append(r2)
+            integrity_2 = verify_fn(r2.content)
+            if integrity_2["passed"]:
+                integrity_2["safe_fallback_used"] = False
+                integrity_2["retry_attempted"] = True
+                integrity_2["initial_blocked_issues"] = blocked_issues
+                return r2.content, integrity_2
+            blocked_issues = list(integrity_2["issues"])
+        except LLMProviderError:
+            pass
+
+        # Fail closed: never expose unverified LLM numerical claims to the user
+        safe_integrity = verify_fn(draft)
+        safe_integrity["safe_fallback_used"] = True
+        safe_integrity["retry_attempted"] = True
+        safe_integrity["blocked_issues"] = blocked_issues
+        return draft, safe_integrity
 
     def _build_grounded_explanation(self, plan: dict[str, Any], brief: dict[str, Any], comparison: dict[str, Any] | None = None) -> str:
         if not plan.get("feasible"):
@@ -142,21 +189,31 @@ class CampaignOrchestrator:
                     f"Added={comp['added_creators']}, Removed={comp['removed_creators']}. "
                     f"Predictions are not guaranteed; human approval is required before spending."
                 )
-                r_exp = self.provider.generate_text("Format grounded comparison.", draft)
-                llm_resps.append(r_exp)
+                prev_plan_ref = self.current_plan
+                final_text, integrity = self._generate_verified_text(
+                    "Format grounded comparison using only exact supplied figures.",
+                    draft,
+                    lambda txt: verify_numerical_integrity(txt, no_trend_plan, previous_plan=prev_plan_ref),
+                    llm_resps,
+                )
                 usage = self._record_usage(llm_resps, planner_ms, (time.perf_counter() - t0) * 1000.0)
-                return {"status": "compared", "comparison": comp, "response": r_exp.content, "usage": usage}
+                return {"status": "compared", "comparison": comp, "response": final_text, "integrity": integrity, "usage": usage}
 
             if action == "explain_creator":
                 ev = self.toolkit.get_creator_evidence(self.current_plan, parsed.get("creator_query", ""))
                 draft = json.dumps(ev, indent=2) + "\nNote: Figures are model predictions, not guaranteed. Human approval required."
-                r_exp = self.provider.generate_text("Explain creator evidence.", draft)
-                llm_resps.append(r_exp)
+                final_text, integrity = self._generate_verified_text(
+                    "Explain creator evidence using only exact supplied figures.",
+                    draft,
+                    lambda txt: verify_evidence_integrity(txt, ev),
+                    llm_resps,
+                )
                 usage = self._record_usage(llm_resps, 0.0, (time.perf_counter() - t0) * 1000.0)
-                return {"status": "explained", "evidence": ev, "response": r_exp.content, "usage": usage}
+                return {"status": "explained", "evidence": ev, "response": final_text, "integrity": integrity, "usage": usage}
 
+            prev_plan_ref = self.current_plan
             t_p0 = time.perf_counter()
-            rev = self.toolkit.revise_campaign_plan(self.current_brief, parsed.get("modifications", {}), prediction_date=pred_date, previous_plan=self.current_plan)
+            rev = self.toolkit.revise_campaign_plan(self.current_brief, parsed.get("modifications", {}), prediction_date=pred_date, previous_plan=prev_plan_ref)
             planner_ms = (time.perf_counter() - t_p0) * 1000.0
             if not rev["revised"]:
                 usage = self._record_usage(llm_resps, planner_ms, (time.perf_counter() - t0) * 1000.0)
@@ -166,11 +223,15 @@ class CampaignOrchestrator:
             self.current_plan = rev["new_plan"]
             self.plan_history.append(self.current_plan)
             draft = self._build_grounded_explanation(self.current_plan, self.current_brief, rev["comparison"])
-            r_exp = self.provider.generate_text("Explain revised plan.", draft)
-            llm_resps.append(r_exp)
-            integrity = verify_numerical_integrity(r_exp.content, self.current_plan)
+            cur_plan_ref = self.current_plan
+            final_text, integrity = self._generate_verified_text(
+                "Explain revised plan using only exact supplied figures.",
+                draft,
+                lambda txt: verify_numerical_integrity(txt, cur_plan_ref, previous_plan=prev_plan_ref),
+                llm_resps,
+            )
             usage = self._record_usage(llm_resps, planner_ms, (time.perf_counter() - t0) * 1000.0)
-            return {"status": "revised", "brief": self.current_brief, "plan": self.current_plan, "comparison": rev["comparison"], "response": r_exp.content, "integrity": integrity, "usage": usage}
+            return {"status": "revised", "brief": self.current_brief, "plan": self.current_plan, "comparison": rev["comparison"], "response": final_text, "integrity": integrity, "usage": usage}
 
         # Initial campaign request
         sys_p = (
@@ -201,15 +262,19 @@ class CampaignOrchestrator:
         self.plan_history.append(self.current_plan)
 
         draft = self._build_grounded_explanation(self.current_plan, self.current_brief)
-        r_exp = self.provider.generate_text("Explain campaign plan using only Planner facts.", draft)
-        llm_resps.append(r_exp)
-        integrity = verify_numerical_integrity(r_exp.content, self.current_plan)
+        cur_plan_ref = self.current_plan
+        final_text, integrity = self._generate_verified_text(
+            "Explain campaign plan using only Planner facts.",
+            draft,
+            lambda txt: verify_numerical_integrity(txt, cur_plan_ref),
+            llm_resps,
+        )
         usage = self._record_usage(llm_resps, planner_ms, (time.perf_counter() - t0) * 1000.0)
         return {
             "status": "planned",
             "brief": self.current_brief,
             "plan": self.current_plan,
-            "response": r_exp.content,
+            "response": final_text,
             "integrity": integrity,
             "usage": usage,
         }

@@ -1,0 +1,501 @@
+{
+  "split": "tuning_only",
+  "tuning_dates": [
+    "2026-08-06",
+    "2026-08-13",
+    "2026-08-20",
+    "2026-08-27",
+    "2026-09-03"
+  ],
+  "final_test_accessed": false,
+  "all_65_topics": [
+    {
+      "method": "HistoricalAverage",
+      "exclude_hist_terms": false,
+      "avg_hits_at_10": 4.4,
+      "hits_per_date": [
+        3,
+        5,
+        4,
+        5,
+        5
+      ],
+      "avg_mae": 0.8478,
+      "avg_spearman": 0.3953,
+      "rising_per_date": [
+        "0/51",
+        "1/53",
+        "1/53",
+        "0/53",
+        "0/53"
+      ],
+      "avg_rising_pct": 0.8,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 3,
+          "mae": 0.6805,
+          "spearman": 0.1904,
+          "rising": "0/51"
+        },
+        "2026-08-13": {
+          "hits_at_10": 5,
+          "mae": 0.7177,
+          "spearman": 0.2958,
+          "rising": "1/53"
+        },
+        "2026-08-20": {
+          "hits_at_10": 4,
+          "mae": 0.8845,
+          "spearman": 0.5267,
+          "rising": "1/53"
+        },
+        "2026-08-27": {
+          "hits_at_10": 5,
+          "mae": 0.8936,
+          "spearman": 0.4758,
+          "rising": "0/53"
+        },
+        "2026-09-03": {
+          "hits_at_10": 5,
+          "mae": 1.0626,
+          "spearman": 0.4878,
+          "rising": "0/53"
+        }
+      }
+    },
+    {
+      "method": "ExpSmoothing_0.4",
+      "exclude_hist_terms": false,
+      "avg_hits_at_10": 3.8,
+      "hits_per_date": [
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "avg_mae": 0.4311,
+      "avg_spearman": 0.3933,
+      "rising_per_date": [
+        "8/51",
+        "10/53",
+        "15/53",
+        "14/53",
+        "15/53"
+      ],
+      "avg_rising_pct": 23.5,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 4,
+          "mae": 0.3381,
+          "spearman": 0.2177,
+          "rising": "8/51"
+        },
+        "2026-08-13": {
+          "hits_at_10": 3,
+          "mae": 0.3476,
+          "spearman": 0.3166,
+          "rising": "10/53"
+        },
+        "2026-08-20": {
+          "hits_at_10": 4,
+          "mae": 0.4569,
+          "spearman": 0.4199,
+          "rising": "15/53"
+        },
+        "2026-08-27": {
+          "hits_at_10": 4,
+          "mae": 0.4341,
+          "spearman": 0.4684,
+          "rising": "14/53"
+        },
+        "2026-09-03": {
+          "hits_at_10": 4,
+          "mae": 0.5787,
+          "spearman": 0.5437,
+          "rising": "15/53"
+        }
+      }
+    },
+    {
+      "method": "Recent12wNormalized",
+      "exclude_hist_terms": false,
+      "avg_hits_at_10": 3.8,
+      "hits_per_date": [
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "avg_mae": 0.4382,
+      "avg_spearman": 0.3923,
+      "rising_per_date": [
+        "8/51",
+        "10/53",
+        "16/53",
+        "15/53",
+        "15/53"
+      ],
+      "avg_rising_pct": 24.3,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 4,
+          "mae": 0.3528,
+          "spearman": 0.2246,
+          "rising": "8/51"
+        },
+        "2026-08-13": {
+          "hits_at_10": 3,
+          "mae": 0.3631,
+          "spearman": 0.3082,
+          "rising": "10/53"
+        },
+        "2026-08-20": {
+          "hits_at_10": 4,
+          "mae": 0.4654,
+          "spearman": 0.3989,
+          "rising": "16/53"
+        },
+        "2026-08-27": {
+          "hits_at_10": 4,
+          "mae": 0.4366,
+          "spearman": 0.4657,
+          "rising": "15/53"
+        },
+        "2026-09-03": {
+          "hits_at_10": 4,
+          "mae": 0.5728,
+          "spearman": 0.564,
+          "rising": "15/53"
+        }
+      }
+    },
+    {
+      "method": "MovingAverage_0.65_0.35",
+      "exclude_hist_terms": false,
+      "avg_hits_at_10": 3.8,
+      "hits_per_date": [
+        4,
+        3,
+        3,
+        5,
+        4
+      ],
+      "avg_mae": 0.3607,
+      "avg_spearman": 0.3168,
+      "rising_per_date": [
+        "8/51",
+        "13/53",
+        "18/53",
+        "16/53",
+        "25/53"
+      ],
+      "avg_rising_pct": 30.3,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 4,
+          "mae": 0.2736,
+          "spearman": 0.122,
+          "rising": "8/51"
+        },
+        "2026-08-13": {
+          "hits_at_10": 3,
+          "mae": 0.2986,
+          "spearman": 0.2069,
+          "rising": "13/53"
+        },
+        "2026-08-20": {
+          "hits_at_10": 3,
+          "mae": 0.3876,
+          "spearman": 0.3558,
+          "rising": "18/53"
+        },
+        "2026-08-27": {
+          "hits_at_10": 5,
+          "mae": 0.3524,
+          "spearman": 0.3904,
+          "rising": "16/53"
+        },
+        "2026-09-03": {
+          "hits_at_10": 4,
+          "mae": 0.4915,
+          "spearman": 0.5089,
+          "rising": "25/53"
+        }
+      }
+    },
+    {
+      "method": "LastMonthFastest",
+      "exclude_hist_terms": false,
+      "avg_hits_at_10": 0.4,
+      "hits_per_date": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "avg_mae": 0.6835,
+      "avg_spearman": -0.3172,
+      "rising_per_date": [
+        "40/51",
+        "36/53",
+        "33/53",
+        "33/53",
+        "24/53"
+      ],
+      "avg_rising_pct": 63.2,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 1,
+          "mae": 0.8591,
+          "spearman": -0.1232,
+          "rising": "40/51"
+        },
+        "2026-08-13": {
+          "hits_at_10": 1,
+          "mae": 0.7267,
+          "spearman": -0.2069,
+          "rising": "36/53"
+        },
+        "2026-08-20": {
+          "hits_at_10": 0,
+          "mae": 0.6284,
+          "spearman": -0.3558,
+          "rising": "33/53"
+        },
+        "2026-08-27": {
+          "hits_at_10": 0,
+          "mae": 0.5433,
+          "spearman": -0.3911,
+          "rising": "33/53"
+        },
+        "2026-09-03": {
+          "hits_at_10": 0,
+          "mae": 0.6599,
+          "spearman": -0.5089,
+          "rising": "24/53"
+        }
+      }
+    },
+    {
+      "method": "FlatBaseline_1.0",
+      "exclude_hist_terms": false,
+      "avg_hits_at_10": 1.8,
+      "hits_per_date": [
+        4,
+        1,
+        1,
+        1,
+        2
+      ],
+      "avg_mae": 0.3668,
+      "avg_spearman": 0.0,
+      "rising_per_date": [
+        "0/51",
+        "0/53",
+        "0/53",
+        "0/53",
+        "0/53"
+      ],
+      "avg_rising_pct": 0.0,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 4,
+          "mae": 0.2681,
+          "spearman": 0.0,
+          "rising": "0/51"
+        },
+        "2026-08-13": {
+          "hits_at_10": 1,
+          "mae": 0.3083,
+          "spearman": 0.0,
+          "rising": "0/53"
+        },
+        "2026-08-20": {
+          "hits_at_10": 1,
+          "mae": 0.3971,
+          "spearman": 0.0,
+          "rising": "0/53"
+        },
+        "2026-08-27": {
+          "hits_at_10": 1,
+          "mae": 0.3515,
+          "spearman": 0.0,
+          "rising": "0/53"
+        },
+        "2026-09-03": {
+          "hits_at_10": 2,
+          "mae": 0.509,
+          "spearman": 0.0,
+          "rising": "0/53"
+        }
+      }
+    }
+  ],
+  "excluding_historical_term_noise": [
+    {
+      "method": "HistoricalAverage",
+      "exclude_hist_terms": true,
+      "avg_hits_at_10": 4.2,
+      "hits_per_date": [
+        3,
+        5,
+        4,
+        5,
+        4
+      ],
+      "avg_mae": 0.8264,
+      "avg_spearman": 0.3837,
+      "rising_per_date": [
+        "0/36",
+        "1/38",
+        "1/38",
+        "0/38",
+        "0/38"
+      ],
+      "avg_rising_pct": 1.1,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 3,
+          "mae": 0.7125,
+          "spearman": 0.2343,
+          "rising": "0/36"
+        },
+        "2026-08-13": {
+          "hits_at_10": 5,
+          "mae": 0.731,
+          "spearman": 0.3476,
+          "rising": "1/38"
+        },
+        "2026-08-20": {
+          "hits_at_10": 4,
+          "mae": 0.8666,
+          "spearman": 0.5126,
+          "rising": "1/38"
+        },
+        "2026-08-27": {
+          "hits_at_10": 5,
+          "mae": 0.8318,
+          "spearman": 0.3883,
+          "rising": "0/38"
+        },
+        "2026-09-03": {
+          "hits_at_10": 4,
+          "mae": 0.9899,
+          "spearman": 0.4359,
+          "rising": "0/38"
+        }
+      }
+    },
+    {
+      "method": "ExpSmoothing_0.4",
+      "exclude_hist_terms": true,
+      "avg_hits_at_10": 5.0,
+      "hits_per_date": [
+        3,
+        5,
+        5,
+        6,
+        6
+      ],
+      "avg_mae": 0.4099,
+      "avg_spearman": 0.3253,
+      "rising_per_date": [
+        "7/36",
+        "10/38",
+        "14/38",
+        "10/38",
+        "10/38"
+      ],
+      "avg_rising_pct": 27.0,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 3,
+          "mae": 0.3596,
+          "spearman": 0.062,
+          "rising": "7/36"
+        },
+        "2026-08-13": {
+          "hits_at_10": 5,
+          "mae": 0.3546,
+          "spearman": 0.3113,
+          "rising": "10/38"
+        },
+        "2026-08-20": {
+          "hits_at_10": 5,
+          "mae": 0.4348,
+          "spearman": 0.3802,
+          "rising": "14/38"
+        },
+        "2026-08-27": {
+          "hits_at_10": 6,
+          "mae": 0.3827,
+          "spearman": 0.3781,
+          "rising": "10/38"
+        },
+        "2026-09-03": {
+          "hits_at_10": 6,
+          "mae": 0.5181,
+          "spearman": 0.4947,
+          "rising": "10/38"
+        }
+      }
+    },
+    {
+      "method": "Recent12wNormalized",
+      "exclude_hist_terms": true,
+      "avg_hits_at_10": 4.8,
+      "hits_per_date": [
+        3,
+        5,
+        4,
+        6,
+        6
+      ],
+      "avg_mae": 0.4208,
+      "avg_spearman": 0.3146,
+      "rising_per_date": [
+        "7/36",
+        "10/38",
+        "15/38",
+        "10/38",
+        "10/38"
+      ],
+      "avg_rising_pct": 27.6,
+      "per_date": {
+        "2026-08-06": {
+          "hits_at_10": 3,
+          "mae": 0.3759,
+          "spearman": 0.0485,
+          "rising": "7/36"
+        },
+        "2026-08-13": {
+          "hits_at_10": 5,
+          "mae": 0.3713,
+          "spearman": 0.2934,
+          "rising": "10/38"
+        },
+        "2026-08-20": {
+          "hits_at_10": 4,
+          "mae": 0.4472,
+          "spearman": 0.3582,
+          "rising": "15/38"
+        },
+        "2026-08-27": {
+          "hits_at_10": 6,
+          "mae": 0.3912,
+          "spearman": 0.3715,
+          "rising": "10/38"
+        },
+        "2026-09-03": {
+          "hits_at_10": 6,
+          "mae": 0.5184,
+          "spearman": 0.5012,
+          "rising": "10/38"
+        }
+      }
+    }
+  ]
+}

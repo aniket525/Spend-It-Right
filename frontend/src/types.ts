@@ -126,7 +126,15 @@ export interface CampaignPlan {
       v2_router_enabled?: boolean;
       route_counts?: Record<string, number>;
     };
-    campaign_auditor?: { pre_rejected_count: number; low_trust_threshold: number };
+    campaign_auditor?: {
+      pre_rejected_count: number;
+      recency_rejected_count?: number;
+      history_rejected_count?: number;
+      topic_rejected_count?: number;
+      auditor_rejected_count?: number;
+      final_eligible_count?: number;
+      low_trust_threshold: number;
+    };
     pricing_policy?: string;
     domain_coverage_note?: string | null;
     disagreements_and_resolutions?: string[];

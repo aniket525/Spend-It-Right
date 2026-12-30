@@ -1,0 +1,46 @@
+{
+  "artifact": "content_classifier_p2.joblib",
+  "sha256_p2": "80E287C96D31E26739CE2F0997AB5383FC8FB649D7F5E0A212A62944A0E32D33",
+  "sha256_p1_preserved": "16CF0CB711EB9DF0271AAAD9C0782B6A305915D01EF95DB718A2F7796A77859B",
+  "confidence_threshold_tau": 0.3,
+  "feature_schema": "title_clean + ' ' + description_clean (stripped text string)",
+  "tfidf_config": {
+    "max_features": 6000,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "min_df": 3,
+    "stop_words": "english",
+    "sublinear_tf": true
+  },
+  "logreg_config": {
+    "max_iter": 600,
+    "C": 1.0,
+    "class_weight_scheme": "sqrt_inverse_frequency",
+    "class_weights": {
+      "Beauty": 0.9156,
+      "Education": 1.4075,
+      "Entertainment": 0.7332,
+      "Finance": 1.0182,
+      "Fitness": 0.9183,
+      "Food": 1.2893,
+      "Gaming": 0.8645,
+      "Lifestyle": 1.2242,
+      "News": 1.2211,
+      "Sports": 2.5076,
+      "Technology": 0.7779,
+      "Travel": 0.9117
+    },
+    "random_state": 42
+  },
+  "train_n": 3471,
+  "tune_n": 757,
+  "final_test_accessed": false,
+  "tune_full_coverage_acc": 0.7649,
+  "tune_full_coverage_macro_f1": 0.759,
+  "tune_covered_n_tau_0_30": 459,
+  "tune_abstention_pct_tau_0_30": 39.37,
+  "tune_covered_acc_tau_0_30": 0.9281,
+  "tune_covered_macro_f1_tau_0_30": 0.9197
+}

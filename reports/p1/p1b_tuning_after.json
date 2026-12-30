@@ -1,0 +1,1031 @@
+{
+  "split": "tuning",
+  "dates": [
+    "2026-08-06",
+    "2026-08-13",
+    "2026-08-20",
+    "2026-08-27",
+    "2026-09-03"
+  ],
+  "budget_per_date_inr": 1000000.0,
+  "brief": {
+    "brand": "Budget Gaming Headset",
+    "goal": "Launch awareness",
+    "topics": [
+      "gaming",
+      "technology",
+      "review"
+    ],
+    "avoid": [
+      "gambling"
+    ]
+  },
+  "planner_mode": "full_planner_v2",
+  "totals": {
+    "full_planner_v2": {
+      "spent_inr": 4780000.0,
+      "total_budget_inr": 5000000.0,
+      "predicted_views": 53558705.16,
+      "realized_28d_views": 53599442.0,
+      "posts_bought": 100,
+      "posts_published_counted": 58,
+      "total_creators_selected": 42,
+      "band_distribution": {
+        "50,000 to 249,999": 9,
+        "1,000,000 or more": 10,
+        "10,000 to 49,999": 23
+      },
+      "constraint_errors": [],
+      "budget_utilization_pct": 95.6,
+      "views_per_inr": 11.21,
+      "vs_most_followed_views": 2467064.0,
+      "vs_most_followed_pct": 4.82,
+      "vs_planner_baseline_views": 4211.0,
+      "vs_planner_baseline_pct": 0.01
+    },
+    "most_followed": {
+      "spent_inr": 4852000.0,
+      "total_budget_inr": 5000000.0,
+      "predicted_views": 44883519.5,
+      "realized_28d_views": 51132378.0,
+      "posts_bought": 99,
+      "posts_published_counted": 58,
+      "total_creators_selected": 46,
+      "band_distribution": {
+        "1,000,000 or more": 10,
+        "50,000 to 249,999": 11,
+        "10,000 to 49,999": 25
+      },
+      "constraint_errors": [],
+      "budget_utilization_pct": 97.04,
+      "views_per_inr": 10.54,
+      "vs_most_followed_views": 0.0,
+      "vs_most_followed_pct": 0.0,
+      "vs_planner_baseline_views": -2462853.0,
+      "vs_planner_baseline_pct": -4.6
+    },
+    "planner_baseline": {
+      "spent_inr": 4808000.0,
+      "total_budget_inr": 5000000.0,
+      "predicted_views": 55077723.0,
+      "realized_28d_views": 53595231.0,
+      "posts_bought": 100,
+      "posts_published_counted": 55,
+      "total_creators_selected": 42,
+      "band_distribution": {
+        "50,000 to 249,999": 10,
+        "1,000,000 or more": 10,
+        "10,000 to 49,999": 22
+      },
+      "constraint_errors": [],
+      "budget_utilization_pct": 96.16,
+      "views_per_inr": 11.15,
+      "vs_most_followed_views": 2462853.0,
+      "vs_most_followed_pct": 4.82,
+      "vs_planner_baseline_views": 0.0,
+      "vs_planner_baseline_pct": 0.0
+    },
+    "no_influencer_intel": {
+      "spent_inr": 4784000.0,
+      "total_budget_inr": 5000000.0,
+      "predicted_views": 55076799.0,
+      "realized_28d_views": 53595231.0,
+      "posts_bought": 98,
+      "posts_published_counted": 55,
+      "total_creators_selected": 42,
+      "band_distribution": {
+        "50,000 to 249,999": 10,
+        "1,000,000 or more": 10,
+        "10,000 to 49,999": 22
+      },
+      "constraint_errors": [],
+      "budget_utilization_pct": 95.68,
+      "views_per_inr": 11.2,
+      "vs_most_followed_views": 2462853.0,
+      "vs_most_followed_pct": 4.82,
+      "vs_planner_baseline_views": 0.0,
+      "vs_planner_baseline_pct": 0.0
+    },
+    "no_trend_scout": {
+      "spent_inr": 4780000.0,
+      "total_budget_inr": 5000000.0,
+      "predicted_views": 53558705.16,
+      "realized_28d_views": 53599442.0,
+      "posts_bought": 100,
+      "posts_published_counted": 58,
+      "total_creators_selected": 42,
+      "band_distribution": {
+        "50,000 to 249,999": 9,
+        "1,000,000 or more": 10,
+        "10,000 to 49,999": 23
+      },
+      "constraint_errors": [],
+      "budget_utilization_pct": 95.6,
+      "views_per_inr": 11.21,
+      "vs_most_followed_views": 2467064.0,
+      "vs_most_followed_pct": 4.82,
+      "vs_planner_baseline_views": 4211.0,
+      "vs_planner_baseline_pct": 0.01
+    },
+    "no_campaign_auditor": {
+      "spent_inr": 4832000.0,
+      "total_budget_inr": 5000000.0,
+      "predicted_views": 53561541.34,
+      "realized_28d_views": 53591628.0,
+      "posts_bought": 102,
+      "posts_published_counted": 57,
+      "total_creators_selected": 43,
+      "band_distribution": {
+        "50,000 to 249,999": 10,
+        "1,000,000 or more": 10,
+        "10,000 to 49,999": 23
+      },
+      "constraint_errors": [],
+      "budget_utilization_pct": 96.64,
+      "views_per_inr": 11.09,
+      "vs_most_followed_views": 2459250.0,
+      "vs_most_followed_pct": 4.81,
+      "vs_planner_baseline_views": -3603.0,
+      "vs_planner_baseline_pct": -0.01
+    }
+  },
+  "per_date": [
+    {
+      "date": "2026-08-06",
+      "eligible_pool": 11,
+      "full_planner_v2": {
+        "creators": 9,
+        "posts_bought": 21,
+        "posts_published_counted": 10,
+        "spent_inr": 996000.0,
+        "budget_utilization_pct": 99.6,
+        "predicted_views": 3449211.02,
+        "realized_28d_views": 6675100.0,
+        "views_per_inr": 6.7,
+        "band_distribution": {
+          "50,000 to 249,999": 2,
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "PAYAL GAMING(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "PADRU EXPRESS(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(1)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "most_followed": {
+        "creators": 9,
+        "posts_bought": 21,
+        "posts_published_counted": 12,
+        "spent_inr": 996000.0,
+        "budget_utilization_pct": 99.6,
+        "predicted_views": 3825946.5,
+        "realized_28d_views": 6675408.0,
+        "views_per_inr": 6.7,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 2,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "JONATHAN GAMING(1)",
+          "PAYAL GAMING(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "Ix_local_boy_100k(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(3)",
+          "PADRU EXPRESS(2)",
+          "GAMER AZHAR(2)"
+        ]
+      },
+      "planner_baseline": {
+        "creators": 9,
+        "posts_bought": 21,
+        "posts_published_counted": 10,
+        "spent_inr": 996000.0,
+        "budget_utilization_pct": 99.6,
+        "predicted_views": 3828754.0,
+        "realized_28d_views": 6675100.0,
+        "views_per_inr": 6.7,
+        "band_distribution": {
+          "50,000 to 249,999": 2,
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "PAYAL GAMING(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "PADRU EXPRESS(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(1)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_influencer_intel": {
+        "creators": 9,
+        "posts_bought": 21,
+        "posts_published_counted": 10,
+        "spent_inr": 996000.0,
+        "budget_utilization_pct": 99.6,
+        "predicted_views": 3828754.0,
+        "realized_28d_views": 6675100.0,
+        "views_per_inr": 6.7,
+        "band_distribution": {
+          "50,000 to 249,999": 2,
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "PAYAL GAMING(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "PADRU EXPRESS(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(1)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_trend_scout": {
+        "creators": 9,
+        "posts_bought": 21,
+        "posts_published_counted": 10,
+        "spent_inr": 996000.0,
+        "budget_utilization_pct": 99.6,
+        "predicted_views": 3449211.02,
+        "realized_28d_views": 6675100.0,
+        "views_per_inr": 6.7,
+        "band_distribution": {
+          "50,000 to 249,999": 2,
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "PAYAL GAMING(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "PADRU EXPRESS(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(1)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_campaign_auditor": {
+        "creators": 9,
+        "posts_bought": 21,
+        "posts_published_counted": 10,
+        "spent_inr": 996000.0,
+        "budget_utilization_pct": 99.6,
+        "predicted_views": 3449211.02,
+        "realized_28d_views": 6675100.0,
+        "views_per_inr": 6.7,
+        "band_distribution": {
+          "50,000 to 249,999": 2,
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "PAYAL GAMING(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "PADRU EXPRESS(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(1)",
+          "GAMER AZHAR(3)"
+        ]
+      }
+    },
+    {
+      "date": "2026-08-13",
+      "eligible_pool": 13,
+      "full_planner_v2": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 948000.0,
+        "budget_utilization_pct": 94.8,
+        "predicted_views": 12688186.75,
+        "realized_28d_views": 13088223.0,
+        "views_per_inr": 13.81,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 2,
+          "10,000 to 49,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Flowerexxy(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "most_followed": {
+        "creators": 9,
+        "posts_bought": 19,
+        "posts_published_counted": 10,
+        "spent_inr": 1000000.0,
+        "budget_utilization_pct": 100.0,
+        "predicted_views": 10417688.5,
+        "realized_28d_views": 11945422.0,
+        "views_per_inr": 11.95,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 3,
+          "10,000 to 49,999": 4
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Fit Tuber(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(2)",
+          "Indian Business Podcast(2)",
+          "Ix_local_boy_100k(3)",
+          "Flowerexxy(3)",
+          "Jitin Chawla's Centre for Career Development(2)",
+          "GAMER AZHAR(2)"
+        ]
+      },
+      "planner_baseline": {
+        "creators": 8,
+        "posts_bought": 18,
+        "posts_published_counted": 10,
+        "spent_inr": 988000.0,
+        "budget_utilization_pct": 98.8,
+        "predicted_views": 12961209.5,
+        "realized_28d_views": 13088223.0,
+        "views_per_inr": 13.25,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 3,
+          "10,000 to 49,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Flowerexxy(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_influencer_intel": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 948000.0,
+        "budget_utilization_pct": 94.8,
+        "predicted_views": 12959844.0,
+        "realized_28d_views": 13088223.0,
+        "views_per_inr": 13.81,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 2,
+          "10,000 to 49,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Flowerexxy(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_trend_scout": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 948000.0,
+        "budget_utilization_pct": 94.8,
+        "predicted_views": 12688186.75,
+        "realized_28d_views": 13088223.0,
+        "views_per_inr": 13.81,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 2,
+          "10,000 to 49,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Flowerexxy(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_campaign_auditor": {
+        "creators": 8,
+        "posts_bought": 18,
+        "posts_published_counted": 10,
+        "spent_inr": 988000.0,
+        "budget_utilization_pct": 98.8,
+        "predicted_views": 12689386.1,
+        "realized_28d_views": 13088223.0,
+        "views_per_inr": 13.25,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 3,
+          "10,000 to 49,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Flowerexxy(3)",
+          "GAMER AZHAR(3)"
+        ]
+      }
+    },
+    {
+      "date": "2026-08-20",
+      "eligible_pool": 15,
+      "full_planner_v2": {
+        "creators": 9,
+        "posts_bought": 19,
+        "posts_published_counted": 14,
+        "spent_inr": 1000000.0,
+        "budget_utilization_pct": 100.0,
+        "predicted_views": 12805029.47,
+        "realized_28d_views": 11312147.0,
+        "views_per_inr": 11.31,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "most_followed": {
+        "creators": 10,
+        "posts_bought": 19,
+        "posts_published_counted": 14,
+        "spent_inr": 1000000.0,
+        "budget_utilization_pct": 100.0,
+        "predicted_views": 9982709.0,
+        "realized_28d_views": 11066633.0,
+        "views_per_inr": 11.07,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 3,
+          "10,000 to 49,999": 5
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Fit Tuber(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(2)",
+          "Indian Business Podcast(2)",
+          "Ix_local_boy_100k(2)",
+          "Jitin Chawla's Centre for Career Development(2)",
+          "Diet & Fitness(2)",
+          "Indra Dhar(2)",
+          "GAMER AZHAR(2)"
+        ]
+      },
+      "planner_baseline": {
+        "creators": 8,
+        "posts_bought": 20,
+        "posts_published_counted": 14,
+        "spent_inr": 984000.0,
+        "budget_utilization_pct": 98.4,
+        "predicted_views": 13033570.0,
+        "realized_28d_views": 11312147.0,
+        "views_per_inr": 11.5,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 2
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_influencer_intel": {
+        "creators": 9,
+        "posts_bought": 19,
+        "posts_published_counted": 14,
+        "spent_inr": 1000000.0,
+        "budget_utilization_pct": 100.0,
+        "predicted_views": 13034011.5,
+        "realized_28d_views": 11312147.0,
+        "views_per_inr": 11.31,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_trend_scout": {
+        "creators": 9,
+        "posts_bought": 19,
+        "posts_published_counted": 14,
+        "spent_inr": 1000000.0,
+        "budget_utilization_pct": 100.0,
+        "predicted_views": 12805029.47,
+        "realized_28d_views": 11312147.0,
+        "views_per_inr": 11.31,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 3
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_campaign_auditor": {
+        "creators": 8,
+        "posts_bought": 20,
+        "posts_published_counted": 14,
+        "spent_inr": 984000.0,
+        "budget_utilization_pct": 98.4,
+        "predicted_views": 12805576.63,
+        "realized_28d_views": 11307557.0,
+        "views_per_inr": 11.49,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 2,
+          "10,000 to 49,999": 4
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "freefincal - Prudent DIY Investing (freefincal)(3)",
+          "WOX NEWS(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Indra Dhar(3)",
+          "Jitin Chawla's Centre for Career Development(3)",
+          "GAMER AZHAR(3)"
+        ]
+      }
+    },
+    {
+      "date": "2026-08-27",
+      "eligible_pool": 15,
+      "full_planner_v2": {
+        "creators": 10,
+        "posts_bought": 26,
+        "posts_published_counted": 14,
+        "spent_inr": 972000.0,
+        "budget_utilization_pct": 97.2,
+        "predicted_views": 12612696.36,
+        "realized_28d_views": 9365732.0,
+        "views_per_inr": 9.64,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 7,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "Jitin Chawla's Centre for Career Development(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "most_followed": {
+        "creators": 11,
+        "posts_bought": 23,
+        "posts_published_counted": 12,
+        "spent_inr": 992000.0,
+        "budget_utilization_pct": 99.2,
+        "predicted_views": 10860926.0,
+        "realized_28d_views": 8091277.0,
+        "views_per_inr": 8.16,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 2,
+          "10,000 to 49,999": 7
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Fit Tuber(1)",
+          "WOX NEWS(3)",
+          "Indian Business Podcast(2)",
+          "Ix_local_boy_100k(3)",
+          "SOWLIN FF(3)",
+          "Jitin Chawla's Centre for Career Development(2)",
+          "Diet & Fitness(2)",
+          "Indra Dhar(2)",
+          "Vibhu Raj Thakur(2)",
+          "GAMER AZHAR(2)"
+        ]
+      },
+      "planner_baseline": {
+        "creators": 10,
+        "posts_bought": 24,
+        "posts_published_counted": 11,
+        "spent_inr": 976000.0,
+        "budget_utilization_pct": 97.6,
+        "predicted_views": 13531911.0,
+        "realized_28d_views": 9361521.0,
+        "views_per_inr": 9.59,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 6,
+          "50,000 to 249,999": 2
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_influencer_intel": {
+        "creators": 10,
+        "posts_bought": 24,
+        "posts_published_counted": 11,
+        "spent_inr": 976000.0,
+        "budget_utilization_pct": 97.6,
+        "predicted_views": 13531911.0,
+        "realized_28d_views": 9361521.0,
+        "views_per_inr": 9.59,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 6,
+          "50,000 to 249,999": 2
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "WOX NEWS(1)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_trend_scout": {
+        "creators": 10,
+        "posts_bought": 26,
+        "posts_published_counted": 14,
+        "spent_inr": 972000.0,
+        "budget_utilization_pct": 97.2,
+        "predicted_views": 12612696.36,
+        "realized_28d_views": 9365732.0,
+        "views_per_inr": 9.64,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 7,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Indra Dhar(3)",
+          "Jitin Chawla's Centre for Career Development(3)",
+          "GAMER AZHAR(3)"
+        ]
+      },
+      "no_campaign_auditor": {
+        "creators": 11,
+        "posts_bought": 26,
+        "posts_published_counted": 13,
+        "spent_inr": 1000000.0,
+        "budget_utilization_pct": 100.0,
+        "predicted_views": 12613786.03,
+        "realized_28d_views": 9362508.0,
+        "views_per_inr": 9.36,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 7,
+          "50,000 to 249,999": 2
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "WOX NEWS(3)",
+          "JONATHAN GAMING(1)",
+          "Ix_local_boy_100k(3)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(1)",
+          "Indra Dhar(3)",
+          "Jitin Chawla's Centre for Career Development(2)",
+          "GAMER AZHAR(3)"
+        ]
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "eligible_pool": 12,
+      "full_planner_v2": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 864000.0,
+        "budget_utilization_pct": 86.4,
+        "predicted_views": 12003581.56,
+        "realized_28d_views": 13158240.0,
+        "views_per_inr": 15.23,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Jitin Chawla's Centre for Career Development(3)"
+        ]
+      },
+      "most_followed": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 864000.0,
+        "budget_utilization_pct": 86.4,
+        "predicted_views": 9796249.5,
+        "realized_28d_views": 13353638.0,
+        "views_per_inr": 15.46,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "50,000 to 249,999": 1,
+          "10,000 to 49,999": 4
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Total Gaming(1)",
+          "Indian Business Podcast(3)",
+          "SOWLIN FF(3)",
+          "Jitin Chawla's Centre for Career Development(3)",
+          "Diet & Fitness(3)",
+          "Vibhu Raj Thakur(3)"
+        ]
+      },
+      "planner_baseline": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 864000.0,
+        "budget_utilization_pct": 86.4,
+        "predicted_views": 11722278.5,
+        "realized_28d_views": 13158240.0,
+        "views_per_inr": 15.23,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Jitin Chawla's Centre for Career Development(3)"
+        ]
+      },
+      "no_influencer_intel": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 864000.0,
+        "budget_utilization_pct": 86.4,
+        "predicted_views": 11722278.5,
+        "realized_28d_views": 13158240.0,
+        "views_per_inr": 15.23,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Jitin Chawla's Centre for Career Development(3)"
+        ]
+      },
+      "no_trend_scout": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 864000.0,
+        "budget_utilization_pct": 86.4,
+        "predicted_views": 12003581.56,
+        "realized_28d_views": 13158240.0,
+        "views_per_inr": 15.23,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Jitin Chawla's Centre for Career Development(3)"
+        ]
+      },
+      "no_campaign_auditor": {
+        "creators": 7,
+        "posts_bought": 17,
+        "posts_published_counted": 10,
+        "spent_inr": 864000.0,
+        "budget_utilization_pct": 86.4,
+        "predicted_views": 12003581.56,
+        "realized_28d_views": 13158240.0,
+        "views_per_inr": 15.23,
+        "band_distribution": {
+          "1,000,000 or more": 2,
+          "10,000 to 49,999": 4,
+          "50,000 to 249,999": 1
+        },
+        "altered_selected": 0,
+        "altered_spend_inr": 0.0,
+        "constraint_errors": [],
+        "selected_creators": [
+          "Techno Gamerz(1)",
+          "Diet & Fitness(3)",
+          "JONATHAN GAMING(1)",
+          "Vibhu Raj Thakur(3)",
+          "SOWLIN FF(3)",
+          "Indian Business Podcast(3)",
+          "Jitin Chawla's Centre for Career Development(3)"
+        ]
+      }
+    }
+  ]
+}

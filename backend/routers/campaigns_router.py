@@ -33,6 +33,7 @@ class CampaignCreateRequest(BaseModel):
 
 class GeneratePlanRequest(BaseModel):
     provider: str | None = None
+    min_trust_score: float | None = Field(default=None, ge=0.0, le=100.0)
 
 
 class FollowUpRequest(BaseModel):
@@ -66,6 +67,7 @@ def _serialize_campaign(c: Campaign) -> dict:
 
 
 def _serialize_plan(p: CampaignPlan) -> dict:
+    summary = json.loads(p.summary_metrics_json)
     return {
         "id": p.id,
         "campaign_id": p.campaign_id,
@@ -76,10 +78,11 @@ def _serialize_plan(p: CampaignPlan) -> dict:
         "total_budget": p.total_budget,
         "total_expenditure": p.total_expenditure,
         "remaining_budget": p.remaining_budget,
+        "applied_limits": summary.get("applied_limits"),
         "selected_creators": json.loads(p.selected_creators_json),
         "strongest_rejected_candidates": json.loads(p.strongest_rejected_json),
         "sample_rejected_reasons": json.loads(p.sample_rejected_json),
-        "summary_metrics": json.loads(p.summary_metrics_json),
+        "summary_metrics": summary,
         "agent_insights": json.loads(p.agent_insights_json),
         "explanation": p.explanation,
         "approval_status": p.approval_status,
@@ -276,6 +279,8 @@ def generate_plan(
     sub = ensure_ai_access(user, db)
     c = _get_owned_campaign(campaign_id, user, db)
     c_dict = _serialize_campaign(c)
+    if req and req.min_trust_score is not None:
+        c_dict["min_trust_score"] = float(req.min_trust_score)
     out = ai_service.generate_plan_for_campaign(c_dict, provider_override=(req.provider if req else None))
     plan = out["plan"]
 

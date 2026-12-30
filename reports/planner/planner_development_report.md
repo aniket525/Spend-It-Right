@@ -12,10 +12,10 @@
 - Creators with `trust_score < 35.0` or `is_suitable == False` are excluded before optimization.
 
 ## 3. Controlled Validation Results (`2026-10-01T00:00:00Z`, Budget ₹10,00,000)
-- **Full 3-Agent Plan**: feasible=`True`, selected=`8` creators, spent=`INR 984,000`, remaining=`INR 16,000`, constraint_errors=`[]`
-- **Ablation (No Influencer Intel)**: feasible=`True`, selected=`8`, spent=`INR 984,000`
-- **Ablation (No Trend Scout)**: feasible=`True`, selected=`8`, spent=`INR 984,000`
-- **Ablation (No Campaign Auditor)**: feasible=`True`, selected=`10`, spent=`INR 876,000`
+- **Full 3-Agent Plan**: feasible=`True`, selected=`9` creators, spent=`INR 996,000`, remaining=`INR 4,000`, constraint_errors=`[]`
+- **Ablation (No Influencer Intel)**: feasible=`True`, selected=`9`, spent=`INR 996,000`
+- **Ablation (No Trend Scout)**: feasible=`True`, selected=`9`, spent=`INR 996,000`
+- **Ablation (No Campaign Auditor)**: feasible=`True`, selected=`9`, spent=`INR 996,000`
 - **Most-Followed Baseline**: feasible=`True`, selected=`11`, spent=`INR 996,000`
 - **Planner Baseline**: feasible=`True`, selected=`9`, spent=`INR 996,000`
 - **Infeasible Budget Test (INR 10,000)**: feasible=`False` (`Budget INR 10,000 is insufficient to back 4 creators (minimum 1-post cost = INR 48,000).`)
@@ -26,11 +26,12 @@
 |---|---|---:|---:|---:|---:|---:|---:|
 | Techno Gamerz | Gaming | 54,400,000 | 1 | INR 300,000 | INR 300,000 | 11,509,849 | 97.15 |
 | Dhruv Rathee | Education | 33,500,000 | 1 | INR 300,000 | INR 300,000 | 14,684,449 | 100.0 |
+| Diet & Fitness | Fitness | 20,700 | 3 | INR 12,000 | INR 36,000 | 2,943 | 30.6 |
+| The Mobile Indian | Technology | 102,000 | 3 | INR 40,000 | INR 120,000 | 4,737 | 88.1 |
 | freefincal - Prudent DIY Investing (freefincal) | Finance | 179,000 | 3 | INR 40,000 | INR 120,000 | 15,916 | 86.05 |
 | TECHNICAL SK LIGHT | Technology | 44,300 | 3 | INR 12,000 | INR 36,000 | 974 | 70.43 |
-| Jitin Chawla's Centre for Career Development | Education | 28,700 | 3 | INR 12,000 | INR 36,000 | 327 | 88.12 |
-| Suman Sangeet | Technology | 50,900 | 3 | INR 40,000 | INR 120,000 | 108 | 82.54 |
-| ET Edge | News | 10,800 | 3 | INR 12,000 | INR 36,000 | 163 | 81.06 |
+| GAMER AZHAR | Gaming | 10,900 | 3 | INR 12,000 | INR 36,000 | 702 | 27.73 |
+| ET Edge | News | 10,800 | 1 | INR 12,000 | INR 12,000 | 163 | 88.75 |
 | TGR SUVO | Gaming | 24,700 | 3 | INR 12,000 | INR 36,000 | 121,544 | 100.0 |
 
 ## 5. Readiness

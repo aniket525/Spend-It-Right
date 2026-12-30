@@ -233,6 +233,7 @@ class AIServiceManager:
             "additional_requirements": {
                 "max_creators": campaign_dict.get("max_creators"),
                 "max_posts_per_creator": campaign_dict.get("max_posts_per_creator", 3),
+                "min_trust_score": campaign_dict.get("min_trust_score"),
             },
         }
         t_p0 = time.perf_counter()
@@ -251,13 +252,29 @@ class AIServiceManager:
         llm_t0 = time.perf_counter()
         fallback_note = None
         fallback_used = False
+        llm_resps: list[Any] = []
         try:
-            resp = orch.provider.generate_text("Explain this validated campaign plan concisely using only the provided Planner numbers.", draft)
+            final_explanation, integrity = orch._generate_verified_text(
+                "Explain this validated campaign plan concisely using only the provided Planner numbers.",
+                draft,
+                lambda txt: verify_numerical_integrity(txt, plan, campaign_name=campaign_dict.get("campaign_name")),
+                llm_resps,
+            )
+            resp = llm_resps[-1]
+            if integrity.get("safe_fallback_used"):
+                fallback_used = True
+                fallback_note = (
+                    f"LLM response failed numerical integrity validation ({integrity.get('blocked_issues', [])}); "
+                    f"blocked unsupported claims and returned verified grounded explanation."
+                )
         except LLMProviderError as exc:
             fallback_used = True
             fallback_note = f"Configured model ({GEMINI_MODEL}) unavailable ({exc}); fell back explicitly to grounded deterministic explanation."
             mock_prov = create_provider("mock", "mock-deterministic-v1", pricing_table=self._orch_cfg.get("pricing_per_1m_tokens_usd", {}))
             resp = mock_prov.generate_text("Format grounded explanation.", draft)
+            final_explanation = resp.content
+            integrity = verify_numerical_integrity(final_explanation, plan, campaign_name=campaign_dict.get("campaign_name"))
+            integrity["safe_fallback_used"] = True
         llm_ms = round((time.perf_counter() - llm_t0) * 1000.0, 2)
 
         sel = plan.get("selected_creators", [])
@@ -295,6 +312,11 @@ class AIServiceManager:
             },
             "campaign_auditor": {
                 "pre_rejected_count": plan.get("pre_rejected_count", 0),
+                "recency_rejected_count": plan.get("recency_rejected_count", 0),
+                "history_rejected_count": plan.get("history_rejected_count", 0),
+                "topic_rejected_count": plan.get("topic_rejected_count", 0),
+                "auditor_rejected_count": plan.get("auditor_rejected_count", 0),
+                "final_eligible_count": plan.get("final_eligible_count", plan.get("eligible_candidates_count", 0)),
                 "low_trust_threshold": 35.0,
             },
             "pricing_policy": "Official IITG 5-tier challenge benchmark used in MILP; individual commercial estimates displayed alongside.",
@@ -320,11 +342,11 @@ class AIServiceManager:
         }
         return {
             "plan": plan,
-            "explanation": resp.content,
+            "explanation": final_explanation,
             "agent_insights": agent_insights,
             "timings": timings,
             "llm_usage": llm_usage,
-            "integrity": verify_numerical_integrity(draft, plan),
+            "integrity": integrity,
         }
 
     def run_followup(self, campaign_dict: dict[str, Any], current_plan_dict: dict[str, Any], message: str, provider_override: str | None = None) -> dict[str, Any]:
@@ -339,7 +361,11 @@ class AIServiceManager:
             "budget": float(campaign_dict["budget_inr"]),
             "currency": "INR",
             "avoid": campaign_dict.get("avoid", []),
-            "additional_requirements": {},
+            "additional_requirements": {
+                "max_creators": campaign_dict.get("max_creators"),
+                "max_posts_per_creator": campaign_dict.get("max_posts_per_creator", 3),
+                "min_trust_score": campaign_dict.get("min_trust_score"),
+            },
         }
         orch = self._build_orchestrator(provider_override=provider_override)
         orch.current_brief = dict(base_brief)
