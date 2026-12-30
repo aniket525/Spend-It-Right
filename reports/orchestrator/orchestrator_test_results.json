@@ -1,0 +1,92 @@
+[
+  {
+    "test": "01_valid_nl_request",
+    "passed": true,
+    "detail": "status=planned"
+  },
+  {
+    "test": "06_valid_json_extraction",
+    "passed": true,
+    "detail": "budget=1000000.0, topics=['gaming', 'technology']"
+  },
+  {
+    "test": "08_planner_tool_invocation",
+    "passed": true,
+    "detail": "selected=8"
+  },
+  {
+    "test": "09_plan_generation_and_usage",
+    "passed": true,
+    "detail": "tokens=759, planner_ms=1217.7"
+  },
+  {
+    "test": "15_planner_constraint_validation",
+    "passed": true,
+    "detail": "errors=[]"
+  },
+  {
+    "test": "02_missing_budget",
+    "passed": true,
+    "detail": "Please specify your total campaign budget (e.g., \u20b910,00,000)."
+  },
+  {
+    "test": "03_invalid_budget",
+    "passed": true,
+    "detail": "Please correct: budget must be > 0 (got -5000.0)."
+  },
+  {
+    "test": "04_missing_objective",
+    "passed": true,
+    "detail": "Please specify your campaign objective (e.g., brand awareness, product launch, or reach)."
+  },
+  {
+    "test": "05_ambiguous_request",
+    "passed": true,
+    "detail": "Please specify your total campaign budget (e.g., \u20b910,00,000), campaign objective (e.g., brand awareness, product launch, or reach), target domain or content topics (e.g., gaming, technology, finance)."
+  },
+  {
+    "test": "07_invalid_structured_output",
+    "passed": true,
+    "detail": "Mock LLM returned invalid JSON: {malformed"
+  },
+  {
+    "test": "10_agent_disagreement_explanation",
+    "passed": true,
+    "detail": "Agent conflict: Influencer Intel forecasts strong reach (11,143,975 views/post), but Campaign Auditor flagged reduced trust (45.0/100: ['Sudden 2-week view spike']), penalising utility_per_post to 13.728803.; Trend Scout note: matched historical topics have slowing growth (trend_boost=0.8808), slightly tempering utility."
+  },
+  {
+    "test": "11_followup_budget_modification",
+    "passed": true,
+    "detail": "new_budget=1200000.0, spent=1104000.0"
+  },
+  {
+    "test": "12_creator_replacement_request",
+    "passed": true,
+    "detail": "replaced=TGR SUVO, removed=['TGR SUVO'], added=[]"
+  },
+  {
+    "test": "13_plan_comparison",
+    "passed": true,
+    "detail": "delta_inr=0.0"
+  },
+  {
+    "test": "14_numerical_hallucination_prevention",
+    "passed": true,
+    "detail": "caught_issues=['Missing human approval requirement notice.', 'Response claims results are guaranteed.', 'Total expenditure INR 984,000 missing from explanation.']"
+  },
+  {
+    "test": "16_llm_api_failure",
+    "passed": true,
+    "detail": "Simulated LLM API failure."
+  },
+  {
+    "test": "17_invalid_model_and_missing_creds",
+    "passed": true,
+    "detail": "bad_model_rejected=True, missing_key_rejected=True"
+  },
+  {
+    "test": "18_reproducible_mock_provider",
+    "passed": true,
+    "detail": "tokens=755"
+  }
+]

@@ -1,0 +1,15 @@
+feature,level,definition
+engagement_rate,video,((likes + comments) / views) * 100; NaN if views==0 or comments is NaN
+likes_per_view,video,likes / views; NaN if views==0
+comments_per_view,video,comments / views; NaN if views==0 or comments is NaN
+views_per_subscriber,video,views / current creator subscribers (snapshot ratio)
+video_age_days,video,(collected_at - published_at) in days
+duration_seconds,video,ISO-8601 duration converted to seconds; NaN if missing
+title_clean,video,"Lowercased, whitespace-normalized title"
+description_clean,video,"Lowercased, whitespace-normalized description; empty if missing"
+description_missing,video,Boolean flag indicating missing/empty raw description
+log1p_views,video,ln(1 + views)
+log1p_likes,video,ln(1 + likes)
+log1p_comments,video,ln(1 + comments); NaN if comments is NaN
+upload_frequency_per_week,creator,(total_videos / coverage_days) * 7 across latest 40 videos
+has_365d_coverage,creator,True if creator's 40 videos span >= 365 days

@@ -1,0 +1,5 @@
+model,train_mae,tuning_mae
+RidgeRegression,0.81429,0.84521
+RandomForest,0.71769,0.84674
+HistGradientBoosting,0.6271,0.84992
+UsualResultBaseline(0),0.84602,0.85769

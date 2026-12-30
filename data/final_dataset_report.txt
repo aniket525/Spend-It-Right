@@ -1,0 +1,38 @@
+SPEND IT RIGHT - FINAL MASTER DATASET REPORT
+======================================================================
+1.  Total creators: 300 [PASS]
+2.  Total videos: 12000 [PASS]
+3.  Unique creator IDs: 300 [PASS]
+4.  Unique video IDs: 12000 [PASS]
+5.  Videos per creator: 40 for 300/300 creators (0 != 40) [PASS]
+6.  Missing likes: 0 [PASS]
+7.  Genuine zero-like videos preserved: 359 [PASS]
+8.  Missing views and comments: views=0, comments=51 [PASS]
+9.  Missing descriptions and durations: descriptions=2684, durations=2, published_at=0 [PASS]
+10. Subscriber distribution:
+    - Creators > 4,000 subs: 300/300 [PASS]
+    - Creators >= 10,000 subs: 99.00% [PASS]
+    - 4,001 - 9,999     : 3
+    - 10,000 - 49,999   : 71
+    - 50,000 - 249,999  : 82
+    - 250,000 - 999,999 : 47
+    - >= 1,000,000      : 97
+11. Domain distribution:
+    - Gaming         : 37
+    - Technology     : 36
+    - Finance        : 27
+    - News           : 27
+    - Entertainment  : 26
+    - Education      : 25
+    - Travel         : 23
+    - Fitness        : 22
+    - Food           : 22
+    - Beauty         : 20
+    - Lifestyle      : 20
+    - Sports         : 15
+12. Duplicate checks: duplicate_creators=0, duplicate_videos=0 [PASS]
+13. Sequence validation (1..40): PASS
+14. Date ordering validation (newest-to-oldest): PASS
+15. Cross-dataset validation: missing_in_creators=0, missing_in_videos=0, broken_45_remaining=0 [PASS]
+======================================================================
+OVERALL VALIDATION: PASS

@@ -1,0 +1,14 @@
+method,oof_tune_coverage_pct,oof_tune_mean_width,narrower_than_base_tr,in_75_85_band
+blend_std_asym_trainOOF_cal,79.25,2.4213,True,True
+scale_model_asym_trainOOF_cal,78.59,2.4306,True,True
+vol_blend_std_sym,79.25,2.4684,True,True
+const_asym_trainOOF_cal,79.03,2.4967,True,True
+vol_blend_std_asym,79.91,2.5066,True,True
+scale_model_asym,79.03,2.5276,True,True
+scale_model_sym,79.69,2.5408,True,True
+const_sym,79.69,2.5475,True,True
+direct_quantile_gbdt_cqr,78.81,2.5595,True,True
+const_asym,79.25,2.6541,True,True
+BASELINE_train_quantiles,78.37,2.6547,False,True
+vol_std_asym,79.25,2.7626,False,True
+vol_mad_asym,79.69,2.844,False,True

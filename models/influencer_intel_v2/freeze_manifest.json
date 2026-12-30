@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN",
+  "frozen_at_utc": "2026-12-29T11:04:03.691474+00:00",
+  "git_commit": "NOT_A_GIT_REPO",
+  "final_test_accessed_before_freeze": false,
+  "selected_key": "FS3_plus_format__Ridge_a100",
+  "selected_pi_method": "blend_std_asym_trainOOF_cal",
+  "hashes_sha256": {
+    "processed_videos_csv": "ffeb8262292e9b3c713ac273325cd865a459f322fe0ba65034a47a4a8b24262e",
+    "reproducibility_config_json": "ccafb96c557fff8d997b6c4367760e6291d7bce035477dbd8ab6d97d79b9d477",
+    "unseen_creators_csv": "ae5f70debc5eb9e75919379b5a214cf4ce467d39afbdeb52f79108a04af68346",
+    "dataset_v2_csv": "1f33ebb8b0b8b94c8498501683dac6415a3faecf2e9fcca5628603bebaca1253",
+    "frozen_model_joblib": "7bb86f3bc146dd4e9c7438b2635ed387c8d3f4484004461b00dc0e798dc29625",
+    "frozen_pi_artifacts_joblib": "c46ac6017961689363aa0cb3b77bafb4a69add5dda8b8c818442e30d5d103a9c",
+    "model_config_v2_json": "cea5d514b1c25f06a06193deb15b15707a97a979dccacb942c09604066898783",
+    "build_v2_dataset_py": "47cf3f7a26f23816b2d3a53ec9119d14140f4eb229bab534b7e7aa70e9835a9c",
+    "train_and_tune_v2_py": "ddc716e59954e6a6c278ccd3c5a1c8edc0aac88f9151a8c2a4c19ba17260b960"
+  }
+}

@@ -1,0 +1,39 @@
+.env
+__pycache__/
+*.pyc
+
+database/*.db
+frontend/node_modules/
+frontend/dist/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python testing
+.pytest_cache/
+.coverage
+
+# Environment files
+.env.*
+!.env.example
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Internal Antigravity files
+.gravitas/
+
+# Python cache
+.pytest_cache/
+
+# Environment
+.env
+
+# Playwright generated files
+frontend/test-results/
+frontend/playwright-report/
+frontend/tests/e2e/artifacts/

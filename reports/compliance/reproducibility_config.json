@@ -1,0 +1,50 @@
+{
+  "competition": "EnCode 2027 - Live2.ai Spend It Right",
+  "random_seed": 42,
+  "primary_result_metric": "views",
+  "collection_date_utc": "2026-12-26T00:00:00+00:00",
+  "date_splits_utc": {
+    "training_end_exclusive": "2026-08-06T00:00:00+00:00",
+    "tuning_start_inclusive": "2026-08-06T00:00:00+00:00",
+    "tuning_end_exclusive": "2026-10-01T00:00:00+00:00",
+    "final_test_start_inclusive": "2026-10-01T00:00:00+00:00",
+    "final_test_end_exclusive": "2026-11-26T00:00:00+00:00",
+    "buffer_30d_start_inclusive": "2026-11-26T00:00:00+00:00"
+  },
+  "forecast_and_plan_dates_utc": [
+    "2026-10-01T00:00:00+00:00",
+    "2026-10-08T00:00:00+00:00",
+    "2026-10-15T00:00:00+00:00",
+    "2026-10-22T00:00:00+00:00",
+    "2026-10-29T00:00:00+00:00"
+  ],
+  "unseen_creator_count": 30,
+  "unseen_creator_ids_file": "reports/compliance/unseen_creators.csv",
+  "evaluation_settings": {
+    "influencer_intel_min_earlier_posts": 10,
+    "influencer_intel_publication_lag_days": 7,
+    "influencer_intel_llm_sample_size": {
+      "training_creators": 100,
+      "unseen_creators": 100
+    },
+    "influencer_intel_prediction_interval": 0.8,
+    "trend_scout_min_topics": 50,
+    "trend_scout_min_posts_prev_8w": 10,
+    "campaign_auditor_sample_size": 50,
+    "campaign_auditor_altered_per_draw": {
+      "multiplier_5x": 3,
+      "continuous_delete_third": 3,
+      "unrelated_replace_5": 4
+    },
+    "campaign_auditor_draws": 20
+  },
+  "data_source_and_licence": {
+    "source": "YouTube Data API v3 (public channel and video metadata)",
+    "licence": "Google APIs Terms of Service / YouTube Terms of Service (no redistribution of raw scraped content where restricted; use download/repro scripts)",
+    "known_gaps": [
+      "Single-date collection snapshot (2026-12-25 to 2026-12-26); no multi-timestamp historical follower or view trajectories.",
+      "Only 64/300 creators span >=365 days across their latest 40 videos; high-frequency uploaders span fewer days.",
+      "51 videos have missing comments, 2684 missing descriptions, 2 missing durations; 0 missing views or likes."
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+You are evaluating a YouTube post's relative performance.
+Given:
+- Domain: {domain}
+- Publication Date (UTC): {prediction_date}
+- Caption (Title | Description snippet): {caption}
+- Views of the creator's latest 10 eligible earlier posts (oldest to newest, all >=7 days prior): {earlier_10_views}
+- Usual Views (median of those 10 posts): {usual_views}
+
+Predict:
+1. target = ln((actual_views + 1) / (usual_views + 1))
+2. An 80% prediction interval [low, high] for target.
+Return JSON: {"predicted_target": float, "low_80": float, "high_80": float}

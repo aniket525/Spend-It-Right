@@ -1,0 +1,36 @@
+{
+  "selected_model": "RidgeRegression",
+  "random_seed": 42,
+  "numeric_features": [
+    "duration_seconds",
+    "title_length",
+    "title_word_count",
+    "description_missing",
+    "description_length",
+    "description_word_count",
+    "publication_month",
+    "publication_hour",
+    "hist_log_median_views",
+    "hist_log_mean_views",
+    "hist_log_std_views",
+    "hist_trend_3_vs_10",
+    "hist_median_like_rate",
+    "hist_median_engagement_rate",
+    "hist_days_since_prev_post",
+    "hist_upload_freq_per_week"
+  ],
+  "categorical_features": [
+    "domain",
+    "publication_weekday"
+  ],
+  "train_rows": 2100,
+  "tuning_rows": 453,
+  "tuning_calibrated_interval_offsets": {
+    "q10_residual": -1.0921863172970419,
+    "q90_residual": 1.7316625508319186
+  },
+  "baseline_training_interval": {
+    "q10": -1.3954383231697218,
+    "q90": 1.2592438297128787
+  }
+}

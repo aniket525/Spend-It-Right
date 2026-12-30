@@ -1,0 +1,62 @@
+{
+  "live_status": "EXECUTED",
+  "model": "gemini-3-flash-preview",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "model_listed_available": true,
+  "available_flash_models": [
+    "gemini-2.5-flash-preview-tts",
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash-image",
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-image-preview",
+    "gemini-3.1-flash-image",
+    "gemini-3.1-flash-lite-image",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-omni-flash-preview",
+    "gemini-omni-1.1-flash",
+    "gemini-omni-1.2-flash",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts"
+  ],
+  "nl_status": "planned",
+  "nl_spent": 984000.0,
+  "nl_integrity": {
+    "passed": true,
+    "issues": []
+  },
+  "nl_usage": {
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "input_tokens": 1527,
+    "output_tokens": 1016,
+    "total_tokens": 2543,
+    "api_cost_usd": null,
+    "llm_requests": 2,
+    "planner_time_ms": 1290.71,
+    "total_response_time_ms": 16218.66
+  },
+  "missing_budget_status": "clarification_needed",
+  "followup_status": "revised",
+  "followup_spent": 1104000.0,
+  "followup_usage": {
+    "provider": "gemini",
+    "model": "gemini-3-flash-preview",
+    "input_tokens": 1713,
+    "output_tokens": 893,
+    "total_tokens": 2606,
+    "api_cost_usd": null,
+    "llm_requests": 2,
+    "planner_time_ms": 1129.1,
+    "total_response_time_ms": 13924.73
+  }
+}

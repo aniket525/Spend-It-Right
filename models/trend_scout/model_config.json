@@ -1,0 +1,32 @@
+{
+  "selected_model": "HistoricalAverage",
+  "exp_smoothing_alpha": 0.4,
+  "moving_average_weights": {
+    "prev_4w": 0.65,
+    "prev_8w_half": 0.35
+  },
+  "ridge_features": [
+    "prev_4w",
+    "prev_4w_8w",
+    "prev_12w",
+    "hist_4w_avg",
+    "last_month_growth",
+    "log_prev_4w"
+  ],
+  "min_prev_8w_posts": 10,
+  "growth_formula": "(next_4w + 5) / (prev_4w + 5)",
+  "tuning_dates": [
+    "2026-08-06",
+    "2026-08-13",
+    "2026-08-20",
+    "2026-08-27",
+    "2026-09-03"
+  ],
+  "final_test_dates": [
+    "2026-10-01",
+    "2026-10-08",
+    "2026-10-15",
+    "2026-10-22",
+    "2026-10-29"
+  ]
+}

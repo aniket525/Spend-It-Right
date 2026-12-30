@@ -1,0 +1,66 @@
+topic_id,topic_name,topic_type,keywords_or_phrases,match_rule,description
+TOP_001,Domain: Gaming,domain,gaming,domain == 'Gaming',"Posts from Gaming creators covering gameplay, esports, streams, and game updates"
+TOP_002,Domain: Technology,domain,technology,domain == 'Technology',"Posts from Technology creators covering gadgets, software, AI, and tech reviews"
+TOP_003,Domain: Finance,domain,finance,domain == 'Finance',"Posts from Finance creators covering investing, personal finance, taxes, and markets"
+TOP_004,Domain: News,domain,news,domain == 'News',"Posts from News creators covering current affairs, politics, and breaking updates"
+TOP_005,Domain: Entertainment,domain,entertainment,domain == 'Entertainment',"Posts from Entertainment creators covering comedy, sketches, reactions, and pop culture"
+TOP_006,Domain: Education,domain,education,domain == 'Education',"Posts from Education creators covering exams, coding, tutorials, and career skills"
+TOP_007,Domain: Travel,domain,travel,domain == 'Travel',"Posts from Travel creators covering destinations, itineraries, and road/rail/air trips"
+TOP_008,Domain: Fitness,domain,fitness,domain == 'Fitness',"Posts from Fitness creators covering workouts, nutrition, yoga, and health habits"
+TOP_009,Domain: Food,domain,food,domain == 'Food',"Posts from Food creators covering recipes, street food, and home cooking"
+TOP_010,Domain: Beauty,domain,beauty,domain == 'Beauty',"Posts from Beauty creators covering skincare, makeup, haircare, and styling"
+TOP_011,Domain: Lifestyle,domain,lifestyle,domain == 'Lifestyle',"Posts from Lifestyle creators covering daily routines, family life, and personal vlogs"
+TOP_012,Domain: Sports,domain,sports,domain == 'Sports',"Posts from Sports creators covering cricket, athletics, match analysis, and training"
+TOP_013,AI & Machine Learning,keyword_group,ai | artificial intelligence | chatgpt | gemini | llm | machine learning,any_word_or_phrase_in_title_or_description,"Videos discussing AI tools, LLMs, and machine learning"
+TOP_014,Smartphones & Mobile Tech,keyword_group,smartphone | iphone | samsung | oneplus | xiaomi | redmi | realme | 5g,any_word_or_phrase_in_title_or_description,Videos reviewing or comparing smartphones and mobile devices
+TOP_015,Unboxing & Gadget Reviews,keyword_group,unboxing | review | hands on | first look | budget phone,any_word_or_phrase_in_title_or_description,Videos focused on product unboxings and hands-on reviews
+TOP_016,Coding & Software Dev,keyword_group,coding | programming | python | javascript | java | dsa | web development | developer,any_word_or_phrase_in_title_or_description,Tutorials and career advice on programming and software engineering
+TOP_017,Competitive Exams (UPSC/SSC),keyword_group,upsc | ssc | ias | ips | cgl | jee | neet | exam | syllabus,any_word_or_phrase_in_title_or_description,"Preparation, strategy, and current affairs for competitive exams"
+TOP_018,Stock Market & Trading,keyword_group,stock market | nifty | sensex | trading | intraday | share market | ipo,any_word_or_phrase_in_title_or_description,"Analysis of stock markets, indices, IPOs, and trading strategies"
+TOP_019,Mutual Funds & SIP,keyword_group,mutual fund | mutual funds | sip | index fund | portfolio | compounding,any_word_or_phrase_in_title_or_description,Long-term wealth building via mutual funds and SIPs
+TOP_020,Personal Finance & Tax,keyword_group,tax | itr | income tax | gst | credit card | loan | budgeting | savings,any_word_or_phrase_in_title_or_description,"Practical personal finance, taxation, credit, and saving tips"
+TOP_021,Real Estate & Property,keyword_group,real estate | property | home loan | flat | investment property,any_word_or_phrase_in_title_or_description,"Discussions on property buying, real estate, and home loans"
+TOP_022,BGMI & Mobile Esports,keyword_group,bgmi | pubg | free fire | freefire | clutch | esports,any_word_or_phrase_in_title_or_description,"Mobile battle royale gameplay, tournaments, and esports"
+TOP_023,Minecraft & Sandbox Gaming,keyword_group,minecraft | smp | survival | hardcore | herobrine,any_word_or_phrase_in_title_or_description,"Minecraft survival, SMP, and sandbox gaming episodes"
+TOP_024,PC & Console Gaming,keyword_group,gta | valorant | elden | playstation | ps5 | rtx | pc build,any_word_or_phrase_in_title_or_description,"PC/console gaming, GTA, Valorant, and gaming hardware"
+TOP_025,Cricket Analysis & IPL,keyword_group,cricket | ipl | virat | kohli | rohit | bcci | world cup | test match,any_word_or_phrase_in_title_or_description,"Match previews, cricket commentary, and IPL coverage"
+TOP_026,Indian Politics & Policy,keyword_group,modi | parliament | election | bjp | congress | government | policy,any_word_or_phrase_in_title_or_description,"Coverage of Indian politics, elections, and public policy"
+TOP_027,Geopolitics & World Affairs,keyword_group,geopolitics | china | usa | russia | ukraine | pakistan | foreign policy,any_word_or_phrase_in_title_or_description,"International relations, defense, and geopolitical analysis"
+TOP_028,Business & Startups,keyword_group,business | startup | entrepreneur | case study | company | brand,any_word_or_phrase_in_title_or_description,"Business case studies, startups, and entrepreneurship"
+TOP_029,Podcast & Interviews,keyword_group,podcast | interview | conversation | episode | guest,any_word_or_phrase_in_title_or_description,Long-form podcasts and creator/expert interviews
+TOP_030,Skincare & Sun Protection,keyword_group,skincare | skin care | sunscreen | acne | moisturizer | serum | cleanser,any_word_or_phrase_in_title_or_description,"Skincare routines, sunscreens, serums, and skin health"
+TOP_031,Makeup & Beauty Tutorials,keyword_group,makeup | lipstick | foundation | eyeliner | concealer | bridal,any_word_or_phrase_in_title_or_description,"Makeup looks, product tests, and beauty tutorials"
+TOP_032,Haircare & Grooming,keyword_group,hair | hairfall | shampoo | hairstyle | grooming | beard,any_word_or_phrase_in_title_or_description,"Haircare routines, hairfall solutions, and personal grooming"
+TOP_033,Home Cooking & Indian Recipes,keyword_group,recipe | recipes | sabzi | paneer | biryani | masala | kitchen | homemade,any_word_or_phrase_in_title_or_description,Step-by-step Indian home cooking recipes
+TOP_034,Street Food & Food Vlogs,keyword_group,street food | food vlog | thali | dhaba | tasting | restaurant,any_word_or_phrase_in_title_or_description,Street food explorations and restaurant reviews
+TOP_035,Healthy Diet & Weight Loss,keyword_group,diet | weight loss | fat loss | protein | calories | nutrition,any_word_or_phrase_in_title_or_description,"Diet plans, calorie tracking, protein, and weight management"
+TOP_036,Gym & Strength Training,keyword_group,gym | workout | bodybuilding | biceps | chest | squat | deadlift,any_word_or_phrase_in_title_or_description,"Gym routines, strength training, and muscle building"
+TOP_037,Yoga & Holistic Wellness,keyword_group,yoga | pranayama | meditation | ayurveda | holistic | mindfulness,any_word_or_phrase_in_title_or_description,"Yoga practices, breathwork, and holistic wellness"
+TOP_038,Solo & Budget Travel,keyword_group,solo travel | backpacking | budget trip | hostel | itinerary | trip,any_word_or_phrase_in_title_or_description,"Budget travel tips, solo trips, and travel itineraries"
+TOP_039,Mountain & Himalayan Trips,keyword_group,ladakh | himachal | manali | kashmir | uttarakhand | trek | mountain,any_word_or_phrase_in_title_or_description,"Mountain trips, trekking, and Himalayan travel"
+TOP_040,Motovlogging & Road Trips,keyword_group,ride | rider | bike | motorcycle | motovlog | road trip | highway,any_word_or_phrase_in_title_or_description,"Motorcycle rides, road trips, and touring vlogs"
+TOP_041,Standup & Sketch Comedy,keyword_group,comedy | standup | funny | sketch | parody | roast | meme,any_word_or_phrase_in_title_or_description,"Standup comedy, sketches, parodies, and humorous commentary"
+TOP_042,Family & Daily Routine Vlogs,keyword_group,routine | morning routine | family | home tour | weekend | day in my life,any_word_or_phrase_in_title_or_description,"Day-in-the-life, family, and daily routine lifestyle vlogs"
+TOP_043,Cars & Auto Reviews,keyword_group,car | cars | suv | ev | mileage | auto | electric vehicle,any_word_or_phrase_in_title_or_description,"Automobile reviews, EVs, and car comparisons"
+TOP_044,Career & Study Productivity,keyword_group,career | resume | job | placement | study | productivity | tips,any_word_or_phrase_in_title_or_description,"Career guidance, placements, study habits, and productivity"
+TOP_045,Astrology & Spiritual,keyword_group,astrology | vastu | rashifal | zodiac | spiritual | mantra,any_word_or_phrase_in_title_or_description,"Astrology, Vastu, and spiritual guidance content"
+TOP_046,Short-Form Highlights,keyword_group,#shorts | short film | mini vlog | 60 seconds,any_word_or_phrase_in_title_or_description,"Short-form clips, mini vlogs, and YouTube Shorts"
+TOP_047,Festivals & Seasonal,keyword_group,diwali | holi | navratri | eid | winter | summer | monsoon,any_word_or_phrase_in_title_or_description,"Seasonal, weather, and festival-themed content"
+TOP_048,Unboxing & Budget Deals,keyword_group,amazon | flipkart | sale | discount | under 500 | under 1000,any_word_or_phrase_in_title_or_description,"E-commerce deals, sales, and budget product picks"
+TOP_049,Science & Explainers,keyword_group,science | space | isro | nasa | physics | explained | documentary,any_word_or_phrase_in_title_or_description,"Science explainers, space updates, and documentaries"
+TOP_050,Motivation & Self-Help,keyword_group,motivation | mindset | discipline | confidence | success | habits,any_word_or_phrase_in_title_or_description,"Self-improvement, mindset, and motivational talks"
+TOP_051,Tag/Term: don,historical_term,don,exact_token_in_title_or_description,Recurring historical tag/keyword 'don' discovered in pre-final-test posts
+TOP_052,Tag/Term: any,historical_term,any,exact_token_in_title_or_description,Recurring historical tag/keyword 'any' discovered in pre-final-test posts
+TOP_053,Tag/Term: other,historical_term,other,exact_token_in_title_or_description,Recurring historical tag/keyword 'other' discovered in pre-final-test posts
+TOP_054,Tag/Term: support,historical_term,support,exact_token_in_title_or_description,Recurring historical tag/keyword 'support' discovered in pre-final-test posts
+TOP_055,Tag/Term: http,historical_term,http,exact_token_in_title_or_description,Recurring historical tag/keyword 'http' discovered in pre-final-test posts
+TOP_056,Tag/Term: social,historical_term,social,exact_token_in_title_or_description,Recurring historical tag/keyword 'social' discovered in pre-final-test posts
+TOP_057,Tag/Term: media,historical_term,media,exact_token_in_title_or_description,Recurring historical tag/keyword 'media' discovered in pre-final-test posts
+TOP_058,Tag/Term: disclaimer,historical_term,disclaimer,exact_token_in_title_or_description,Recurring historical tag/keyword 'disclaimer' discovered in pre-final-test posts
+TOP_059,Tag/Term: content,historical_term,content,exact_token_in_title_or_description,Recurring historical tag/keyword 'content' discovered in pre-final-test posts
+TOP_060,Tag/Term: under,historical_term,under,exact_token_in_title_or_description,Recurring historical tag/keyword 'under' discovered in pre-final-test posts
+TOP_061,Tag/Term: educational,historical_term,educational,exact_token_in_title_or_description,Recurring historical tag/keyword 'educational' discovered in pre-final-test posts
+TOP_062,Tag/Term: research,historical_term,research,exact_token_in_title_or_description,Recurring historical tag/keyword 'research' discovered in pre-final-test posts
+TOP_063,Tag/Term: personal,historical_term,personal,exact_token_in_title_or_description,Recurring historical tag/keyword 'personal' discovered in pre-final-test posts
+TOP_064,Tag/Term: welcome,historical_term,welcome,exact_token_in_title_or_description,Recurring historical tag/keyword 'welcome' discovered in pre-final-test posts
+TOP_065,Tag/Term: journey,historical_term,journey,exact_token_in_title_or_description,Recurring historical tag/keyword 'journey' discovered in pre-final-test posts

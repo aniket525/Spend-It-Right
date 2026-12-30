@@ -1,0 +1,6 @@
+model,tuning_avg_hits_at_10,final_test_avg_hits_at_10,final_test_hits_per_date,random_baseline_expected
+MovingAverage,4.0,4.0,"[5, 5, 3, 3, 4]",2.0
+ExponentialSmoothing,4.2,3.4,"[3, 2, 5, 5, 2]",2.0
+RidgeTimeSeries,4.0,3.2,"[2, 3, 4, 3, 4]",2.0
+HistoricalAverage,4.8,2.8,"[2, 3, 3, 3, 3]",2.0
+LastMonthFastestBaseline,0.4,1.2,"[0, 1, 2, 2, 1]",2.0

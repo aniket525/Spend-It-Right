@@ -1,0 +1,7 @@
+SPEND IT RIGHT - TEMPORAL DATA LIMITATIONS
+=================================================================
+1. Creators with >= 365 days of 40-video coverage: 64 / 300 (21.33%).
+2. Do NOT assume every creator has 1 year of historical data.
+3. subscriber_count in master_creators.csv is a collection-time snapshot, NOT historical subscriber counts at each video's published_at.
+4. views, likes, and comments are cumulative collection-time totals, so older videos have longer exposure (video_age_days).
+5. Cross-sectional use (Influencer Intel, Planner, Campaign Auditor benchmarking) is valid with age-awareness; time-series growth velocity requires multi-timestamp snapshots.

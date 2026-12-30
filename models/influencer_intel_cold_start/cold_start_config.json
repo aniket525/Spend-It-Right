@@ -1,0 +1,54 @@
+{
+  "selected_method": "F2_v2_shrunk_0p5_EB_PI",
+  "final_test_used": false,
+  "k_values_tested": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    9
+  ],
+  "min_domain_creators_for_prior": 10,
+  "domains_with_domain_prior": [
+    "Entertainment",
+    "Fitness",
+    "Gaming",
+    "Technology",
+    "Travel"
+  ],
+  "global_var_prior": 1.45199,
+  "global_std_prior": 1.204986,
+  "nu0_pseudocount": 8.0,
+  "q_eb_by_method": {
+    "F3": [
+      -1.133896,
+      1.145313
+    ],
+    "F4": [
+      -1.120675,
+      1.145954
+    ],
+    "F4c_const": [
+      -1.355912,
+      1.316187
+    ],
+    "F5": [
+      -1.13042,
+      1.174175
+    ],
+    "F6": [
+      -1.141946,
+      1.119767
+    ],
+    "base_eb": [
+      -1.19168,
+      1.111317
+    ]
+  },
+  "base_train_interval": [
+    -1.395438,
+    1.259244
+  ],
+  "bundle_sha256": "57a50a5d9fa18985c48e7ef5f584c8e9f171d58830510f07b9f9054949acc6cf"
+}

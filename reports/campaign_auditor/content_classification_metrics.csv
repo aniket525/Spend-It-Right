@@ -1,0 +1,4 @@
+split,n_posts,accuracy,macro_f1
+Training,3471,0.9553,0.9544
+Tuning,757,0.7133,0.695
+Final Test,2588,0.5383,0.5606

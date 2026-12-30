@@ -1,0 +1,14 @@
+{
+  "selected_anomaly_method": "MultiSignalMaxZ",
+  "trust_features": [
+    "spike_log_ratio",
+    "gap_ratio",
+    "max_gap_fraction",
+    "topic_shift_distance",
+    "domain_shift_score",
+    "like_rate_cv"
+  ],
+  "tuning_draws": 10,
+  "final_test_draws": 20,
+  "final_test_seed": 2027
+}

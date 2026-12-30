@@ -1,0 +1,16 @@
+SPEND IT RIGHT - STAGE 2 PREPROCESSING & FEATURE ENGINEERING REPORT
+======================================================================
+Input creators: 300 | Input videos: 12000
+Output directory: C:\Users\Nitro V\.gemini\antigravity\scratch\spend-it-right\data\processed
+Created files:
+  - data/processed/processed_videos.csv (12,000 rows)
+  - data/processed/processed_creators.csv (300 rows)
+  - data/processed/trend_scout_features.csv (12,000 rows)
+  - data/processed/influencer_intel_features.csv (300 rows)
+  - data/processed/campaign_auditor_features.csv (12,000 rows)
+  - data/processed/planner_features.csv (300 rows)
+Leakage & Missingness Controls:
+  - Missing comments (51) preserved as NaN; engagement_rate also NaN when comments missing or views==0.
+  - Missing durations (2) preserved as NaN; missing descriptions (2,684) preserved & flagged.
+  - Genuine zero values (e.g. 359 zero-like videos) preserved unchanged.
+  - No scalers/encoders fitted on full dataset (unfitted blueprint saved in scripts/ml_pipeline_blueprint.py).

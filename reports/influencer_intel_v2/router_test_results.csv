@@ -1,0 +1,9 @@
+k,selected_route,n_feature_cols,predicted_target,low_80,high_80,width_80,scale,pi_ordered_ok
+0,baseline_zero_history,0,0.0,-1.39544,1.25924,2.6547,1.205,True
+1,F3_compact_ridge_EB_PI,18,-0.05838,-1.42471,1.32171,2.7464,1.205,True
+2,F3_compact_ridge_EB_PI,18,-0.05838,-1.3542,1.2505,2.6047,1.1428,True
+3,F3_compact_ridge_EB_PI,18,-0.05838,-1.29491,1.19061,2.4855,1.0905,True
+5,F3_compact_ridge_EB_PI,18,-0.05838,-1.20021,1.09495,2.2952,1.007,True
+7,F2_v2_shrunk_0p5_EB_PI,44,0.13896,-0.9846,1.18674,2.1713,0.9428,True
+9,F2_v2_shrunk_0p5_EB_PI,44,0.13896,-0.92364,1.12989,2.0535,0.8917,True
+10,frozen_v2_full_history,44,0.27791,-0.62189,1.18657,1.8085,0.5887,True

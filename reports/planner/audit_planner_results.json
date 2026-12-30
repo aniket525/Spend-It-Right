@@ -1,0 +1,2041 @@
+{
+  "task2_brief1": {
+    "eligible_pool_size": 22,
+    "A_full": {
+      "config": "A. Full Planner",
+      "num_creators": 8,
+      "total_posts": 20,
+      "total_spent": 984000.0,
+      "remaining_budget": 16000.0,
+      "expected_views": 26177335.47,
+      "low_80_views": 8782017.35,
+      "high_80_views": 147903074.53,
+      "objective_value": 126.030969,
+      "creators": [
+        {
+          "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+          "creator_name": "Techno Gamerz",
+          "domain": "Gaming",
+          "subscribers": 54400000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 11226712.59,
+          "low_80": 3766361.81,
+          "high_80": 63431375.15,
+          "trust": 97.15,
+          "trend_boost": 0.8808,
+          "risk_adj_views": 9361624.89,
+          "utility": 13.735132
+        },
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 14604177.24,
+          "low_80": 4899441.15,
+          "high_80": 82514184.14,
+          "trust": 100.0,
+          "trend_boost": 0.8826,
+          "risk_adj_views": 12177993.22,
+          "utility": 14.399279
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 15870.86,
+          "low_80": 5323.73,
+          "high_80": 89675.65,
+          "trust": 86.05,
+          "trend_boost": 0.9096,
+          "risk_adj_views": 13234.08,
+          "utility": 7.428539
+        },
+        {
+          "channel_id": "UC-fKaPnknsm7wInQKMd4nWA",
+          "creator_name": "TECHNICAL SK LIGHT",
+          "domain": "Technology",
+          "subscribers": 44300,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 971.49,
+          "low_80": 325.25,
+          "high_80": 5493.61,
+          "trust": 70.43,
+          "trend_boost": 0.8781,
+          "risk_adj_views": 809.93,
+          "utility": 4.142483
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 327.46,
+          "low_80": 109.19,
+          "high_80": 1854.83,
+          "trust": 88.12,
+          "trend_boost": 0.8787,
+          "risk_adj_views": 272.89,
+          "utility": 4.345811
+        },
+        {
+          "channel_id": "UCWhQ6p5nGu8FILUY5ZFxiAg",
+          "creator_name": "Suman Sangeet",
+          "domain": "Technology",
+          "subscribers": 50900,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 107.7,
+          "low_80": 35.47,
+          "high_80": 613.14,
+          "trust": 82.54,
+          "trend_boost": 0.8738,
+          "risk_adj_views": 89.64,
+          "utility": 3.250623
+        },
+        {
+          "channel_id": "UCoSrOvProklWfWMqII-_UVA",
+          "creator_name": "ET Edge",
+          "domain": "News",
+          "subscribers": 10800,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 162.44,
+          "low_80": 53.83,
+          "high_80": 922.43,
+          "trust": 81.06,
+          "trend_boost": 0.8947,
+          "risk_adj_views": 135.29,
+          "utility": 3.564439
+        },
+        {
+          "channel_id": "UCppubxQ_ITP10yNl82Aamzg",
+          "creator_name": "TGR SUVO",
+          "domain": "Gaming",
+          "subscribers": 24700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 98041.93,
+          "low_80": 32890.66,
+          "high_80": 553945.42,
+          "trust": 100.0,
+          "trend_boost": 0.8752,
+          "risk_adj_views": 81754.11,
+          "utility": 9.900291
+        }
+      ]
+    },
+    "B_no_intel": {
+      "config": "B. No Influencer Intel",
+      "num_creators": 8,
+      "total_posts": 20,
+      "total_spent": 984000.0,
+      "remaining_budget": 16000.0,
+      "expected_views": 22800304.5,
+      "low_80_views": 11400152.25,
+      "high_80_views": 34200456.75,
+      "objective_value": 124.135056,
+      "creators": [
+        {
+          "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+          "creator_name": "Techno Gamerz",
+          "domain": "Gaming",
+          "subscribers": 54400000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 9440241.0,
+          "low_80": 4720120.5,
+          "high_80": 14160361.5,
+          "trust": 97.15,
+          "trend_boost": 0.8808,
+          "risk_adj_views": 8260210.88,
+          "utility": 13.62803
+        },
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 13041129.0,
+          "low_80": 6520564.5,
+          "high_80": 19561693.5,
+          "trust": 100.0,
+          "trend_boost": 0.8826,
+          "risk_adj_views": 11410987.88,
+          "utility": 14.341864
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 17546.0,
+          "low_80": 8773.0,
+          "high_80": 26319.0,
+          "trust": 86.05,
+          "trend_boost": 0.9096,
+          "risk_adj_views": 15352.75,
+          "utility": 7.544765
+        },
+        {
+          "channel_id": "UC-fKaPnknsm7wInQKMd4nWA",
+          "creator_name": "TECHNICAL SK LIGHT",
+          "domain": "Technology",
+          "subscribers": 44300,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 862.5,
+          "low_80": 431.25,
+          "high_80": 1293.75,
+          "trust": 70.43,
+          "trend_boost": 0.8781,
+          "risk_adj_views": 754.69,
+          "utility": 4.098849
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 220.5,
+          "low_80": 110.25,
+          "high_80": 330.75,
+          "trust": 88.12,
+          "trend_boost": 0.8787,
+          "risk_adj_views": 192.94,
+          "utility": 4.078531
+        },
+        {
+          "channel_id": "UCWhQ6p5nGu8FILUY5ZFxiAg",
+          "creator_name": "Suman Sangeet",
+          "domain": "Technology",
+          "subscribers": 50900,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 70.0,
+          "low_80": 35.0,
+          "high_80": 105.0,
+          "trust": 82.54,
+          "trend_boost": 0.8738,
+          "risk_adj_views": 61.25,
+          "utility": 2.979602
+        },
+        {
+          "channel_id": "UCoSrOvProklWfWMqII-_UVA",
+          "creator_name": "ET Edge",
+          "domain": "News",
+          "subscribers": 10800,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 143.5,
+          "low_80": 71.75,
+          "high_80": 215.25,
+          "trust": 81.06,
+          "trend_boost": 0.8947,
+          "risk_adj_views": 125.56,
+          "utility": 3.510749
+        },
+        {
+          "channel_id": "UCppubxQ_ITP10yNl82Aamzg",
+          "creator_name": "TGR SUVO",
+          "domain": "Gaming",
+          "subscribers": 24700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 87469.0,
+          "low_80": 43734.5,
+          "high_80": 131203.5,
+          "trust": 100.0,
+          "trend_boost": 0.8752,
+          "risk_adj_views": 76535.38,
+          "utility": 9.842558
+        }
+      ]
+    },
+    "C_no_trend": {
+      "config": "C. No Trend Scout",
+      "num_creators": 8,
+      "total_posts": 20,
+      "total_spent": 984000.0,
+      "remaining_budget": 16000.0,
+      "expected_views": 26177335.47,
+      "low_80_views": 8782017.35,
+      "high_80_views": 147903074.53,
+      "objective_value": 142.44647700000002,
+      "creators": [
+        {
+          "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+          "creator_name": "Techno Gamerz",
+          "domain": "Gaming",
+          "subscribers": 54400000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 11226712.59,
+          "low_80": 3766361.81,
+          "high_80": 63431375.15,
+          "trust": 97.15,
+          "trend_boost": 1.0,
+          "risk_adj_views": 9361624.89,
+          "utility": 15.594644
+        },
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 14604177.24,
+          "low_80": 4899441.15,
+          "high_80": 82514184.14,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 12177993.22,
+          "utility": 16.315141
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 15870.86,
+          "low_80": 5323.73,
+          "high_80": 89675.65,
+          "trust": 86.05,
+          "trend_boost": 1.0,
+          "risk_adj_views": 13234.08,
+          "utility": 8.166684
+        },
+        {
+          "channel_id": "UC-fKaPnknsm7wInQKMd4nWA",
+          "creator_name": "TECHNICAL SK LIGHT",
+          "domain": "Technology",
+          "subscribers": 44300,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 971.49,
+          "low_80": 325.25,
+          "high_80": 5493.61,
+          "trust": 70.43,
+          "trend_boost": 1.0,
+          "risk_adj_views": 809.93,
+          "utility": 4.717529
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 327.46,
+          "low_80": 109.19,
+          "high_80": 1854.83,
+          "trust": 88.12,
+          "trend_boost": 1.0,
+          "risk_adj_views": 272.89,
+          "utility": 4.945943
+        },
+        {
+          "channel_id": "UCWhQ6p5nGu8FILUY5ZFxiAg",
+          "creator_name": "Suman Sangeet",
+          "domain": "Technology",
+          "subscribers": 50900,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 107.7,
+          "low_80": 35.47,
+          "high_80": 613.14,
+          "trust": 82.54,
+          "trend_boost": 1.0,
+          "risk_adj_views": 89.64,
+          "utility": 3.720014
+        },
+        {
+          "channel_id": "UCoSrOvProklWfWMqII-_UVA",
+          "creator_name": "ET Edge",
+          "domain": "News",
+          "subscribers": 10800,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 162.44,
+          "low_80": 53.83,
+          "high_80": 922.43,
+          "trust": 81.06,
+          "trend_boost": 1.0,
+          "risk_adj_views": 135.29,
+          "utility": 3.98391
+        },
+        {
+          "channel_id": "UCppubxQ_ITP10yNl82Aamzg",
+          "creator_name": "TGR SUVO",
+          "domain": "Gaming",
+          "subscribers": 24700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 98041.93,
+          "low_80": 32890.66,
+          "high_80": 553945.42,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 81754.11,
+          "utility": 11.311484
+        }
+      ]
+    },
+    "D_no_audit": {
+      "config": "D. No Campaign Auditor",
+      "num_creators": 10,
+      "total_posts": 28,
+      "total_spent": 876000.0,
+      "remaining_budget": 124000.0,
+      "expected_views": 14975811.18,
+      "low_80_views": 5024099.79,
+      "high_80_views": 84614056.07000001,
+      "objective_value": 186.81210199999998,
+      "creators": [
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 14604177.24,
+          "low_80": 4899441.15,
+          "high_80": 82514184.14,
+          "trust": 100.0,
+          "trend_boost": 0.8826,
+          "risk_adj_views": 12177993.22,
+          "utility": 14.399279
+        },
+        {
+          "channel_id": "UCG7NGzqzw97C0IBUo_ZdqlQ",
+          "creator_name": "Diet & Fitness",
+          "domain": "Fitness",
+          "subscribers": 20700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 2945.39,
+          "low_80": 987.46,
+          "high_80": 16646.21,
+          "trust": 100.0,
+          "trend_boost": 0.8887,
+          "risk_adj_views": 2455.91,
+          "utility": 6.937734
+        },
+        {
+          "channel_id": "UCV3LhAvsuoRUfv311OecnfQ",
+          "creator_name": "The Mobile Indian",
+          "domain": "Technology",
+          "subscribers": 102000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 4747.2,
+          "low_80": 1591.94,
+          "high_80": 26826.5,
+          "trust": 100.0,
+          "trend_boost": 0.8774,
+          "risk_adj_views": 3958.38,
+          "utility": 7.26844
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 15870.86,
+          "low_80": 5323.73,
+          "high_80": 89675.65,
+          "trust": 100.0,
+          "trend_boost": 0.9096,
+          "risk_adj_views": 13234.08,
+          "utility": 8.632817
+        },
+        {
+          "channel_id": "UC-fKaPnknsm7wInQKMd4nWA",
+          "creator_name": "TECHNICAL SK LIGHT",
+          "domain": "Technology",
+          "subscribers": 44300,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 971.49,
+          "low_80": 325.25,
+          "high_80": 5493.61,
+          "trust": 100.0,
+          "trend_boost": 0.8781,
+          "risk_adj_views": 809.93,
+          "utility": 5.881702
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 327.46,
+          "low_80": 109.19,
+          "high_80": 1854.83,
+          "trust": 100.0,
+          "trend_boost": 0.8787,
+          "risk_adj_views": 272.89,
+          "utility": 4.931697
+        },
+        {
+          "channel_id": "UCFRtuOlmC2BavX6cwjdAIXA",
+          "creator_name": "GAMER AZHAR",
+          "domain": "Gaming",
+          "subscribers": 10900,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 703.51,
+          "low_80": 235.35,
+          "high_80": 3979.52,
+          "trust": 100.0,
+          "trend_boost": 0.8756,
+          "risk_adj_views": 586.47,
+          "utility": 5.582735
+        },
+        {
+          "channel_id": "UCWhQ6p5nGu8FILUY5ZFxiAg",
+          "creator_name": "Suman Sangeet",
+          "domain": "Technology",
+          "subscribers": 50900,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 107.7,
+          "low_80": 35.47,
+          "high_80": 613.14,
+          "trust": 100.0,
+          "trend_boost": 0.8738,
+          "risk_adj_views": 89.64,
+          "utility": 3.93824
+        },
+        {
+          "channel_id": "UCoSrOvProklWfWMqII-_UVA",
+          "creator_name": "ET Edge",
+          "domain": "News",
+          "subscribers": 10800,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 162.44,
+          "low_80": 53.83,
+          "high_80": 922.43,
+          "trust": 100.0,
+          "trend_boost": 0.8947,
+          "risk_adj_views": 135.29,
+          "utility": 4.397285
+        },
+        {
+          "channel_id": "UCppubxQ_ITP10yNl82Aamzg",
+          "creator_name": "TGR SUVO",
+          "domain": "Gaming",
+          "subscribers": 24700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 98041.93,
+          "low_80": 32890.66,
+          "high_80": 553945.42,
+          "trust": 100.0,
+          "trend_boost": 0.8752,
+          "risk_adj_views": 81754.11,
+          "utility": 9.900291
+        }
+      ]
+    },
+    "E_planner_baseline_full_pool": {
+      "config": "E. Planner Baseline (full pool)",
+      "num_creators": 9,
+      "total_posts": 21,
+      "total_spent": 996000.0,
+      "remaining_budget": 4000.0,
+      "expected_views": 22821225.0,
+      "low_80_views": 11410612.5,
+      "high_80_views": 34231837.5,
+      "objective_value": 22821225.0,
+      "creators": [
+        {
+          "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+          "creator_name": "Techno Gamerz",
+          "domain": "Gaming",
+          "subscribers": 54400000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 9440241.0,
+          "low_80": 4720120.5,
+          "high_80": 14160361.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 9440241.0,
+          "utility": 9440241.0
+        },
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 13041129.0,
+          "low_80": 6520564.5,
+          "high_80": 19561693.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 13041129.0,
+          "utility": 13041129.0
+        },
+        {
+          "channel_id": "UCG7NGzqzw97C0IBUo_ZdqlQ",
+          "creator_name": "Diet & Fitness",
+          "domain": "Fitness",
+          "subscribers": 20700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 3050.0,
+          "low_80": 1525.0,
+          "high_80": 4575.0,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 3050.0,
+          "utility": 3050.0
+        },
+        {
+          "channel_id": "UCV3LhAvsuoRUfv311OecnfQ",
+          "creator_name": "The Mobile Indian",
+          "domain": "Technology",
+          "subscribers": 102000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 3495.0,
+          "low_80": 1747.5,
+          "high_80": 5242.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 3495.0,
+          "utility": 3495.0
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 17546.0,
+          "low_80": 8773.0,
+          "high_80": 26319.0,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 17546.0,
+          "utility": 17546.0
+        },
+        {
+          "channel_id": "UC-fKaPnknsm7wInQKMd4nWA",
+          "creator_name": "TECHNICAL SK LIGHT",
+          "domain": "Technology",
+          "subscribers": 44300,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 862.5,
+          "low_80": 431.25,
+          "high_80": 1293.75,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 862.5,
+          "utility": 862.5
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 1,
+          "price": 12000,
+          "cost": 12000,
+          "exp_views": 220.5,
+          "low_80": 110.25,
+          "high_80": 330.75,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 220.5,
+          "utility": 220.5
+        },
+        {
+          "channel_id": "UCFRtuOlmC2BavX6cwjdAIXA",
+          "creator_name": "GAMER AZHAR",
+          "domain": "Gaming",
+          "subscribers": 10900,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 789.0,
+          "low_80": 394.5,
+          "high_80": 1183.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 789.0,
+          "utility": 789.0
+        },
+        {
+          "channel_id": "UCppubxQ_ITP10yNl82Aamzg",
+          "creator_name": "TGR SUVO",
+          "domain": "Gaming",
+          "subscribers": 24700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 87469.0,
+          "low_80": 43734.5,
+          "high_80": 131203.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 87469.0,
+          "utility": 87469.0
+        }
+      ]
+    },
+    "F_most_followed_full_pool": {
+      "config": "F. Most-Followed Baseline (full pool)",
+      "num_creators": 11,
+      "total_posts": 21,
+      "total_spent": 996000.0,
+      "remaining_budget": 4000.0,
+      "expected_views": 10906562.5,
+      "low_80_views": 5453281.25,
+      "high_80_views": 16359843.75,
+      "objective_value": 10906562.5,
+      "creators": [
+        {
+          "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+          "creator_name": "Techno Gamerz",
+          "domain": "Gaming",
+          "subscribers": 54400000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 9440241.0,
+          "low_80": 4720120.5,
+          "high_80": 14160361.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 9440241.0,
+          "utility": 9440241.0
+        },
+        {
+          "channel_id": "UC5c9VlYTSvBSCaoMu_GI6gQ",
+          "creator_name": "Total Gaming",
+          "domain": "Gaming",
+          "subscribers": 46100000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 1238168.0,
+          "low_80": 619084.0,
+          "high_80": 1857252.0,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 1238168.0,
+          "utility": 1238168.0
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 2,
+          "price": 40000,
+          "cost": 80000,
+          "exp_views": 17546.0,
+          "low_80": 8773.0,
+          "high_80": 26319.0,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 17546.0,
+          "utility": 17546.0
+        },
+        {
+          "channel_id": "UCV3LhAvsuoRUfv311OecnfQ",
+          "creator_name": "The Mobile Indian",
+          "domain": "Technology",
+          "subscribers": 102000,
+          "posts": 2,
+          "price": 40000,
+          "cost": 80000,
+          "exp_views": 3495.0,
+          "low_80": 1747.5,
+          "high_80": 5242.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 3495.0,
+          "utility": 3495.0
+        },
+        {
+          "channel_id": "UCWhQ6p5nGu8FILUY5ZFxiAg",
+          "creator_name": "Suman Sangeet",
+          "domain": "Technology",
+          "subscribers": 50900,
+          "posts": 2,
+          "price": 40000,
+          "cost": 80000,
+          "exp_views": 70.0,
+          "low_80": 35.0,
+          "high_80": 105.0,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 70.0,
+          "utility": 70.0
+        },
+        {
+          "channel_id": "UC-fKaPnknsm7wInQKMd4nWA",
+          "creator_name": "TECHNICAL SK LIGHT",
+          "domain": "Technology",
+          "subscribers": 44300,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 862.5,
+          "low_80": 431.25,
+          "high_80": 1293.75,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 862.5,
+          "utility": 862.5
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 2,
+          "price": 12000,
+          "cost": 24000,
+          "exp_views": 220.5,
+          "low_80": 110.25,
+          "high_80": 330.75,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 220.5,
+          "utility": 220.5
+        },
+        {
+          "channel_id": "UCppubxQ_ITP10yNl82Aamzg",
+          "creator_name": "TGR SUVO",
+          "domain": "Gaming",
+          "subscribers": 24700,
+          "posts": 2,
+          "price": 12000,
+          "cost": 24000,
+          "exp_views": 87469.0,
+          "low_80": 43734.5,
+          "high_80": 131203.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 87469.0,
+          "utility": 87469.0
+        },
+        {
+          "channel_id": "UCG7NGzqzw97C0IBUo_ZdqlQ",
+          "creator_name": "Diet & Fitness",
+          "domain": "Fitness",
+          "subscribers": 20700,
+          "posts": 2,
+          "price": 12000,
+          "cost": 24000,
+          "exp_views": 3050.0,
+          "low_80": 1525.0,
+          "high_80": 4575.0,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 3050.0,
+          "utility": 3050.0
+        },
+        {
+          "channel_id": "UCFRtuOlmC2BavX6cwjdAIXA",
+          "creator_name": "GAMER AZHAR",
+          "domain": "Gaming",
+          "subscribers": 10900,
+          "posts": 2,
+          "price": 12000,
+          "cost": 24000,
+          "exp_views": 789.0,
+          "low_80": 394.5,
+          "high_80": 1183.5,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 789.0,
+          "utility": 789.0
+        },
+        {
+          "channel_id": "UCoSrOvProklWfWMqII-_UVA",
+          "creator_name": "ET Edge",
+          "domain": "News",
+          "subscribers": 10800,
+          "posts": 2,
+          "price": 12000,
+          "cost": 24000,
+          "exp_views": 143.5,
+          "low_80": 71.75,
+          "high_80": 215.25,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 143.5,
+          "utility": 143.5
+        }
+      ]
+    }
+  },
+  "task2_brief2": {
+    "A_full": {
+      "config": "A. Full Planner (Brief 2)",
+      "num_creators": 7,
+      "total_posts": 19,
+      "total_spent": 768000.0,
+      "remaining_budget": 232000.0,
+      "expected_views": 15651550.01,
+      "low_80_views": 5250804.16,
+      "high_80_views": 88431965.59,
+      "objective_value": 128.545108,
+      "creators": [
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 14552530.37,
+          "low_80": 4882114.54,
+          "high_80": 82222377.28,
+          "trust": 100.0,
+          "trend_boost": 0.8826,
+          "risk_adj_views": 12134926.41,
+          "utility": 14.396152
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 15814.73,
+          "low_80": 5304.9,
+          "high_80": 89358.51,
+          "trust": 86.05,
+          "trend_boost": 0.9096,
+          "risk_adj_views": 13187.27,
+          "utility": 7.425766
+        },
+        {
+          "channel_id": "UCpcEmGvsCgl1A4oA3n55-dg",
+          "creator_name": "Harish Bali Travels",
+          "domain": "Travel",
+          "subscribers": 220000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 277135.8,
+          "low_80": 92973.47,
+          "high_80": 1565832.89,
+          "trust": 96.53,
+          "trend_boost": 0.893,
+          "risk_adj_views": 231095.22,
+          "utility": 10.646519
+        },
+        {
+          "channel_id": "UCpS82qAVo8BUc2NZ40v6QFQ",
+          "creator_name": "Himalayan Stallion Academy",
+          "domain": "Fitness",
+          "subscribers": 221000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 63249.68,
+          "low_80": 21218.48,
+          "high_80": 357367.85,
+          "trust": 100.0,
+          "trend_boost": 0.8898,
+          "risk_adj_views": 52741.88,
+          "utility": 9.675033
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 326.3,
+          "low_80": 108.8,
+          "high_80": 1848.27,
+          "trust": 88.12,
+          "trend_boost": 0.8787,
+          "risk_adj_views": 271.93,
+          "utility": 4.343071
+        },
+        {
+          "channel_id": "UCPAAQI8NwT00spwk2bfPaAA",
+          "creator_name": "The Encounter By Joyce Flower",
+          "domain": "Entertainment",
+          "subscribers": 12100,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 1734.73,
+          "low_80": 581.31,
+          "high_80": 9805.95,
+          "trust": 48.09,
+          "trend_boost": 0.8892,
+          "risk_adj_views": 1446.38,
+          "utility": 3.111863
+        },
+        {
+          "channel_id": "UCH_rjIOWVRow7ApndCfc88g",
+          "creator_name": "Kirba Official",
+          "domain": "Travel",
+          "subscribers": 23500,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 8078.64,
+          "low_80": 2709.58,
+          "high_80": 45649.3,
+          "trust": 36.54,
+          "trend_boost": 0.884,
+          "risk_adj_views": 6736.38,
+          "utility": 2.8474
+        }
+      ]
+    },
+    "B_no_intel": {
+      "config": "B. No Intel (Brief 2)",
+      "num_creators": 7,
+      "total_posts": 19,
+      "total_spent": 768000.0,
+      "remaining_budget": 232000.0,
+      "expected_views": 13901586.0,
+      "low_80_views": 6950793.0,
+      "high_80_views": 20852379.0,
+      "objective_value": 127.659205,
+      "creators": [
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 13041129.0,
+          "low_80": 6520564.5,
+          "high_80": 19561693.5,
+          "trust": 100.0,
+          "trend_boost": 0.8826,
+          "risk_adj_views": 11410987.88,
+          "utility": 14.341864
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 17546.0,
+          "low_80": 8773.0,
+          "high_80": 26319.0,
+          "trust": 86.05,
+          "trend_boost": 0.9096,
+          "risk_adj_views": 15352.75,
+          "utility": 7.544765
+        },
+        {
+          "channel_id": "UCpcEmGvsCgl1A4oA3n55-dg",
+          "creator_name": "Harish Bali Travels",
+          "domain": "Travel",
+          "subscribers": 220000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 207142.5,
+          "low_80": 103571.25,
+          "high_80": 310713.75,
+          "trust": 96.53,
+          "trend_boost": 0.893,
+          "risk_adj_views": 181249.69,
+          "utility": 10.437087
+        },
+        {
+          "channel_id": "UCpS82qAVo8BUc2NZ40v6QFQ",
+          "creator_name": "Himalayan Stallion Academy",
+          "domain": "Fitness",
+          "subscribers": 221000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 52953.5,
+          "low_80": 26476.75,
+          "high_80": 79430.25,
+          "trust": 100.0,
+          "trend_boost": 0.8898,
+          "risk_adj_views": 46334.31,
+          "utility": 9.559782
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 220.5,
+          "low_80": 110.25,
+          "high_80": 330.75,
+          "trust": 88.12,
+          "trend_boost": 0.8787,
+          "risk_adj_views": 192.94,
+          "utility": 4.078531
+        },
+        {
+          "channel_id": "UCPAAQI8NwT00spwk2bfPaAA",
+          "creator_name": "The Encounter By Joyce Flower",
+          "domain": "Entertainment",
+          "subscribers": 12100,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 3260.5,
+          "low_80": 1630.25,
+          "high_80": 4890.75,
+          "trust": 48.09,
+          "trend_boost": 0.8892,
+          "risk_adj_views": 2852.94,
+          "utility": 3.402182
+        },
+        {
+          "channel_id": "UCH_rjIOWVRow7ApndCfc88g",
+          "creator_name": "Kirba Official",
+          "domain": "Travel",
+          "subscribers": 23500,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 5696.0,
+          "low_80": 2848.0,
+          "high_80": 8544.0,
+          "trust": 36.54,
+          "trend_boost": 0.884,
+          "risk_adj_views": 4984.0,
+          "utility": 2.7501
+        }
+      ]
+    },
+    "C_no_trend": {
+      "config": "C. No Trend (Brief 2)",
+      "num_creators": 7,
+      "total_posts": 19,
+      "total_spent": 768000.0,
+      "remaining_budget": 232000.0,
+      "expected_views": 15651550.01,
+      "low_80_views": 5250804.16,
+      "high_80_views": 88431965.59,
+      "objective_value": 144.179329,
+      "creators": [
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 14552530.37,
+          "low_80": 4882114.54,
+          "high_80": 82222377.28,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 12134926.41,
+          "utility": 16.311598
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 15814.73,
+          "low_80": 5304.9,
+          "high_80": 89358.51,
+          "trust": 86.05,
+          "trend_boost": 1.0,
+          "risk_adj_views": 13187.27,
+          "utility": 8.163635
+        },
+        {
+          "channel_id": "UCpcEmGvsCgl1A4oA3n55-dg",
+          "creator_name": "Harish Bali Travels",
+          "domain": "Travel",
+          "subscribers": 220000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 277135.8,
+          "low_80": 92973.47,
+          "high_80": 1565832.89,
+          "trust": 96.53,
+          "trend_boost": 1.0,
+          "risk_adj_views": 231095.22,
+          "utility": 11.922024
+        },
+        {
+          "channel_id": "UCpS82qAVo8BUc2NZ40v6QFQ",
+          "creator_name": "Himalayan Stallion Academy",
+          "domain": "Fitness",
+          "subscribers": 221000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 63249.68,
+          "low_80": 21218.48,
+          "high_80": 357367.85,
+          "trust": 100.0,
+          "trend_boost": 1.0,
+          "risk_adj_views": 52741.88,
+          "utility": 10.873184
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 326.3,
+          "low_80": 108.8,
+          "high_80": 1848.27,
+          "trust": 88.12,
+          "trend_boost": 1.0,
+          "risk_adj_views": 271.93,
+          "utility": 4.942824
+        },
+        {
+          "channel_id": "UCPAAQI8NwT00spwk2bfPaAA",
+          "creator_name": "The Encounter By Joyce Flower",
+          "domain": "Entertainment",
+          "subscribers": 12100,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 1734.73,
+          "low_80": 581.31,
+          "high_80": 9805.95,
+          "trust": 48.09,
+          "trend_boost": 1.0,
+          "risk_adj_views": 1446.38,
+          "utility": 3.499753
+        },
+        {
+          "channel_id": "UCH_rjIOWVRow7ApndCfc88g",
+          "creator_name": "Kirba Official",
+          "domain": "Travel",
+          "subscribers": 23500,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 8078.64,
+          "low_80": 2709.58,
+          "high_80": 45649.3,
+          "trust": 36.54,
+          "trend_boost": 1.0,
+          "risk_adj_views": 6736.38,
+          "utility": 3.221157
+        }
+      ]
+    },
+    "D_no_audit": {
+      "config": "D. No Audit (Brief 2)",
+      "num_creators": 8,
+      "total_posts": 22,
+      "total_spent": 804000.0,
+      "remaining_budget": 196000.0,
+      "expected_views": 15660354.92,
+      "low_80_views": 5253756.07,
+      "high_80_views": 88481727.61,
+      "objective_value": 180.77767,
+      "creators": [
+        {
+          "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+          "creator_name": "Dhruv Rathee",
+          "domain": "Education",
+          "subscribers": 33500000,
+          "posts": 1,
+          "price": 300000,
+          "cost": 300000,
+          "exp_views": 14552530.37,
+          "low_80": 4882114.54,
+          "high_80": 82222377.28,
+          "trust": 100.0,
+          "trend_boost": 0.8826,
+          "risk_adj_views": 12134926.41,
+          "utility": 14.396152
+        },
+        {
+          "channel_id": "UCG7NGzqzw97C0IBUo_ZdqlQ",
+          "creator_name": "Diet & Fitness",
+          "domain": "Fitness",
+          "subscribers": 20700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 2934.97,
+          "low_80": 983.97,
+          "high_80": 16587.34,
+          "trust": 100.0,
+          "trend_boost": 0.8887,
+          "risk_adj_views": 2447.22,
+          "utility": 6.934586
+        },
+        {
+          "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+          "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+          "domain": "Finance",
+          "subscribers": 179000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 15814.73,
+          "low_80": 5304.9,
+          "high_80": 89358.51,
+          "trust": 100.0,
+          "trend_boost": 0.9096,
+          "risk_adj_views": 13187.27,
+          "utility": 8.629594
+        },
+        {
+          "channel_id": "UCpcEmGvsCgl1A4oA3n55-dg",
+          "creator_name": "Harish Bali Travels",
+          "domain": "Travel",
+          "subscribers": 220000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 277135.8,
+          "low_80": 92973.47,
+          "high_80": 1565832.89,
+          "trust": 100.0,
+          "trend_boost": 0.893,
+          "risk_adj_views": 231095.22,
+          "utility": 11.029233
+        },
+        {
+          "channel_id": "UCpS82qAVo8BUc2NZ40v6QFQ",
+          "creator_name": "Himalayan Stallion Academy",
+          "domain": "Fitness",
+          "subscribers": 221000,
+          "posts": 3,
+          "price": 40000,
+          "cost": 120000,
+          "exp_views": 63249.68,
+          "low_80": 21218.48,
+          "high_80": 357367.85,
+          "trust": 100.0,
+          "trend_boost": 0.8898,
+          "risk_adj_views": 52741.88,
+          "utility": 9.675033
+        },
+        {
+          "channel_id": "UCeB8cZnhjprHjYqUvCM1f8g",
+          "creator_name": "Jitin Chawla's Centre for Career Development",
+          "domain": "Education",
+          "subscribers": 28700,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 326.3,
+          "low_80": 108.8,
+          "high_80": 1848.27,
+          "trust": 100.0,
+          "trend_boost": 0.8787,
+          "risk_adj_views": 271.93,
+          "utility": 4.928588
+        },
+        {
+          "channel_id": "UCPAAQI8NwT00spwk2bfPaAA",
+          "creator_name": "The Encounter By Joyce Flower",
+          "domain": "Entertainment",
+          "subscribers": 12100,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 1734.73,
+          "low_80": 581.31,
+          "high_80": 9805.95,
+          "trust": 100.0,
+          "trend_boost": 0.8892,
+          "risk_adj_views": 1446.38,
+          "utility": 6.470916
+        },
+        {
+          "channel_id": "UCH_rjIOWVRow7ApndCfc88g",
+          "creator_name": "Kirba Official",
+          "domain": "Travel",
+          "subscribers": 23500,
+          "posts": 3,
+          "price": 12000,
+          "cost": 36000,
+          "exp_views": 8078.64,
+          "low_80": 2709.58,
+          "high_80": 45649.3,
+          "trust": 100.0,
+          "trend_boost": 0.884,
+          "risk_adj_views": 6736.38,
+          "utility": 7.792556
+        }
+      ]
+    }
+  },
+  "task3_diagnostics": {
+    "candidates_after_auditor": 19,
+    "candidates_without_auditor": 22,
+    "auditor_rejected": [
+      {
+        "channel_id": "UCG7NGzqzw97C0IBUo_ZdqlQ",
+        "creator_name": "Diet & Fitness",
+        "stage": "auditor_low_trust",
+        "reasons": [
+          "Sudden 2-week view spike (z=3.61)"
+        ],
+        "trust_score": 30.59
+      },
+      {
+        "channel_id": "UCeVMnSShP_Iviwkknt83cww",
+        "creator_name": "CodeWithHarry",
+        "stage": "auditor_low_trust",
+        "reasons": [
+          "Recent 5-post topic/domain shift (domain_shift=0.12, z=3.33)"
+        ],
+        "trust_score": 34.52
+      },
+      {
+        "channel_id": "UCFRtuOlmC2BavX6cwjdAIXA",
+        "creator_name": "GAMER AZHAR",
+        "stage": "auditor_low_trust",
+        "reasons": [
+          "Recent 5-post topic/domain shift (domain_shift=0.24, z=7.16)"
+        ],
+        "trust_score": 10.67
+      }
+    ],
+    "intel_vs_nointel_spearman_utility": 0.996491,
+    "intel_top10_full": [
+      "Dhruv Rathee",
+      "Techno Gamerz",
+      "Total Gaming",
+      "Mohak Mangal",
+      "Abhinay Maths",
+      "Guru Mann Fitness",
+      "TGR SUVO",
+      "PAYAL GAMING",
+      "Geekyranjit",
+      "Sunita Swami"
+    ],
+    "intel_top10_nointel": [
+      "Dhruv Rathee",
+      "Techno Gamerz",
+      "Total Gaming",
+      "Mohak Mangal",
+      "Abhinay Maths",
+      "TGR SUVO",
+      "Guru Mann Fitness",
+      "PAYAL GAMING",
+      "Geekyranjit",
+      "Sunita Swami"
+    ],
+    "trend_boost_unique_values": [
+      0.8738,
+      0.8752,
+      0.8774,
+      0.8781,
+      0.8783,
+      0.8785,
+      0.8787,
+      0.8808,
+      0.8819,
+      0.8825,
+      0.8826,
+      0.8863,
+      0.8871,
+      0.8878,
+      0.8898,
+      0.8947,
+      0.9076,
+      0.9077,
+      0.9096
+    ],
+    "trend_matched_growth_unique": [
+      0.1588,
+      0.1683,
+      0.1828,
+      0.1874,
+      0.1886,
+      0.1903,
+      0.1911,
+      0.2051,
+      0.2126,
+      0.2165,
+      0.2171,
+      0.2421,
+      0.2474,
+      0.2517,
+      0.2654,
+      0.2981,
+      0.384,
+      0.3847,
+      0.3974
+    ],
+    "utility_scale_min": 2.86,
+    "utility_scale_median": 7.87,
+    "utility_scale_max": 14.4,
+    "utility_1m_plus": [
+      {
+        "creator_name": "Dhruv Rathee",
+        "price_per_post": 300000,
+        "usual_views": 13041129.0,
+        "expected_views": 14604177.24,
+        "utility_per_post": 14.4
+      },
+      {
+        "creator_name": "Techno Gamerz",
+        "price_per_post": 300000,
+        "usual_views": 9440241.0,
+        "expected_views": 11226712.59,
+        "utility_per_post": 13.74
+      },
+      {
+        "creator_name": "Total Gaming",
+        "price_per_post": 300000,
+        "usual_views": 1238168.0,
+        "expected_views": 1239331.42,
+        "utility_per_post": 12.17
+      },
+      {
+        "creator_name": "Mohak Mangal",
+        "price_per_post": 300000,
+        "usual_views": 1681495.5,
+        "expected_views": 1826536.95,
+        "utility_per_post": 11.88
+      },
+      {
+        "creator_name": "Abhinay Maths",
+        "price_per_post": 300000,
+        "usual_views": 306489.0,
+        "expected_views": 380766.85,
+        "utility_per_post": 10.8
+      },
+      {
+        "creator_name": "Guru Mann Fitness",
+        "price_per_post": 300000,
+        "usual_views": 64856.5,
+        "expected_views": 95828.82,
+        "utility_per_post": 10.01
+      },
+      {
+        "creator_name": "PAYAL GAMING",
+        "price_per_post": 300000,
+        "usual_views": 344403.0,
+        "expected_views": 371081.58,
+        "utility_per_post": 9.21
+      },
+      {
+        "creator_name": "Geekyranjit",
+        "price_per_post": 300000,
+        "usual_views": 232802.0,
+        "expected_views": 249266.65,
+        "utility_per_post": 9.07
+      },
+      {
+        "creator_name": "Sunita Swami",
+        "price_per_post": 300000,
+        "usual_views": 31333.0,
+        "expected_views": 36403.9,
+        "utility_per_post": 7.87
+      },
+      {
+        "creator_name": "iGyaan",
+        "price_per_post": 300000,
+        "usual_views": 25597.5,
+        "expected_views": 22521.62,
+        "utility_per_post": 6.69
+      },
+      {
+        "creator_name": "Asset Yogi",
+        "price_per_post": 300000,
+        "usual_views": 61426.0,
+        "expected_views": 67368.79,
+        "utility_per_post": 5.86
+      },
+      {
+        "creator_name": "Fit Tuber",
+        "price_per_post": 300000,
+        "usual_views": 148633.0,
+        "expected_views": 171051.26,
+        "utility_per_post": 5.56
+      }
+    ],
+    "utility_tier_250k": []
+  },
+  "task3_20pct_alteration": {
+    "eligible_count": 22,
+    "altered_count": 4,
+    "full_planner_with_auditor": {
+      "altered_selected_count": 0,
+      "altered_selected": [],
+      "altered_spend": 0,
+      "clean_expected_views": 26177335.47
+    },
+    "planner_without_auditor": {
+      "altered_selected_count": 0,
+      "altered_selected": [],
+      "altered_spend": 0,
+      "clean_expected_views": 14975811.18
+    }
+  },
+  "task4_sensitivity": {
+    "baseline": {
+      "selected": [
+        [
+          "Techno Gamerz",
+          1
+        ],
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 126.03
+    },
+    "intel_swap_mid": {
+      "selected": [
+        [
+          "Techno Gamerz",
+          1
+        ],
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 125.43
+    },
+    "intel_boost_rejected": {
+      "boosted": "Total Gaming",
+      "selected": [
+        [
+          "Techno Gamerz",
+          1
+        ],
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 126.03
+    },
+    "trend_current_uniform_2_5": {
+      "selected": [
+        [
+          "Techno Gamerz",
+          1
+        ],
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 174.5
+    },
+    "trend_domain_specific": {
+      "selected": [
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "Mohak Mangal",
+          1
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 141.16
+    },
+    "auditor_trust_45": {
+      "selected": [
+        [
+          "Total Gaming",
+          1
+        ],
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 124.46
+    },
+    "auditor_exclude_top": {
+      "selected": [
+        [
+          "Total Gaming",
+          1
+        ],
+        [
+          "Dhruv Rathee",
+          1
+        ],
+        [
+          "freefincal - Prudent DIY Investing (freefincal)",
+          3
+        ],
+        [
+          "TECHNICAL SK LIGHT",
+          3
+        ],
+        [
+          "Jitin Chawla's Centre for Career Development",
+          3
+        ],
+        [
+          "Suman Sangeet",
+          3
+        ],
+        [
+          "ET Edge",
+          3
+        ],
+        [
+          "TGR SUVO",
+          3
+        ]
+      ],
+      "obj": 124.46
+    }
+  },
+  "task6_five_dates": [
+    {
+      "date": "2026-10-01T00:00:00+00:00",
+      "full_elig": 19,
+      "full_sel": [
+        "Techno Gamerz",
+        "Dhruv Rathee",
+        "freefincal - Prudent DIY Investing (freefincal)",
+        "TECHNICAL SK LIGHT",
+        "Jitin Chawla's Centre for Career Development",
+        "Suman Sangeet",
+        "ET Edge",
+        "TGR SUVO"
+      ],
+      "full_spent": 984000.0,
+      "intel_changed_selection": false,
+      "trend_changed_selection": false,
+      "audit_changed_selection": true
+    },
+    {
+      "date": "2026-10-08T00:00:00+00:00",
+      "full_elig": 21,
+      "full_sel": [
+        "Dhruv Rathee",
+        "The Mobile Indian",
+        "freefincal - Prudent DIY Investing (freefincal)",
+        "TECHNICAL SK LIGHT",
+        "4in1GameTube",
+        "PADRU EXPRESS",
+        "Jitin Chawla's Centre for Career Development",
+        "Suman Sangeet",
+        "ET Edge",
+        "TGR SUVO"
+      ],
+      "full_spent": 960000.0,
+      "intel_changed_selection": false,
+      "trend_changed_selection": false,
+      "audit_changed_selection": true
+    },
+    {
+      "date": "2026-10-15T00:00:00+00:00",
+      "full_elig": 27,
+      "full_sel": [
+        "The Mobile Indian",
+        "freefincal - Prudent DIY Investing (freefincal)",
+        "TECHNICAL SK LIGHT",
+        "Vibhu Raj Thakur",
+        "4in1GameTube",
+        "PADRU EXPRESS",
+        "WsCube AI & Tech School",
+        "X2 CHOCO FF",
+        "Jitin Chawla's Centre for Career Development",
+        "Kinza Gaming 1M",
+        "Suman Sangeet",
+        "ET Edge",
+        "TGR SUVO"
+      ],
+      "full_spent": 976000.0,
+      "intel_changed_selection": false,
+      "trend_changed_selection": false,
+      "audit_changed_selection": true
+    },
+    {
+      "date": "2026-10-22T00:00:00+00:00",
+      "full_elig": 27,
+      "full_sel": [
+        "The Mobile Indian",
+        "freefincal - Prudent DIY Investing (freefincal)",
+        "Vibhu Raj Thakur",
+        "4in1GameTube",
+        "PADRU EXPRESS",
+        "X2 CHOCO FF",
+        "DANGER MODE",
+        "Jitin Chawla's Centre for Career Development",
+        "Kinza Gaming 1M",
+        "Suman Sangeet",
+        "ET Edge",
+        "TGR SUVO"
+      ],
+      "full_spent": 980000.0,
+      "intel_changed_selection": false,
+      "trend_changed_selection": false,
+      "audit_changed_selection": true
+    },
+    {
+      "date": "2026-10-29T00:00:00+00:00",
+      "full_elig": 32,
+      "full_sel": [
+        "The Mobile Indian",
+        "Radhika Jagtap",
+        "Paras Arora | AI for Business",
+        "Every Paisa Matters",
+        "Vibhu Raj Thakur",
+        "4in1GameTube",
+        "X2 CHOCO FF",
+        "UP GAMER 55",
+        "GAMER AZHAR",
+        "Kinza Gaming 1M",
+        "Suman Sangeet",
+        "ET Edge",
+        "TGR SUVO"
+      ],
+      "full_spent": 976000.0,
+      "intel_changed_selection": true,
+      "trend_changed_selection": false,
+      "audit_changed_selection": true
+    }
+  ]
+}

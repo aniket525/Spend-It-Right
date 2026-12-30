@@ -1,0 +1,12 @@
+SPEND IT RIGHT - STAGE 2 DATA VALIDATION REPORT
+=================================================================
+Master creators unchanged (300 rows): True [PASS]
+Master videos unchanged (12000 rows): True [PASS]
+Processed videos rows: 12000 (dup video_id=0) [PASS]
+Processed creators rows: 300 (dup channel_id=0) [PASS]
+Creator-Video ID linkage intact: True [PASS]
+Genuine zero likes preserved: 359 (expected 359) [PASS]
+Missing comments preserved as NaN: 51 (expected 51) [PASS]
+Missing engagement_rate when comments/views missing: 73 [PASS]
+Missing durations preserved as NaN: 2 (expected 2) [PASS]
+Missing descriptions flagged: 2684 [PASS]

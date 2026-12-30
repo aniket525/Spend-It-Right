@@ -1,0 +1,157 @@
+{
+  "split_used": "tuning_only (n=453, 79 creators) \u2014 ZERO final_test access",
+  "std_ddof0_ratio_h3_over_h10": 0.7274,
+  "std_ddof1_ratio_h3_over_h10": 0.8909,
+  "v2_h10_tuning_mae": 0.79742,
+  "v2_h3_tuning_mae": 0.88251,
+  "v2_h10_tuning_pred_std": 0.4492,
+  "v2_h3_tuning_pred_std": 0.4295,
+  "v2_h10_tuning_cov_pct": 79.25,
+  "v2_h3_tuning_cov_pct": 68.43,
+  "v2_h10_tuning_mean_width": 2.4213,
+  "v2_h3_tuning_mean_width": 2.1299,
+  "masked_h3_trend_nan_pct": 100.0,
+  "masked_h3_recent3_nan_pct": 100.0,
+  "feature_drift": {
+    "hist_log_std_views": {
+      "h10_mean": 0.8265,
+      "h3_mean": 0.6012,
+      "h10_std": 0.4066,
+      "h3_std": 0.4212,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.5707
+    },
+    "hist_mad_log_views": {
+      "h10_mean": 0.5217,
+      "h3_mean": 0.3506,
+      "h10_std": 0.3039,
+      "h3_std": 0.339,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.3424
+    },
+    "hist_iqr_log_views": {
+      "h10_mean": 1.0393,
+      "h3_mean": 0.6997,
+      "h10_std": 0.6176,
+      "h3_std": 0.4864,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.5051
+    },
+    "hist_skew_mean_minus_med": {
+      "h10_mean": 0.0833,
+      "h3_mean": 0.0386,
+      "h10_std": 0.2117,
+      "h3_std": 0.3287,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.2454
+    },
+    "hist_max_minus_med_log": {
+      "h10_mean": 1.5996,
+      "h3_mean": 0.7576,
+      "h10_std": 1.0013,
+      "h3_std": 0.7084,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.4158
+    },
+    "hist_med_minus_min_log": {
+      "h10_mean": 1.1518,
+      "h3_mean": 0.6417,
+      "h10_std": 0.6705,
+      "h3_std": 0.6765,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.4893
+    },
+    "hist_slope_log_ratio": {
+      "h10_mean": 0.0265,
+      "h3_mean": 0.0994,
+      "h10_std": 0.6095,
+      "h3_std": 0.6302,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.2213
+    },
+    "hist_ewma_log_ratio": {
+      "h10_mean": 0.0818,
+      "h3_mean": 0.0538,
+      "h10_std": 0.3272,
+      "h3_std": 0.3336,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 0.0,
+      "pearson_corr_h10_h3": 0.1918
+    },
+    "hist_recent1_log_ratio": {
+      "h10_mean": 0.1689,
+      "h3_mean": 0.1372,
+      "h10_std": 0.9531,
+      "h3_std": 0.7459,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.0,
+      "h3_zero_pct": 35.98,
+      "pearson_corr_h10_h3": 0.7464
+    },
+    "hist_abs_log_dur_ratio": {
+      "h10_mean": 0.936,
+      "h3_mean": 1.0488,
+      "h10_std": 1.1586,
+      "h3_std": 1.3372,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 0.44,
+      "h3_zero_pct": 0.88,
+      "pearson_corr_h10_h3": 0.6124
+    },
+    "hist_same_fmt60_frac": {
+      "h10_mean": 0.7792,
+      "h3_mean": 0.7932,
+      "h10_std": 0.2746,
+      "h3_std": 0.3099,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 1.55,
+      "h3_zero_pct": 6.18,
+      "pearson_corr_h10_h3": 0.8377
+    },
+    "hist_fmt_gap_same_minus_other": {
+      "h10_mean": 0.0414,
+      "h3_mean": 0.0743,
+      "h10_std": 1.0252,
+      "h3_std": 0.828,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 41.06,
+      "h3_zero_pct": 69.32,
+      "pearson_corr_h10_h3": 0.6619
+    },
+    "hist_fmt_switch_to_short60": {
+      "h10_mean": 0.0486,
+      "h3_mean": 0.0309,
+      "h10_std": 0.2152,
+      "h3_std": 0.1733,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 95.14,
+      "h3_zero_pct": 96.91,
+      "pearson_corr_h10_h3": 0.4937
+    },
+    "hist_fmt_switch_to_long60": {
+      "h10_mean": 0.0353,
+      "h3_mean": 0.0309,
+      "h10_std": 0.1848,
+      "h3_std": 0.1733,
+      "h3_nan_pct": 0.0,
+      "h10_zero_pct": 96.47,
+      "h3_zero_pct": 96.91,
+      "pearson_corr_h10_h3": 0.6569
+    }
+  }
+}

@@ -1,0 +1,780 @@
+{
+  "frozen_v2_sha256_before": "7bb86f3bc146dd4e9c7438b2635ed387c8d3f4484004461b00dc0e798dc29625",
+  "frozen_v2_sha256_after": "7bb86f3bc146dd4e9c7438b2635ed387c8d3f4484004461b00dc0e798dc29625",
+  "frozen_v2_unchanged": true,
+  "flag_off": {
+    "flag_env": "false",
+    "health": {
+      "status": "ok",
+      "service": "spend-it-right-backend",
+      "evaluator_demo_mode": true,
+      "payment_mode": "test"
+    },
+    "endpoints_tested": [
+      "GET /api/health",
+      "POST /api/auth/register",
+      "POST /api/campaigns",
+      "POST /api/campaigns/1/generate-plan",
+      "GET /api/campaigns/1"
+    ],
+    "http_statuses": {
+      "register": 201,
+      "create_campaign": 201,
+      "generate_plan": 200,
+      "get_campaign": 200
+    },
+    "generate_plan_http_ms": 20401.2,
+    "feasible": true,
+    "total_budget": 1000000.0,
+    "total_expenditure": 984000.0,
+    "remaining_budget": 16000.0,
+    "selected_count": 8,
+    "million_plus_count": 2,
+    "max_posts_per_creator": 3,
+    "max_budget_share": 0.3,
+    "constraints_ok": true,
+    "agent_insights_influencer_intel": {
+      "target": "log((views+1)/(usual_views+1)) with calibrated 80% prediction intervals",
+      "v2_router_enabled": false,
+      "route_counts": {
+        "influencer_intel_v1": 8
+      },
+      "total_expected_views": 26631590.75,
+      "interval_80": [
+        8934411.9,
+        150469635.05
+      ]
+    },
+    "summary_metrics": {
+      "selected_count": 8,
+      "total_posts": 20,
+      "total_expected_views": 26631590.75,
+      "total_low_80_views": 8934411.9,
+      "total_high_80_views": 150469635.05,
+      "total_objective_value": 126.6493,
+      "route_counts": {
+        "influencer_intel_v1": 8
+      }
+    },
+    "models_used_all_selected": [
+      "influencer_intel_v1"
+    ],
+    "duration_sources_all_selected": [
+      "creator_historical_median"
+    ],
+    "all_required_v2_fields_present": false,
+    "selected_summary": [
+      {
+        "creator_name": "Techno Gamerz",
+        "posts_bought": 1,
+        "total_cost": 300000,
+        "expected_views": 11518584.18,
+        "low_80_views": 3864279.54,
+        "high_80_views": 65080461.19,
+        "utility_per_post": 13.757093,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 17,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Dhruv Rathee",
+        "posts_bought": 1,
+        "total_cost": 300000,
+        "expected_views": 14695594.1,
+        "low_80_views": 4930109.88,
+        "high_80_views": 83030693.02,
+        "utility_per_post": 14.404786,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 15,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+        "posts_bought": 3,
+        "total_cost": 120000,
+        "expected_views": 15928.38,
+        "low_80_views": 5343.02,
+        "high_80_views": 90000.63,
+        "utility_per_post": 7.43137,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 35,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "TECHNICAL SK LIGHT",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 974.62,
+        "low_80_views": 326.3,
+        "high_80_views": 5511.28,
+        "utility_per_post": 4.14447,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 32,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Jitin Chawla's Centre for Career Development",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 326.93,
+        "low_80_views": 109.02,
+        "high_80_views": 1851.84,
+        "utility_per_post": 4.344567,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 25,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Suman Sangeet",
+        "posts_bought": 3,
+        "total_cost": 120000,
+        "expected_views": 107.69,
+        "low_80_views": 35.46,
+        "high_80_views": 613.11,
+        "utility_per_post": 3.250543,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 23,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "ET Edge",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 163.51,
+        "low_80_views": 54.19,
+        "high_80_views": 928.51,
+        "utility_per_post": 3.569173,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 15,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "TGR SUVO",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 121636.36,
+        "low_80_views": 40806.17,
+        "high_80_views": 687254.91,
+        "utility_per_post": 10.089027,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 29,
+        "duration_source": "creator_historical_median"
+      }
+    ],
+    "sample_response_creators_sanitized": [
+      {
+        "creator_name": "Techno Gamerz",
+        "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+        "domain": "Gaming",
+        "subscribers": 54400000,
+        "posts_bought": 1,
+        "price_per_post": 300000,
+        "total_cost": 300000,
+        "usual_views": 9440241.0,
+        "expected_views": 11518584.18,
+        "low_80_views": 3864279.54,
+        "high_80_views": 65080461.19,
+        "utility_per_post": 13.757093,
+        "trust_score": 97.15,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 17,
+        "reliability_tier": "full_history",
+        "history_disclosure": "Legacy Influencer Intel v1 (17 eligible earlier posts).",
+        "predicted_result": 0.19898,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Dhruv Rathee",
+        "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+        "domain": "Education",
+        "subscribers": 33500000,
+        "posts_bought": 1,
+        "price_per_post": 300000,
+        "total_cost": 300000,
+        "usual_views": 13041129.0,
+        "expected_views": 14695594.1,
+        "low_80_views": 4930109.88,
+        "high_80_views": 83030693.02,
+        "utility_per_post": 14.404786,
+        "trust_score": 100.0,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 15,
+        "reliability_tier": "full_history",
+        "history_disclosure": "Legacy Influencer Intel v1 (15 eligible earlier posts).",
+        "predicted_result": 0.11944,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+        "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+        "domain": "Finance",
+        "subscribers": 179000,
+        "posts_bought": 3,
+        "price_per_post": 40000,
+        "total_cost": 120000,
+        "usual_views": 17546.0,
+        "expected_views": 15928.38,
+        "low_80_views": 5343.02,
+        "high_80_views": 90000.63,
+        "utility_per_post": 7.43137,
+        "trust_score": 86.05,
+        "model_used": "influencer_intel_v1",
+        "eligible_previous_post_count": 35,
+        "reliability_tier": "full_history",
+        "history_disclosure": "Legacy Influencer Intel v1 (35 eligible earlier posts).",
+        "predicted_result": -0.09672,
+        "duration_source": "creator_historical_median"
+      }
+    ],
+    "response_top_level_keys": [
+      "campaign",
+      "integrity",
+      "plan"
+    ]
+  },
+  "flag_on": {
+    "flag_env": "true",
+    "health": {
+      "status": "ok",
+      "service": "spend-it-right-backend",
+      "evaluator_demo_mode": true,
+      "payment_mode": "test"
+    },
+    "endpoints_tested": [
+      "GET /api/health",
+      "POST /api/auth/register",
+      "POST /api/campaigns",
+      "POST /api/campaigns/1/generate-plan",
+      "GET /api/campaigns/1"
+    ],
+    "http_statuses": {
+      "register": 201,
+      "create_campaign": 201,
+      "generate_plan": 200,
+      "get_campaign": 200
+    },
+    "generate_plan_http_ms": 23865.1,
+    "feasible": true,
+    "total_budget": 1000000.0,
+    "total_expenditure": 984000.0,
+    "remaining_budget": 16000.0,
+    "selected_count": 8,
+    "million_plus_count": 2,
+    "max_posts_per_creator": 3,
+    "max_budget_share": 0.3,
+    "constraints_ok": true,
+    "agent_insights_influencer_intel": {
+      "target": "log((views+1)/(usual_views+1)) with calibrated 80% prediction intervals",
+      "v2_router_enabled": true,
+      "route_counts": {
+        "frozen_v2_full_history": 8
+      },
+      "total_expected_views": 23047570.52,
+      "interval_80": [
+        8306375.77,
+        65300006.84
+      ]
+    },
+    "summary_metrics": {
+      "selected_count": 8,
+      "total_posts": 20,
+      "total_expected_views": 23047570.52,
+      "total_low_80_views": 8306375.77,
+      "total_high_80_views": 65300006.84,
+      "total_objective_value": 124.1684,
+      "route_counts": {
+        "frozen_v2_full_history": 8
+      }
+    },
+    "models_used_all_selected": [
+      "frozen_v2_full_history"
+    ],
+    "duration_sources_all_selected": [
+      "creator_historical_median"
+    ],
+    "all_required_v2_fields_present": true,
+    "selected_summary": [
+      {
+        "creator_name": "Techno Gamerz",
+        "posts_bought": 1,
+        "total_cost": 300000,
+        "expected_views": 10654214.15,
+        "low_80_views": 4249601.78,
+        "high_80_views": 26954285.85,
+        "utility_per_post": 13.706454,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 17,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Dhruv Rathee",
+        "posts_bought": 1,
+        "total_cost": 300000,
+        "expected_views": 12000067.08,
+        "low_80_views": 3899466.77,
+        "high_80_views": 37339830.8,
+        "utility_per_post": 14.223155,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 15,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+        "posts_bought": 3,
+        "total_cost": 120000,
+        "expected_views": 16527.38,
+        "low_80_views": 4901.03,
+        "high_80_views": 56399.85,
+        "utility_per_post": 7.451081,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 35,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "TECHNICAL SK LIGHT",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 534.78,
+        "low_80_views": 155.26,
+        "high_80_views": 1858.51,
+        "utility_per_post": 3.765623,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 32,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Jitin Chawla's Centre for Career Development",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 351.04,
+        "low_80_views": 92.96,
+        "high_80_views": 1335.19,
+        "utility_per_post": 4.383408,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 25,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Suman Sangeet",
+        "posts_bought": 3,
+        "total_cost": 120000,
+        "expected_views": 63.78,
+        "low_80_views": 23.1,
+        "high_80_views": 174.8,
+        "utility_per_post": 2.885161,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 23,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "ET Edge",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 158.71,
+        "low_80_views": 50.81,
+        "high_80_views": 496.85,
+        "utility_per_post": 3.545284,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 15,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "TGR SUVO",
+        "posts_bought": 3,
+        "total_cost": 36000,
+        "expected_views": 113460.74,
+        "low_80_views": 47212.58,
+        "high_80_views": 275031.53,
+        "utility_per_post": 10.049037,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 29,
+        "duration_source": "creator_historical_median"
+      }
+    ],
+    "sample_response_creators_sanitized": [
+      {
+        "creator_name": "Techno Gamerz",
+        "channel_id": "UCX8pnu3DYUnx8qy8V_c6oHg",
+        "domain": "Gaming",
+        "subscribers": 54400000,
+        "posts_bought": 1,
+        "price_per_post": 300000,
+        "total_cost": 300000,
+        "usual_views": 9440241.0,
+        "expected_views": 10654214.15,
+        "low_80_views": 4249601.78,
+        "high_80_views": 26954285.85,
+        "utility_per_post": 13.706454,
+        "trust_score": 97.15,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 17,
+        "reliability_tier": "full_history",
+        "history_disclosure": "17 eligible earlier posts (>=7 days prior); using frozen Influencer Intel v2 full-history model.",
+        "predicted_result": 0.12097,
+        "low_80": -0.79816,
+        "high_80": 1.04916,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "Dhruv Rathee",
+        "channel_id": "UC-CSyyi47VX1lD9zyeABW3w",
+        "domain": "Education",
+        "subscribers": 33500000,
+        "posts_bought": 1,
+        "price_per_post": 300000,
+        "total_cost": 300000,
+        "usual_views": 13041129.0,
+        "expected_views": 12000067.08,
+        "low_80_views": 3899466.77,
+        "high_80_views": 37339830.8,
+        "utility_per_post": 14.223155,
+        "trust_score": 100.0,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 15,
+        "reliability_tier": "full_history",
+        "history_disclosure": "15 eligible earlier posts (>=7 days prior); using frozen Influencer Intel v2 full-history model.",
+        "predicted_result": -0.0832,
+        "low_80": -1.20727,
+        "high_80": 1.05195,
+        "duration_source": "creator_historical_median"
+      },
+      {
+        "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+        "channel_id": "UCf5H6aT6NzCQES8OJIhciTw",
+        "domain": "Finance",
+        "subscribers": 179000,
+        "posts_bought": 3,
+        "price_per_post": 40000,
+        "total_cost": 120000,
+        "usual_views": 17546.0,
+        "expected_views": 16527.38,
+        "low_80_views": 4901.03,
+        "high_80_views": 56399.85,
+        "utility_per_post": 7.451081,
+        "trust_score": 86.05,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 35,
+        "reliability_tier": "full_history",
+        "history_disclosure": "35 eligible earlier posts (>=7 days prior); using frozen Influencer Intel v2 full-history model.",
+        "predicted_result": -0.0598,
+        "low_80": -1.27523,
+        "high_80": 1.1676,
+        "duration_source": "creator_historical_median"
+      }
+    ],
+    "response_top_level_keys": [
+      "campaign",
+      "integrity",
+      "plan"
+    ]
+  },
+  "off_vs_on_comparison": {
+    "flag_off_selected_creators": [
+      "Techno Gamerz",
+      "Dhruv Rathee",
+      "freefincal - Prudent DIY Investing (freefincal)",
+      "TECHNICAL SK LIGHT",
+      "Jitin Chawla's Centre for Career Development",
+      "Suman Sangeet",
+      "ET Edge",
+      "TGR SUVO"
+    ],
+    "flag_on_selected_creators": [
+      "Techno Gamerz",
+      "Dhruv Rathee",
+      "freefincal - Prudent DIY Investing (freefincal)",
+      "TECHNICAL SK LIGHT",
+      "Jitin Chawla's Centre for Career Development",
+      "Suman Sangeet",
+      "ET Edge",
+      "TGR SUVO"
+    ],
+    "selected_set_changed": false,
+    "flag_off_total_expected_views": 26631590.75,
+    "flag_on_total_expected_views": 23047570.52,
+    "shared_creator_prediction_deltas": [
+      {
+        "creator_name": "Dhruv Rathee",
+        "v1_expected_views": 14695594.1,
+        "v2_expected_views": 12000067.08,
+        "delta": -2695527.02
+      },
+      {
+        "creator_name": "ET Edge",
+        "v1_expected_views": 163.51,
+        "v2_expected_views": 158.71,
+        "delta": -4.8
+      },
+      {
+        "creator_name": "Jitin Chawla's Centre for Career Development",
+        "v1_expected_views": 326.93,
+        "v2_expected_views": 351.04,
+        "delta": 24.11
+      },
+      {
+        "creator_name": "Suman Sangeet",
+        "v1_expected_views": 107.69,
+        "v2_expected_views": 63.78,
+        "delta": -43.91
+      },
+      {
+        "creator_name": "TECHNICAL SK LIGHT",
+        "v1_expected_views": 974.62,
+        "v2_expected_views": 534.78,
+        "delta": -439.84
+      },
+      {
+        "creator_name": "TGR SUVO",
+        "v1_expected_views": 121636.36,
+        "v2_expected_views": 113460.74,
+        "delta": -8175.62
+      },
+      {
+        "creator_name": "Techno Gamerz",
+        "v1_expected_views": 11518584.18,
+        "v2_expected_views": 10654214.15,
+        "delta": -864370.03
+      },
+      {
+        "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+        "v1_expected_views": 15928.38,
+        "v2_expected_views": 16527.38,
+        "delta": 599.0
+      }
+    ]
+  },
+  "routing_and_duration_matrix": {
+    "routing_matrix": [
+      {
+        "k": 0,
+        "model_used": "baseline_zero_history",
+        "eligible_previous_post_count": 0,
+        "reliability_tier": "no_history_baseline",
+        "predicted_result": 0.0,
+        "low_80": -1.39544,
+        "high_80": 1.25924,
+        "duration_source": "unavailable",
+        "duration_seconds_used": null
+      },
+      {
+        "k": 1,
+        "model_used": "F3_compact_ridge_EB_PI",
+        "eligible_previous_post_count": 1,
+        "reliability_tier": "high_uncertainty_cold_start",
+        "predicted_result": -0.32879,
+        "low_80": -1.63177,
+        "high_80": 0.9873,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      },
+      {
+        "k": 3,
+        "model_used": "F3_compact_ridge_EB_PI",
+        "eligible_previous_post_count": 3,
+        "reliability_tier": "high_uncertainty_cold_start",
+        "predicted_result": -0.32395,
+        "low_80": -1.4939,
+        "high_80": 0.85779,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      },
+      {
+        "k": 5,
+        "model_used": "F3_compact_ridge_EB_PI",
+        "eligible_previous_post_count": 5,
+        "reliability_tier": "high_uncertainty_cold_start",
+        "predicted_result": -0.32877,
+        "low_80": -1.39862,
+        "high_80": 0.75184,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      },
+      {
+        "k": 6,
+        "model_used": "F2_v2_shrunk_0p5_EB_PI",
+        "eligible_previous_post_count": 6,
+        "reliability_tier": "moderate_cold_start",
+        "predicted_result": -0.01166,
+        "low_80": -1.09424,
+        "high_80": 0.99791,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      },
+      {
+        "k": 9,
+        "model_used": "F2_v2_shrunk_0p5_EB_PI",
+        "eligible_previous_post_count": 9,
+        "reliability_tier": "moderate_cold_start",
+        "predicted_result": -0.02675,
+        "low_80": -1.00632,
+        "high_80": 0.88676,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      },
+      {
+        "k": 10,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 10,
+        "reliability_tier": "full_history",
+        "predicted_result": -0.14991,
+        "low_80": -0.93177,
+        "high_80": 0.63966,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      },
+      {
+        "k": 15,
+        "model_used": "frozen_v2_full_history",
+        "eligible_previous_post_count": 15,
+        "reliability_tier": "full_history",
+        "predicted_result": -0.06101,
+        "low_80": -0.84193,
+        "high_80": 0.7276,
+        "duration_source": "creator_historical_median",
+        "duration_seconds_used": 600.0
+      }
+    ],
+    "duration_matrix": {
+      "explicit_campaign_duration_30s": {
+        "duration_seconds_used": 30.0,
+        "duration_source": "campaign_requested",
+        "model_used": "frozen_v2_full_history",
+        "predicted_result": -0.03195,
+        "low_80": -0.81381,
+        "high_80": 0.75761
+      },
+      "shorts_creator_no_campaign_dur": {
+        "duration_seconds_used": 45.0,
+        "duration_source": "creator_historical_median",
+        "model_used": "frozen_v2_full_history",
+        "predicted_result": -0.05774,
+        "low_80": -0.8396,
+        "high_80": 0.73183
+      },
+      "longform_creator_no_campaign_dur": {
+        "duration_seconds_used": 900.0,
+        "duration_source": "creator_historical_median",
+        "model_used": "frozen_v2_full_history",
+        "predicted_result": -0.20484,
+        "low_80": -0.98671,
+        "high_80": 0.58472
+      },
+      "missing_duration_both_sources": {
+        "duration_seconds_used": null,
+        "duration_source": "unavailable",
+        "model_used": "frozen_v2_full_history",
+        "predicted_result": -0.40012,
+        "low_80": -1.18198,
+        "high_80": 0.38945
+      }
+    },
+    "ineligible_creators_in_planner": {
+      "feasible": false,
+      "status_reason": "Only 0 eligible candidates available; at least 4 creators are required.",
+      "pre_rejected_count": 2,
+      "sample_rejected_reasons": [
+        {
+          "channel_id": "ZERO",
+          "creator_name": "ZeroPost",
+          "reason": "Only 0 posts in prev 28d (need >= 3)"
+        },
+        {
+          "channel_id": "THREE",
+          "creator_name": "ThreePost",
+          "reason": "Only 2 posts in prev 28d (need >= 3)"
+        }
+      ],
+      "agent_failures": []
+    }
+  },
+  "planner_utility_checks": [
+    {
+      "creator_name": "Techno Gamerz",
+      "expected_views": 10654214.15,
+      "low_80_views": 4249601.78,
+      "high_80_views": 26954285.85,
+      "interval_ordered": true,
+      "utility_per_post": 13.706454,
+      "downside_gap": 6404612.37,
+      "risk_adj_views_pre_mult": 9053061.06,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "Dhruv Rathee",
+      "expected_views": 12000067.08,
+      "low_80_views": 3899466.77,
+      "high_80_views": 37339830.8,
+      "interval_ordered": true,
+      "utility_per_post": 14.223155,
+      "downside_gap": 8100600.31,
+      "risk_adj_views_pre_mult": 9974917.0,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "freefincal - Prudent DIY Investing (freefincal)",
+      "expected_views": 16527.38,
+      "low_80_views": 4901.03,
+      "high_80_views": 56399.85,
+      "interval_ordered": true,
+      "utility_per_post": 7.451081,
+      "downside_gap": 11626.35,
+      "risk_adj_views_pre_mult": 13620.79,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "TECHNICAL SK LIGHT",
+      "expected_views": 534.78,
+      "low_80_views": 155.26,
+      "high_80_views": 1858.51,
+      "interval_ordered": true,
+      "utility_per_post": 3.765623,
+      "downside_gap": 379.52,
+      "risk_adj_views_pre_mult": 439.9,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "Jitin Chawla's Centre for Career Development",
+      "expected_views": 351.04,
+      "low_80_views": 92.96,
+      "high_80_views": 1335.19,
+      "interval_ordered": true,
+      "utility_per_post": 4.383408,
+      "downside_gap": 258.08,
+      "risk_adj_views_pre_mult": 286.52,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "Suman Sangeet",
+      "expected_views": 63.78,
+      "low_80_views": 23.1,
+      "high_80_views": 174.8,
+      "interval_ordered": true,
+      "utility_per_post": 2.885161,
+      "downside_gap": 40.68,
+      "risk_adj_views_pre_mult": 53.61,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "ET Edge",
+      "expected_views": 158.71,
+      "low_80_views": 50.81,
+      "high_80_views": 496.85,
+      "interval_ordered": true,
+      "utility_per_post": 3.545284,
+      "downside_gap": 107.9,
+      "risk_adj_views_pre_mult": 131.74,
+      "model_used": "frozen_v2_full_history"
+    },
+    {
+      "creator_name": "TGR SUVO",
+      "expected_views": 113460.74,
+      "low_80_views": 47212.58,
+      "high_80_views": 275031.53,
+      "interval_ordered": true,
+      "utility_per_post": 10.049037,
+      "downside_gap": 66248.16,
+      "risk_adj_views_pre_mult": 96898.7,
+      "model_used": "frozen_v2_full_history"
+    }
+  ]
+}

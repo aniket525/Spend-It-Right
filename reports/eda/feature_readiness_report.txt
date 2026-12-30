@@ -1,0 +1,33 @@
+SPEND IT RIGHT - DATA QUALITY, LEAKAGE RISKS & ML AGENT READINESS
+===========================================================================
+
+1. DATA QUALITY & LEAKAGE RISKS:
+   - Missing values: likes=0, views=0, comments=51 (0.425%), descriptions=2684 (22.37%), durations=2 (0.017%), published_at=0.
+   - Leakage risks:
+     * CURRENT SUBSCRIBERS (master_creators.subscribers): Snapshot at collection time, NOT historical subscriber count at each video's published_at. Using current subscribers to predict historical views introduces target/temporal leakage.
+     * CURRENT VIEWS, LIKES, COMMENTS: Snapshot cumulative counts; older videos have had more time to accumulate views/likes/comments than newly published videos (age-exposure bias).
+     * VIDEO SEQUENCE (1..40): Encodes relative upload recency within the latest 40 videos, not an intrinsic content feature.
+   - Safe pre-publication / content features: domain, title, description (and missing flag), duration, published_at (day-of-week, hour, seasonality), and video_age_days as an exposure control.
+   - Historical evaluation note: Accurate historical forecasting requires time-series snapshots or out-of-time splits with age-normalized targets (e.g., views_per_day), not random train/test splits on cumulative totals.
+
+2. ML AGENT DATA READINESS:
+   1) Trend Scout:
+      - Role: Detect rising topics, keywords, formats, and high-engagement domains.
+      - Usable columns: domain, title, description, published_at, duration, views, likes, comments.
+      - Additional data needed: Video tags/topics, audio/transcripts, and multi-timestamp view velocity snapshots.
+      - Realistic capability & limits: Can rank current viral topics/keywords and domain engagement rates; cannot measure true velocity without repeated snapshots.
+   2) Influencer Intel:
+      - Role: Profile and score creators on consistency, audience engagement, and reach.
+      - Usable columns: channel_id, creator_name, domain, subscribers, views, likes, comments, published_at, video_sequence.
+      - Additional data needed: Audience demographics, brand-safety/sponsored-video labels, and historical subscriber growth.
+      - Realistic capability & limits: Strong for cross-sectional creator benchmarking (median views, engagement rate, upload cadence); cannot estimate historical growth rate.
+   3) Campaign Auditor:
+      - Role: Flag anomalous engagement, disabled comments, or underperforming/outlier campaigns.
+      - Usable columns: views, likes, comments, subscribers, engagement_rate, views_per_subscriber, domain.
+      - Additional data needed: Campaign spend/CPM, conversion/click data, and sponsored post identifiers.
+      - Realistic capability & limits: Can detect statistical anomalies (e.g., abnormal like/view ratios, 0-view or disabled-comment posts); cannot audit ROI without spend data.
+   4) Planner:
+      - Role: Recommend creator mixes and budget allocations across domains and subscriber tiers.
+      - Usable columns: domain, subscribers, median_views, avg_engagement_rate, views_per_subscriber, creator_analysis metrics.
+      - Additional data needed: Creator pricing/rate cards and campaign budget constraints.
+      - Realistic capability & limits: Can optimize expected reach/engagement per creator tier & domain using median historical baselines; requires pricing data for true cost-per-view optimization.

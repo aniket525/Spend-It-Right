@@ -1,0 +1,9 @@
+dataset,creator_count,video_count,unique_video_count,duplicate_video_count,missing_metrics,overall_status
+youtube_videos.csv (Batch 1 initial),5,200,200,0,description:53; video_sequence:COL_MISSING,ISSUES_FOUND
+youtube_videos_latest40.csv (Batch 1),5,200,200,0,description:53,PASS
+youtube_videos_remaining65.csv (Batches 2-4),65,2600,2600,0,description:617,PASS
+master_youtube_videos.csv (Master Raw B1-B4),70,2800,2800,0,description:670,PASS
+youtube_videos_batch5_old.csv,23,835,835,0,description:274; duration:1,PASS
+youtube_videos_batch5.csv (Batch 5),23,835,835,0,description:274; duration:1,PASS
+youtube_videos_batch6.csv (Batch 6),23,920,920,0,description:199,PASS
+cleaned_videos.csv (Processed),70,2800,2800,0,description:670,PASS

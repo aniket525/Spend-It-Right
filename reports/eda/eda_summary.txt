@@ -1,0 +1,51 @@
+SPEND IT RIGHT - STAGE 1 EXPLORATORY DATA ANALYSIS SUMMARY
+===========================================================================
+1. DATA STRUCTURE:
+   - master_creators.csv: 300 rows x 11 cols | unique channel_ids=300
+   - master_videos.csv  : 12000 rows x 13 cols | unique video_ids=12000
+   - channel_id linkage : all creators in videos=True, all videos in creators=True
+
+2. CREATOR ANALYSIS (N=300):
+   - Subscribers: min=4,090, median=237,000, mean=3,460,478, max=75,700,000
+   - Subscriber tiers:
+     * 4,001-9,999     :   3 (1.00%)
+     * 10,000-49,999   :  71 (23.67%)
+     * 50,000-249,999  :  82 (27.33%)
+     * 250,000-999,999 :  47 (15.67%)
+     * 1,000,000+      :  97 (32.33%)
+   - Domain counts (12 domains, min=15 Sports, max=37 Gaming):
+     * Gaming         : 37
+     * Technology     : 36
+     * Finance        : 27
+     * News           : 27
+     * Entertainment  : 26
+     * Education      : 25
+     * Travel         : 23
+     * Fitness        : 22
+     * Food           : 22
+     * Beauty         : 20
+     * Lifestyle      : 20
+     * Sports         : 15
+
+3. VIDEO PERFORMANCE (N=12,000):
+   - Views   : min=0, median=17,486, mean=891,185.9, max=144,011,078
+   - Likes   : min=0, median=374, mean=24,607.9, max=6,346,700
+   - Comments: min=0, median=13, mean=809.2, max=367,088 (51 missing)
+
+4. DOMAIN PERFORMANCE (Top/Bottom by Median Views & Avg Engagement):
+   - Highest median views: Entertainment (416,361)
+   - Lowest median views : News (1,404)
+   - Highest avg engagement rate: Gaming (4.35%)
+   - Lowest avg engagement rate : Food (2.35%)
+   (Note: Observed differences reflect sample composition and channel sizes, not causal domain effects.)
+
+5. ENGAGEMENT ANALYSIS:
+   - Overall engagement rate ((likes+comments)/views*100): mean=3.10%, median=2.39% (51 videos excluded due to missing comments, 8 with 0 views)
+   - Mean views per subscriber: 0.512 (median=0.056)
+
+6. DATE AND TIME ANALYSIS:
+   - Earliest published_at: 2017-12-09T15:21:22+00:00
+   - Latest published_at  : 2026-12-26T15:30:37+00:00
+   - Total span           : 3304 days (~9.05 years)
+   - Creators with >= 365 days of 40-video coverage: 64 / 300 (21.33%)
+   - Distribution note: Heavily skewed toward recent 2026 uploads because each creator contributes their latest 40 videos; high-frequency uploaders span only weeks while low-frequency uploaders span multiple years.

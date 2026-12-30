@@ -1,0 +1,23 @@
+{
+  "processed_videos_sha256": "ffeb8262292e9b3c713ac273325cd865a459f322fe0ba65034a47a4a8b24262e",
+  "reproducibility_config_sha256": "ccafb96c557fff8d997b6c4367760e6291d7bce035477dbd8ab6d97d79b9d477",
+  "unseen_creators_sha256": "ae5f70debc5eb9e75919379b5a214cf4ce467d39afbdeb52f79108a04af68346",
+  "dataset_v2_sha256": "1f33ebb8b0b8b94c8498501683dac6415a3faecf2e9fcca5628603bebaca1253",
+  "total_rows": 4114,
+  "split_counts": {
+    "final_test": {
+      "training_creator": 1230,
+      "unseen_creator": 171
+    },
+    "training": {
+      "training_creator": 2100,
+      "unseen_creator": 131
+    },
+    "tuning": {
+      "training_creator": 453,
+      "unseen_creator": 29
+    }
+  },
+  "h3_trend_all_nan_count": 4114,
+  "h3_trend_non_nan_count": 0
+}

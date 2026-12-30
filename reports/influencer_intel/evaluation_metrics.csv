@@ -1,0 +1,6 @@
+split,n_posts,n_creators,baseline_mae,model_mae,mae_improvement,model_80_coverage_pct,baseline_80_coverage_pct,model_interval_width,baseline_interval_width
+Training (training_creators),2100,104,0.84602,0.81429,0.03173,81.14,80.0,2.8238,2.6547
+Tuning (training_creators),453,79,0.85769,0.84521,0.01247,79.69,78.37,2.8238,2.6547
+Final Test (training_creators),1230,145,0.91175,0.91354,-0.00179,77.56,79.02,2.8238,2.6547
+"Final Test (unseen_creators, all history)",171,17,0.86697,0.86416,0.00282,78.95,80.12,2.8238,2.6547
+"Final Test (unseen_creators, latest 3 posts)",171,17,0.86697,0.88353,-0.01656,76.61,80.12,2.8238,2.6547

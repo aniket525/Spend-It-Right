@@ -1,0 +1,166 @@
+{
+  "models_list_status": 200,
+  "gemini_3_8_flash_metadata": {
+    "version": "3.0",
+    "displayName": "Gemini 3.8 Flash",
+    "supportedGenerationMethods": [
+      "generateContent",
+      "countTokens",
+      "createCachedContent",
+      "batchGenerateContent"
+    ],
+    "inputTokenLimit": 1048576,
+    "outputTokenLimit": 65536
+  },
+  "available_flash_models": [
+    "gemini-2.5-flash-preview-tts",
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash-image",
+    "gemini-3-flash-preview",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-image-preview",
+    "gemini-3.1-flash-image",
+    "gemini-3.1-flash-lite-image",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-omni-flash-preview",
+    "gemini-omni-1.1-flash",
+    "gemini-omni-1.2-flash",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts"
+  ],
+  "gemini_3_8_flash_probe_3_attempts": [
+    {
+      "attempt": 1,
+      "status_code": 503,
+      "latency_ms": 3782.75,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Sun, 27 Dec 2026 12:16:32 GMT",
+        "server": "scaffolding on HTTPServer2"
+      },
+      "body_json": {
+        "error": {
+          "code": 503,
+          "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+          "status": "UNAVAILABLE"
+        }
+      },
+      "body_text_snippet": null
+    },
+    {
+      "attempt": 2,
+      "status_code": 503,
+      "latency_ms": 4807.52,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Sun, 27 Dec 2026 12:16:39 GMT",
+        "server": "scaffolding on HTTPServer2"
+      },
+      "body_json": {
+        "error": {
+          "code": 503,
+          "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+          "status": "UNAVAILABLE"
+        }
+      },
+      "body_text_snippet": null
+    },
+    {
+      "attempt": 3,
+      "status_code": 503,
+      "latency_ms": 1974.83,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Sun, 27 Dec 2026 12:16:45 GMT",
+        "server": "scaffolding on HTTPServer2"
+      },
+      "body_json": {
+        "error": {
+          "code": 503,
+          "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+          "status": "UNAVAILABLE"
+        }
+      },
+      "body_text_snippet": null
+    }
+  ],
+  "alternative_flash_single_probes": {
+    "gemini-3.7-flash": {
+      "attempt": 1,
+      "status_code": null,
+      "latency_ms": 30313.88,
+      "exception": "ReadTimeout",
+      "detail": "The read operation timed out"
+    },
+    "gemini-3-flash-preview": {
+      "attempt": 1,
+      "status_code": 200,
+      "latency_ms": 2426.34,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Sun, 27 Dec 2026 12:17:17 GMT",
+        "server": "scaffolding on HTTPServer2"
+      },
+      "body_json": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "SUCCESS.",
+                  "thoughtSignature": "EpkECpYEAVjVB3upCOBKb6ZEO8Fpin7MtWJ9vvx0O65SVCLs2swa/xvIzgkM749Q6ardwG+8tL4CsUfF+cgmT7z4KJ2mfwfuswWpT5KpvueMS+CEC+snhvzUGmU+JyzfL0WPn4xv6KYK90c7pzSqJldHaBlNKum0ZQyTMtPrqb6cbNrllHCj52+pyQrLkmUE5M2wHafvOIVU3BIMdFiFBx/OJVHFbtgDuEvcgd7wMkrazPKyv260w4xju4YPXGUCHAn3SROOUhqXWqjVwOMyq5amf1+h1uyjwZlynYCdRePMrWUJHqI0VUcx/9JGwOBTIrYafvgVHQXXwFfRyEwCGcU7DmH//Eb+paM4jXNQIVwFS40ISwmk4nvuUtdsn17BqkQ7PuNohUAFz4cRb9Z9mcCw5uJ/paBSQkvfDAAeF1nOuGubEnEU85HLGdI04Y0LxJXb/Amg4aoSBO7iBzIyjy0vN4H+INOERnjRdOHQIlbqD0okS7YvcEU9a01oc+uJa03GFju4y8bwLbpVPXqOdqRcMtpW/s4tiTtzQdHRHDKpzqjLQg39bYjKlkWXtsl6Qu7fIM+0qbyumOXad2CdTtyBDv+N/XnqVjqKpBcKZXMyGkCl4oqaMxG2Qc0UtnHzHHuhGy7K502xRHQ1HA9uVrPWsCUJuTO+4tDQ7ZokUK3lkBuAnRx3JpHlbVHtAyTr77ymngDNZ/FBqrzr"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 7,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 110,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "thoughtsTokenCount": 101,
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3-flash-preview",
+        "responseId": "zAExa9KdD8K6g8UPiqyvkAw"
+      },
+      "body_text_snippet": null
+    },
+    "gemini-2.5-flash": {
+      "attempt": 1,
+      "status_code": 404,
+      "latency_ms": 867.77,
+      "headers": {
+        "content-type": "application/json; charset=UTF-8",
+        "date": "Sun, 27 Dec 2026 12:17:18 GMT",
+        "server": "scaffolding on HTTPServer2"
+      },
+      "body_json": {
+        "error": {
+          "code": 404,
+          "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+          "status": "NOT_FOUND"
+        }
+      },
+      "body_text_snippet": null
+    }
+  }
+}

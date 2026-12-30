@@ -1,0 +1,23 @@
+{
+  "default_budget_inr": 1000000,
+  "default_duration_days": 28,
+  "constraints": {
+    "min_creators": 4,
+    "max_million_plus_creators": 2,
+    "max_posts_per_creator": 3,
+    "max_budget_share_per_creator": 0.35
+  },
+  "objective_parameters": {
+    "risk_aversion_lambda": 0.25,
+    "trend_boost_alpha": 0.15,
+    "trend_boost_bounds": [0.85, 1.30],
+    "low_trust_threshold": 35.0
+  },
+  "five_evaluation_dates_utc": [
+    "2026-10-01T00:00:00+00:00",
+    "2026-10-08T00:00:00+00:00",
+    "2026-10-15T00:00:00+00:00",
+    "2026-10-22T00:00:00+00:00",
+    "2026-10-29T00:00:00+00:00"
+  ]
+}

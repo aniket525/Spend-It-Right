@@ -1,0 +1,107 @@
+SPEND IT RIGHT - COMPLETE DATASET AUDIT REPORT
+===========================================================================
+
+PART 1: CREATOR DATA AUDIT
+---------------------------------------------------------------------------
+  Batch 1 (data/verified_creators.csv): 5 creators
+  Batch 2 (data/creator_batch2.csv): 20 creators
+  Batch 3 (data/creator_batch3.csv): 20 creators
+  Batch 4 (data/creator_batch4.csv): 25 creators
+  Batch 5 (data/verified_batch5.csv): 23 creators
+  Batch 6 (data/verified_batch6.csv): 23 creators
+  Total creator rows across Batches 1-6: 116
+  Total unique channel_ids across Batches 1-6: 116
+  Duplicate channel_ids across Batches 1-6: 0
+  Duplicate creator_names across Batches 1-6: 0
+  Missing channel_ids: 0
+  Missing creator_names: 0
+  Missing domains: 0
+  Missing subscriber counts: 0
+  Master creators (data/master_creators.csv): 70 rows (Batches 1-4 only; missing Batches 5-6)
+
+PART 2: VIDEO DATA AUDIT (ALL FILES)
+---------------------------------------------------------------------------
+  youtube_videos.csv (Batch 1 initial): rows=200, creators=5, unique_videos=200, dups=0, missing=[description:53; video_sequence:COL_MISSING]
+  youtube_videos_latest40.csv (Batch 1): rows=200, creators=5, unique_videos=200, dups=0, missing=[description:53]
+  youtube_videos_remaining65.csv (Batches 2-4): rows=2600, creators=65, unique_videos=2600, dups=0, missing=[description:617]
+  master_youtube_videos.csv (Master Raw B1-B4): rows=2800, creators=70, unique_videos=2800, dups=0, missing=[description:670]
+  youtube_videos_batch5_old.csv: rows=835, creators=23, unique_videos=835, dups=0, missing=[description:274; duration:1]
+  youtube_videos_batch5.csv (Batch 5): rows=835, creators=23, unique_videos=835, dups=0, missing=[description:274; duration:1]
+  youtube_videos_batch6.csv (Batch 6): rows=920, creators=23, unique_videos=920, dups=0, missing=[description:199]
+  cleaned_videos.csv (Processed): rows=2800, creators=70, unique_videos=2800, dups=0, missing=[description:670]
+
+PART 3: LATEST 40 VIDEOS CHECK (CANONICAL BATCHES 1-6)
+---------------------------------------------------------------------------
+  Creators with 40 videos: 112
+  Creators with <40 videos: 4
+  Sequence continuity failures: 0
+  Date ordering failures: 0
+
+PART 4: LIKES, COMMENTS, AND VIEWS AUDIT (CANONICAL BATCHES 1-6)
+---------------------------------------------------------------------------
+  views     : available=4555, missing=0 (0.00%), zeros=9 (0.20%)
+  likes     : available=4555, missing=0 (0.00%), zeros=200 (4.39%)
+  comments  : available=4555, missing=0 (0.00%), zeros=962 (21.12%)
+  NOTE: All collection scripts (collect_videos.py, collect_remaining_videos.py,
+  collect_batch5_videos.py, collect_batch6_videos.py) use stats.get('likeCount', 0)
+  and stats.get('commentCount', 0), which silently converts unavailable/disabled
+  YouTube API metrics into 0. Genuine zeros cannot be separated from missing metrics.
+
+PART 5: CROSS-BATCH CONSISTENCY
+---------------------------------------------------------------------------
+  Cross-batch duplicate channel_ids (Batches 1-6): 0
+  Cross-batch duplicate video_ids (Canonical B1-B6): 0
+  Creators in Batches 1-6 missing from video files: 0
+  master_youtube_videos.csv rows: 2800 (Batches 1-4 only) vs 4555 total canonical raw videos
+
+PART 6: DATE AND DATA QUALITY CHECK
+---------------------------------------------------------------------------
+  Earliest publication date: 2019-02-11 22:24:56+00:00
+  Latest publication date: 2026-12-26 13:54:30+00:00
+  Invalid/missing dates: 0
+  Creators covering >= 12 months: 18 / 116
+  Invalid ISO-8601 durations: 13
+  Empty titles: 0
+  Missing descriptions: 1143
+  Videos per month (recent 12 months):
+    2026-01: 89
+    2026-02: 90
+    2026-03: 71
+    2026-04: 65
+    2026-05: 80
+    2026-06: 118
+    2026-07: 180
+    2026-08: 184
+    2026-09: 179
+    2026-10: 354
+    2026-11: 756
+    2026-12: 1999
+
+PART 7: PREPROCESSING AUDIT
+---------------------------------------------------------------------------
+  Raw data preserved: YES (master_youtube_videos.csv untouched)
+  Processed file: data/processed/cleaned_videos.csv (2800 rows, 22 cols)
+  Processed duplicate video_ids: 0
+  Matches latest raw dataset (Batches 1-6)?: NO (only covers Batches 1-4: 2800 vs 4555)
+  Division-by-zero protection: YES (np.where(views > 0, ..., 0))
+  Log transforms: YES (np.log1p on non-negative clipped views/likes/comments)
+
+PART 9: FINAL VERDICT
+---------------------------------------------------------------------------
+  1. Total creator rows (Batches 1-6): 116
+  2. Unique creators across all batches: 116
+  3. Total videos (Canonical Batches 1-6): 4555
+  4. Unique videos (Canonical Batches 1-6): 4555
+  5. Duplicate creators across Batches 1-6: 0
+  6. Duplicate videos across Canonical Batches 1-6: 0
+  7. Creators with 40 videos: 112
+  8. Creators with fewer than 40 videos: 4
+  9. Videos missing views (null): 0
+ 10. Videos missing likes (null): 0 (Note: 200 zeros)
+ 11. Videos missing comments (null): 0 (Note: 962 zeros)
+ 12. Videos missing descriptions: 1143
+ 13. Is latest-40 collection working correctly?: YES (with minor <40 counts in Batches 2-4 where pagination stopped at 40 playlist items)
+ 14. Is the dataset suitable for ML preprocessing?: YES, after merging Batches 5-6 into master datasets and handling disabled/zero likes & comments.
+ 15. Problems to fix before training: (a) Merge Batches 5 & 6 into master_creators.csv and master_youtube_videos.csv; (b) Re-run preprocess_data.py; (c) Distinguish unavailable/disabled likes & comments from genuine 0.
+ 16. Next step: Update merge_creators.py and merge_videos.py to include Batches 5 & 6, regenerate master & processed datasets.
+ OVERALL CLASSIFICATION: READY WITH MINOR ISSUES (raw Batches 1-6) / NEEDS FIXES (master & processed datasets are stale at Batches 1-4)

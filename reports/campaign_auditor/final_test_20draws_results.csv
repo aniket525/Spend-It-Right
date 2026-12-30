@@ -1,0 +1,4 @@
+method,caught_total_of_10,caught_multiplier_of_3,caught_delete_of_3,caught_unrelated_of_4,false_positives_of_40
+IsolationForest,4.8,0.5,0.4,3.9,5.2
+MultiSignalMaxZ,4.7,0.55,0.25,3.9,5.3
+SuddenJumpBaseline,2.35,1.05,0.6,0.7,7.65
