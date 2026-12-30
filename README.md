@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Spend It Right — AI-Powered Influencer Investment & Campaign Planning Platform
 
 > **"Make Every Creator Investment Count."**  
@@ -27,3 +28,7 @@ Given a campaign brief and a fixed budget, **Spend It Right** helps brand manage
 - `gemini-3.8-flash` experienced upstream `HTTP 503` high demand during testing, so `gemini-3-flash-preview` is configured as the primary live Gemini model (with automatic fallback to grounded deterministic explanations if an API error occurs).
 - Live Razorpay keys are optional; development mode uses HMAC-SHA256 backend signature verification.
 - Docker daemon execution was not run on the authoring host because `docker` CLI is not installed on that machine.
+=======
+# Spend-It-Right
+An AI-powered influencer discovery and campaign planning platform that helps businesses identify the right content creators for their advertising campaigns by analysing creator performance, audience metrics, and engagement data.
+>>>>>>> e183dd90ec5bf7160dff123d0a1c676b15e64dd2
