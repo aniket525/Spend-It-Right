@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../api";
-import { Campaign, CampaignPlan } from "../types";
+import { Campaign, CampaignPlan, NicheEvidence } from "../types";
 import { MarkdownMessage } from "./MarkdownMessage";
 
 interface SpendingPlanDashboardProps {
@@ -87,6 +87,85 @@ const DURATION_SOURCE_LABELS: Record<string, { label: string; hint: string }> = 
 };
 
 const isFiniteNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+type RelevanceBadgeKey = "strict" | "broad" | "secondary" | "rejected";
+
+const RELEVANCE_BADGE_META: Record<RelevanceBadgeKey, { label: string; className: string }> = {
+  strict: {
+    label: "Strict Niche Match",
+    className: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+  },
+  broad: {
+    label: "Broad Domain Match",
+    className: "bg-amber-50 text-amber-800 border border-amber-200",
+  },
+  secondary: {
+    label: "Secondary Match",
+    className: "bg-sky-50 text-sky-800 border border-sky-200",
+  },
+  rejected: {
+    label: "Rejected",
+    className: "bg-rose-50 text-rose-700 border border-rose-200",
+  },
+};
+
+const NICHE_TIER_LABELS: Record<string, string> = {
+  dedicated_ev: "Dedicated EV",
+  automotive_reviewer: "Automotive Reviewer",
+  ev_battery_specialist: "EV Battery Specialist",
+  tech_with_ev_coverage: "Tech with EV Coverage",
+  validated_niche_match: "Validated Niche Match",
+  weak_niche_match: "Weak Niche Match",
+  secondary_finance_news_policy: "Secondary (Finance / News / Policy)",
+  excluded_non_ev: "Excluded (Non-EV)",
+  excluded_unrelated: "Excluded (Unrelated)",
+};
+
+function classifyRelevanceBadge(
+  isSelectedOrEligible: boolean,
+  evidence?: NicheEvidence | null,
+  reasonText?: string | null,
+  matchTypes?: string[]
+): RelevanceBadgeKey {
+  const tier = evidence?.niche_tier?.toLowerCase() || "";
+  const reason = (evidence?.classification_reason || evidence?.reason || reasonText || "").toLowerCase();
+
+  if (tier === "secondary_finance_news_policy" || reason.includes("secondary pr/policy") || reason.includes("finance-news-policy")) {
+    return "secondary";
+  }
+  if (
+    tier === "dedicated_ev" ||
+    tier === "automotive_reviewer" ||
+    tier === "ev_battery_specialist" ||
+    tier === "validated_niche_match"
+  ) {
+    return evidence?.matched === false ? "rejected" : "strict";
+  }
+  if (tier === "tech_with_ev_coverage" || tier === "weak_niche_match") {
+    return "broad";
+  }
+  if (!isSelectedOrEligible || tier === "excluded_non_ev" || tier === "excluded_unrelated" || evidence?.matched === false) {
+    return "rejected";
+  }
+  if (matchTypes && matchTypes.some((t) => t.toLowerCase().includes("strict") || t.toLowerCase().includes("niche"))) {
+    return "strict";
+  }
+  return "broad";
+}
+
+interface RelevanceEvidenceItem {
+  key: string;
+  creator_name: string;
+  primary_domain: string;
+  is_eligible: boolean;
+  badge: RelevanceBadgeKey;
+  niche_tier_label: string;
+  relevance_score: number | null;
+  relevant_video_count: number | null;
+  videos_checked: number | null;
+  relevant_video_titles: string[];
+  classification_reason: string;
+}
 
 export const SpendingPlanDashboard: React.FC<SpendingPlanDashboardProps> = ({
   campaign,
@@ -196,6 +275,51 @@ export const SpendingPlanDashboard: React.FC<SpendingPlanDashboardProps> = ({
       {plan.agent_insights?.domain_coverage_note && (
         <div className="rounded-xl border border-cyan-200 bg-cyan-50/70 p-3.5 text-xs text-cyan-900">{plan.agent_insights.domain_coverage_note}</div>
       )}
+      {(() => {
+        const avail = (plan.summary_metrics as any)?.creator_availability_recommendation;
+        if (!avail || avail.status === "sufficient") return null;
+        return (
+          <div className={`rounded-2xl border p-5 text-sm shadow-sm ${avail.status === "none_available" ? "border-rose-200 bg-rose-50/70 text-rose-900" : "border-amber-200 bg-amber-50/70 text-amber-950"}`}>
+            <h3 className="font-bold">Creator Availability Recommendation</h3>
+            <div className="mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+              <div className="rounded-lg bg-white/80 px-3 py-2"><span className="text-slate-500">Requested</span><p className="text-base font-bold">{avail.requested_creators}</p></div>
+              <div className="rounded-lg bg-white/80 px-3 py-2"><span className="text-slate-500">Verified Eligible</span><p className="text-base font-bold">{avail.eligible_count}</p></div>
+              <div className="rounded-lg bg-white/80 px-3 py-2"><span className="text-slate-500">Recommended</span><p className="text-base font-bold">{avail.recommended_creators}</p></div>
+              <div className="rounded-lg bg-white/80 px-3 py-2"><span className="text-slate-500">Shortage</span><p className="text-base font-bold">{avail.shortage}</p></div>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed">{avail.explanation}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {avail.status === "insufficient" && avail.recommended_creators >= 4 && (
+                <button
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    setError(null);
+                    try {
+                      await api.acceptRecommendedCreators(campaign.id);
+                      setActionMsg(`Accepted recommended target (${avail.recommended_creators} creators). Original requested target (${avail.requested_creators}) preserved in history.`);
+                      onRefresh();
+                    } catch (err: any) {
+                      setError(err.message || "Failed to accept recommendation.");
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                  className="coral-gradient rounded-lg px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+                >
+                  Accept Recommendation ({avail.recommended_creators} Creators)
+                </button>
+              )}
+              <button
+                onClick={onEditCampaign}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Revise Target
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Top Header & Approval Bar */}
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:flex-row lg:items-center">
@@ -506,6 +630,198 @@ export const SpendingPlanDashboard: React.FC<SpendingPlanDashboardProps> = ({
             {plan.agent_insights.disagreements_and_resolutions?.map((d, i) => (
               <div key={i} className="rounded-lg bg-amber-50/70 p-2.5 text-amber-900">{d}</div>
             ))}
+
+            {/* Strict Creator Relevance Evidence (current plan version only) */}
+            {(() => {
+              const seen = new Set<string>();
+              const items: RelevanceEvidenceItem[] = [];
+
+              for (const c of plan.selected_creators) {
+                const key = c.channel_id || c.creator_name;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const ev = c.niche_evidence;
+                const badge = classifyRelevanceBadge(true, ev, c.topic_match_reason || c.selection_reason, c.topic_match_types);
+                const titles = ev?.relevant_video_titles || ev?.sample_matching_titles || [];
+                const relCount = isFiniteNumber(ev?.relevant_video_count)
+                  ? ev.relevant_video_count
+                  : isFiniteNumber(ev?.matching_videos)
+                    ? ev.matching_videos
+                    : null;
+                items.push({
+                  key,
+                  creator_name: c.creator_name,
+                  primary_domain: ev?.primary_domain || c.domain || "Not provided",
+                  is_eligible: true,
+                  badge,
+                  niche_tier_label: ev?.niche_tier
+                    ? NICHE_TIER_LABELS[ev.niche_tier] || ev.niche_tier
+                    : badge === "broad"
+                      ? "Broad Domain (No strict tier metadata)"
+                      : "Not provided",
+                  relevance_score: isFiniteNumber(ev?.score) ? ev.score : null,
+                  relevant_video_count: relCount,
+                  videos_checked: isFiniteNumber(ev?.videos_checked) ? ev.videos_checked : null,
+                  relevant_video_titles: titles.slice(0, 3),
+                  classification_reason:
+                    ev?.classification_reason ||
+                    ev?.reason ||
+                    c.topic_match_reason ||
+                    c.selection_reason ||
+                    "No detailed classification reason provided for this plan version.",
+                });
+              }
+
+              for (const r of plan.strongest_rejected_candidates) {
+                const key = r.channel_id || r.creator_name;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const ev = r.niche_evidence;
+                const badge = classifyRelevanceBadge(false, ev, r.topic_match_reason || r.selection_reason, r.topic_match_types);
+                const titles = ev?.relevant_video_titles || ev?.sample_matching_titles || [];
+                const relCount = isFiniteNumber(ev?.relevant_video_count)
+                  ? ev.relevant_video_count
+                  : isFiniteNumber(ev?.matching_videos)
+                    ? ev.matching_videos
+                    : null;
+                items.push({
+                  key,
+                  creator_name: r.creator_name,
+                  primary_domain: ev?.primary_domain || r.domain || "Not provided",
+                  is_eligible: false,
+                  badge,
+                  niche_tier_label: ev?.niche_tier ? NICHE_TIER_LABELS[ev.niche_tier] || ev.niche_tier : "Not provided",
+                  relevance_score: isFiniteNumber(ev?.score) ? ev.score : null,
+                  relevant_video_count: relCount,
+                  videos_checked: isFiniteNumber(ev?.videos_checked) ? ev.videos_checked : null,
+                  relevant_video_titles: titles.slice(0, 3),
+                  classification_reason:
+                    ev?.classification_reason ||
+                    ev?.reason ||
+                    r.topic_match_reason ||
+                    "Eligible pool candidate not selected in final allocation.",
+                });
+              }
+
+              for (const r of plan.sample_rejected_reasons) {
+                const key = r.channel_id || r.creator_name;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const ev = r.niche_evidence;
+                const badge = classifyRelevanceBadge(false, ev, r.reason);
+                const titles = ev?.relevant_video_titles || ev?.sample_matching_titles || [];
+                const relCount = isFiniteNumber(ev?.relevant_video_count)
+                  ? ev.relevant_video_count
+                  : isFiniteNumber(ev?.matching_videos)
+                    ? ev.matching_videos
+                    : null;
+                items.push({
+                  key,
+                  creator_name: r.creator_name,
+                  primary_domain: ev?.primary_domain || r.domain || "Not provided",
+                  is_eligible: false,
+                  badge,
+                  niche_tier_label: ev?.niche_tier ? NICHE_TIER_LABELS[ev.niche_tier] || ev.niche_tier : "Not provided",
+                  relevance_score: isFiniteNumber(ev?.score) ? ev.score : null,
+                  relevant_video_count: relCount,
+                  videos_checked: isFiniteNumber(ev?.videos_checked) ? ev.videos_checked : null,
+                  relevant_video_titles: titles.slice(0, 3),
+                  classification_reason: ev?.classification_reason || ev?.reason || r.reason || "Rejected during eligibility checks.",
+                });
+              }
+
+              if (items.length === 0) return null;
+
+              const authoritativeEligibleCount =
+                plan.agent_insights.campaign_auditor?.final_eligible_count ?? plan.selected_creators.length;
+
+              return (
+                <div className="mt-3 border-t border-slate-100 pt-3">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-slate-800">
+                      Strict Creator Relevance Evidence (Plan v{plan.version})
+                    </p>
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                      Verified eligible in v{plan.version}: {authoritativeEligibleCount}
+                    </span>
+                  </div>
+                  <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                    {items.map((item) => {
+                      const badgeMeta = RELEVANCE_BADGE_META[item.badge];
+                      return (
+                        <div
+                          key={item.key}
+                          className={`rounded-xl border p-2.5 text-[11px] ${
+                            item.is_eligible
+                              ? "border-emerald-200/80 bg-emerald-50/40"
+                              : item.badge === "secondary"
+                                ? "border-sky-200/80 bg-sky-50/40"
+                                : "border-rose-200/70 bg-rose-50/35"
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="font-bold text-slate-900">{item.creator_name}</span>
+                            <div className="flex flex-wrap items-center gap-1">
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badgeMeta.className}`}>
+                                {badgeMeta.label}
+                              </span>
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                  item.is_eligible
+                                    ? "bg-white text-emerald-700 border border-emerald-200"
+                                    : "bg-white text-rose-700 border border-rose-200"
+                                }`}
+                              >
+                                {item.is_eligible ? "Eligible" : "Excluded"}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-slate-600">
+                            <p>
+                              <span className="text-slate-500">Domain:</span>{" "}
+                              <span className="font-medium text-slate-800">{item.primary_domain}</span>
+                            </p>
+                            <p>
+                              <span className="text-slate-500">Niche tier:</span>{" "}
+                              <span className="font-medium text-slate-800">{item.niche_tier_label}</span>
+                            </p>
+                            <p>
+                              <span className="text-slate-500">Relevance score:</span>{" "}
+                              <span className="font-medium text-slate-800">
+                                {item.relevance_score !== null ? item.relevance_score.toFixed(3) : "Not provided"}
+                              </span>
+                            </p>
+                            <p>
+                              <span className="text-slate-500">Relevant videos:</span>{" "}
+                              <span className="font-medium text-slate-800">
+                                {item.relevant_video_count !== null
+                                  ? item.videos_checked !== null
+                                    ? `${item.relevant_video_count}/${item.videos_checked}`
+                                    : `${item.relevant_video_count}`
+                                  : "Not provided"}
+                              </span>
+                            </p>
+                          </div>
+                          <p className="mt-1.5 text-slate-700">
+                            <span className="font-semibold text-slate-800">Reason:</span> {item.classification_reason}
+                          </p>
+                          {item.relevant_video_titles.length > 0 && (
+                            <div className="mt-1.5 rounded-lg bg-white/80 px-2 py-1.5 text-[10px] text-slate-600">
+                              <p className="font-semibold text-slate-700">Supporting video titles:</p>
+                              <ul className="mt-0.5 list-disc space-y-0.5 pl-4">
+                                {item.relevant_video_titles.map((title, idx) => (
+                                  <li key={idx} className="break-words">{title}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
 

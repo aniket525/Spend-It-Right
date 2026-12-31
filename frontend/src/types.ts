@@ -51,6 +51,26 @@ export interface Campaign {
   created_at: string;
 }
 
+export interface NicheEvidence {
+  matched?: boolean;
+  audit_status?: string;
+  niche_tier?: string;
+  primary_domain?: string;
+  is_ev_mobility_niche?: boolean;
+  videos_checked?: number;
+  matching_videos?: number;
+  relevant_video_count?: number;
+  match_ratio?: number;
+  matched_terms?: string[];
+  distinct_signals?: number;
+  strong_phrase_hits?: string[];
+  sample_matching_titles?: string[];
+  relevant_video_titles?: string[];
+  score?: number;
+  classification_reason?: string;
+  reason?: string;
+}
+
 export interface SelectedCreator {
   channel_id: string;
   creator_name: string;
@@ -83,6 +103,10 @@ export interface SelectedCreator {
   };
   utility_per_post: number;
   selection_reason: string;
+  // Strict niche relevance evidence (optional for backwards compatibility)
+  niche_evidence?: NicheEvidence | null;
+  topic_match_types?: string[];
+  topic_match_reason?: string | null;
   // Influencer Intel v1/v2 transparency & reliability fields (optional for backwards compatibility)
   predicted_relative_perf?: number | null;
   model_used?: string | null;
@@ -107,7 +131,14 @@ export interface CampaignPlan {
   remaining_budget: number;
   selected_creators: SelectedCreator[];
   strongest_rejected_candidates: SelectedCreator[];
-  sample_rejected_reasons: { channel_id: string; creator_name: string; reason: string }[];
+  sample_rejected_reasons: {
+    channel_id: string;
+    creator_name: string;
+    domain?: string;
+    stage?: string;
+    reason: string;
+    niche_evidence?: NicheEvidence | null;
+  }[];
   summary_metrics: {
     selected_count: number;
     total_posts: number;

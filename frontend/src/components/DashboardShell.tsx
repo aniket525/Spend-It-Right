@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   BarChart3,
+  Compass,
   CreditCard,
   FileText,
   FolderKanban,
@@ -16,6 +17,7 @@ import { Campaign, CampaignPlan, CheckoutSession, User } from "../types";
 import { AccountSettings } from "./AccountSettings";
 import { CampaignWizard } from "./CampaignWizard";
 import { CheckoutPage } from "./CheckoutPage";
+import { CreatorDiscoveryPanel } from "./CreatorDiscoveryPanel";
 import { SpendingPlanDashboard } from "./SpendingPlanDashboard";
 import { SubscriptionPage } from "./SubscriptionPage";
 
@@ -25,10 +27,32 @@ interface DashboardShellProps {
   onUserUpdate: (u: User) => void;
 }
 
-type NavTab = "overview" | "create" | "edit" | "campaigns" | "creators" | "insights" | "reports" | "subscription" | "checkout" | "settings" | "plan_detail";
+type NavTab = "overview" | "create" | "edit" | "campaigns" | "discovery" | "creators" | "insights" | "reports" | "subscription" | "checkout" | "settings" | "plan_detail";
+
+const SIDEBAR_WIDTH_KEY = "sir_sidebar_width";
+const SIDEBAR_DEFAULT_WIDTH = 256;
+const SIDEBAR_MIN_WIDTH = 180;
+const SIDEBAR_MAX_WIDTH = 380;
+
+const clampSidebarWidth = (w: number): number =>
+  Math.min(SIDEBAR_MAX_WIDTH, Math.max(SIDEBAR_MIN_WIDTH, Math.round(w)));
+
+const loadSavedSidebarWidth = (): number => {
+  try {
+    const raw = window.localStorage.getItem(SIDEBAR_WIDTH_KEY);
+    if (!raw) return SIDEBAR_DEFAULT_WIDTH;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? clampSidebarWidth(parsed) : SIDEBAR_DEFAULT_WIDTH;
+  } catch {
+    return SIDEBAR_DEFAULT_WIDTH;
+  }
+};
 
 export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, onUserUpdate }) => {
   const [tab, setTab] = useState<NavTab>("overview");
+  const [sidebarWidth, setSidebarWidth] = useState<number>(loadSavedSidebarWidth);
+  const [isResizing, setIsResizing] = useState(false);
+  const dragStartRef = useRef<{ x: number; width: number } | null>(null);
   const [dash, setDash] = useState<any>(null);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [creators, setCreators] = useState<any[]>([]);
@@ -115,6 +139,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, 
     { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
     { id: "create", label: "Create Campaign", icon: <PlusCircle className="h-4 w-4" /> },
     { id: "campaigns", label: "My Campaigns", icon: <FolderKanban className="h-4 w-4" /> },
+    { id: "discovery", label: "Creator Discovery", icon: <Compass className="h-4 w-4" /> },
     { id: "creators", label: "Creator Recommendations", icon: <Users className="h-4 w-4" /> },
     { id: "insights", label: "AI Insights", icon: <BarChart3 className="h-4 w-4" /> },
     { id: "reports", label: "Reports", icon: <FileText className="h-4 w-4" /> },
@@ -122,18 +147,88 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, 
     { id: "settings", label: "Settings", icon: <Settings className="h-4 w-4" /> },
   ];
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SIDEBAR_WIDTH_KEY, String(sidebarWidth));
+    } catch {
+      // Ignore storage quota/access errors
+    }
+  }, [sidebarWidth]);
+
+  useEffect(() => {
+    if (!isResizing) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!dragStartRef.current) return;
+      const delta = e.clientX - dragStartRef.current.x;
+      setSidebarWidth(clampSidebarWidth(dragStartRef.current.width + delta));
+    };
+
+    const handleMouseUp = () => {
+      setIsResizing(false);
+      dragStartRef.current = null;
+    };
+
+    const prevUserSelect = document.body.style.userSelect;
+    const prevCursor = document.body.style.cursor;
+    document.body.style.userSelect = "none";
+    document.body.style.cursor = "col-resize";
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+    return () => {
+      document.body.style.userSelect = prevUserSelect;
+      document.body.style.cursor = prevCursor;
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isResizing]);
+
+  const handleResizeStart = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    dragStartRef.current = { x: e.clientX, width: sidebarWidth };
+    setIsResizing(true);
+  };
+
+  const handleResizeKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 32 : 16;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setSidebarWidth((w) => clampSidebarWidth(w - step));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setSidebarWidth((w) => clampSidebarWidth(w + step));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setSidebarWidth(SIDEBAR_MIN_WIDTH);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setSidebarWidth(SIDEBAR_MAX_WIDTH);
+    }
+  };
+
   const totalDatasetCreators = dash?.dataset_overview?.total_creators;
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800">
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-5 lg:flex">
-        <div className="flex items-center gap-2.5 pb-6">
-          <div className="coral-gradient flex h-9 w-9 items-center justify-center rounded-xl text-white"><Sparkles className="h-5 w-5" /></div>
-          <div>
-            <p className="text-sm font-extrabold text-slate-900">SPEND IT RIGHT</p>
-            <p className="text-[11px] text-slate-500">{user.role === "evaluator" ? "IITG Evaluator Demo" : `${user.subscription.plan} (${user.subscription.status})`}</p>
-          </div>
+      <aside
+        style={{ width: `${sidebarWidth}px` }}
+        className="hidden shrink-0 flex-col border-r border-slate-200 bg-white p-5 lg:flex"
+      >
+        <div className="pb-6">
+          <button
+            type="button"
+            onClick={() => setTab("overview")}
+            aria-label="Go to Spend It Right Overview"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl p-1 -m-1 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          >
+            <div className="coral-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"><Sparkles className="h-5 w-5" /></div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-extrabold text-slate-900">SPEND IT RIGHT</p>
+              <p className="truncate text-[11px] text-slate-500">{user.role === "evaluator" ? "IITG Evaluator Demo" : `${user.subscription.plan} (${user.subscription.status})`}</p>
+            </div>
+          </button>
         </div>
         <nav className="flex-1 space-y-1">
           {navItems.map((n) => (
@@ -152,10 +247,36 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, 
         </button>
       </aside>
 
+      {/* Draggable Sidebar Divider (desktop lg+) */}
+      <div
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize sidebar"
+        aria-valuemin={SIDEBAR_MIN_WIDTH}
+        aria-valuemax={SIDEBAR_MAX_WIDTH}
+        aria-valuenow={sidebarWidth}
+        tabIndex={0}
+        title="Drag to resize sidebar (or use Left/Right arrow keys)"
+        onMouseDown={handleResizeStart}
+        onKeyDown={handleResizeKeyDown}
+        className={`hidden w-1.5 shrink-0 cursor-col-resize select-none transition-colors lg:block ${
+          isResizing
+            ? "bg-rose-300/80"
+            : "bg-transparent hover:bg-rose-200/70 focus-visible:bg-rose-300/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/50"
+        }`}
+      />
+
       {/* Main Content */}
-      <main className="flex-1 p-6 lg:p-8">
+      <main className="min-w-0 flex-1 p-6 lg:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 lg:hidden">
-          <span className="font-extrabold text-slate-900">SPEND IT RIGHT</span>
+          <button
+            type="button"
+            onClick={() => setTab("overview")}
+            aria-label="Go to Spend It Right Overview"
+            className="cursor-pointer rounded-lg px-1 py-0.5 font-extrabold text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60"
+          >
+            SPEND IT RIGHT
+          </button>
           <div className="flex flex-wrap gap-2">
             {navItems.slice(0, 5).map((n) => (
               <button key={n.id} onClick={() => setTab(n.id)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold">{n.label}</button>
@@ -264,6 +385,8 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, 
             </div>
           </div>
         )}
+
+        {tab === "discovery" && <CreatorDiscoveryPanel />}
 
         {tab === "creators" && (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
