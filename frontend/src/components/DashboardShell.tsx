@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   BarChart3,
-  Compass,
   CreditCard,
   FileText,
   FolderKanban,
@@ -17,7 +16,6 @@ import { Campaign, CampaignPlan, CheckoutSession, User } from "../types";
 import { AccountSettings } from "./AccountSettings";
 import { CampaignWizard } from "./CampaignWizard";
 import { CheckoutPage } from "./CheckoutPage";
-import { CreatorDiscoveryPanel } from "./CreatorDiscoveryPanel";
 import { SpendingPlanDashboard } from "./SpendingPlanDashboard";
 import { SubscriptionPage } from "./SubscriptionPage";
 
@@ -27,7 +25,7 @@ interface DashboardShellProps {
   onUserUpdate: (u: User) => void;
 }
 
-type NavTab = "overview" | "create" | "edit" | "campaigns" | "discovery" | "creators" | "insights" | "reports" | "subscription" | "checkout" | "settings" | "plan_detail";
+type NavTab = "overview" | "create" | "edit" | "campaigns" | "creators" | "insights" | "reports" | "subscription" | "checkout" | "settings" | "plan_detail";
 
 const SIDEBAR_WIDTH_KEY = "sir_sidebar_width";
 const SIDEBAR_DEFAULT_WIDTH = 256;
@@ -139,7 +137,6 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, 
     { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" /> },
     { id: "create", label: "Create Campaign", icon: <PlusCircle className="h-4 w-4" /> },
     { id: "campaigns", label: "My Campaigns", icon: <FolderKanban className="h-4 w-4" /> },
-    { id: "discovery", label: "Creator Discovery", icon: <Compass className="h-4 w-4" /> },
     { id: "creators", label: "Creator Recommendations", icon: <Users className="h-4 w-4" /> },
     { id: "insights", label: "AI Insights", icon: <BarChart3 className="h-4 w-4" /> },
     { id: "reports", label: "Reports", icon: <FileText className="h-4 w-4" /> },
@@ -385,8 +382,6 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ user, onLogout, 
             </div>
           </div>
         )}
-
-        {tab === "discovery" && <CreatorDiscoveryPanel />}
 
         {tab === "creators" && (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
