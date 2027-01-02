@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -90,7 +90,7 @@ def ensure_registry_hydrated(db: Session) -> int:
     existing_keys = {
         row[0] for row in db.query(DiscoveredCreator.identity_key).all()
     }
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     inserted = 0
     for cid, rec in registry.items():
         if not isinstance(rec, dict):

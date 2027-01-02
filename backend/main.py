@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from sqlalchemy import inspect, text
-from backend.config import EVALUATOR_DEMO_MODE, PAYMENT_MODE
+from backend.config import CORS_ORIGINS, EVALUATOR_DEMO_MODE, PAYMENT_MODE
 from backend.database import Base, engine
 from backend.routers.auth_router import router as auth_router
 from backend.routers.campaigns_router import router as campaigns_router
@@ -16,15 +16,15 @@ Base.metadata.create_all(bind=engine)
 
 
 def _run_compat_migrations():
-    """Safely add new columns to existing SQLite tables without losing records."""
+    """Safely add new columns to existing SQLite or PostgreSQL tables without losing records."""
     insp = inspect(engine)
     migrations = [
-        ("users", "email_verified", "BOOLEAN DEFAULT 0 NOT NULL"),
+        ("users", "email_verified", "BOOLEAN DEFAULT FALSE NOT NULL"),
         ("users", "preferences_json", "TEXT DEFAULT '{}' NOT NULL"),
         ("payments", "base_amount_inr", "FLOAT DEFAULT 0.0 NOT NULL"),
         ("payments", "gst_amount_inr", "FLOAT DEFAULT 0.0 NOT NULL"),
         ("payments", "currency", "VARCHAR(8) DEFAULT 'INR' NOT NULL"),
-        ("campaigns", "needs_recalculation", "BOOLEAN DEFAULT 0 NOT NULL"),
+        ("campaigns", "needs_recalculation", "BOOLEAN DEFAULT FALSE NOT NULL"),
     ]
     with engine.begin() as conn:
         for tbl, col, ddl in migrations:
@@ -43,8 +43,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials="*" not in CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )

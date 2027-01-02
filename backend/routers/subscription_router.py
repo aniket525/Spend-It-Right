@@ -239,6 +239,8 @@ def verify_payment(req: VerifyPaymentRequest, user: User = Depends(get_current_u
 
 @router.post("/webhook")
 async def payment_webhook(request: Request, x_razorpay_signature: str | None = Header(default=None), db: Session = Depends(get_db)):
+    if not RAZORPAY_WEBHOOK_SECRET:
+        raise HTTPException(status_code=503, detail="Webhook secret is not configured.")
     body = await request.body()
     expected = hmac.new(RAZORPAY_WEBHOOK_SECRET.encode("utf-8"), body, hashlib.sha256).hexdigest()
     if not x_razorpay_signature or not hmac.compare_digest(expected, x_razorpay_signature):
