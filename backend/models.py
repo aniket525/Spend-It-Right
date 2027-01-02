@@ -148,3 +148,63 @@ class UsageLog(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     user = relationship("User", back_populates="usage_logs")
+
+
+class DiscoveredCreator(Base):
+    """Persisted registry for existing and externally discovered unseen creators (never auto-promoted to verified)."""
+    __tablename__ = "discovered_creators"
+
+    id = Column(Integer, primary_key=True, index=True)
+    identity_key = Column(String(255), unique=True, index=True, nullable=False)
+    platform = Column(String(32), default="YouTube", nullable=False, index=True)
+    channel_id = Column(String(128), default="", nullable=False, index=True)
+    username = Column(String(160), default="", nullable=False)
+    profile_url = Column(String(512), default="", nullable=False)
+    creator_name = Column(String(200), nullable=False)
+    profile_image_url = Column(String(512), default="", nullable=False)
+    classification = Column(String(24), nullable=False, index=True)  # "existing" | "unseen"
+    validation_status = Column(String(32), nullable=False, index=True)  # "validated" | "incomplete" | "suspicious" | "rejected"
+    discovery_source = Column(String(64), nullable=False)
+    discovery_query = Column(String(255), default="", nullable=False)
+    domain = Column(String(80), default="", nullable=False, index=True)
+    subscribers = Column(Integer, nullable=True)
+    avg_views = Column(Float, nullable=True)
+    median_views = Column(Float, nullable=True)
+    engagement_rate_pct = Column(Float, nullable=True)
+    recent_posts_count = Column(Integer, nullable=True)
+    total_video_count = Column(Integer, nullable=True)
+    last_published_at = Column(String(64), nullable=True)
+    domain_relevance_score = Column(Float, default=0.0, nullable=False)
+    topic_relevance_score = Column(Float, default=0.0, nullable=False)
+    trust_status = Column(String(32), default="unverified", nullable=False)
+    trust_score = Column(Float, nullable=True)
+    prediction_confidence = Column(String(32), default="insufficient_data", nullable=False)
+    predicted_views = Column(Float, nullable=True)
+    prediction_note = Column(Text, default="", nullable=False)
+    estimated_cost_inr = Column(Float, nullable=True)
+    unified_rank_score = Column(Float, default=0.0, nullable=False)
+    recommendation_explanation = Column(Text, default="", nullable=False)
+    flags_json = Column(Text, default="[]", nullable=False)
+    data_breakdown_json = Column(Text, default="{}", nullable=False)
+    discovered_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class DiscoverySession(Base):
+    """Audit log and cache record for campaign-aware discovery sessions."""
+    __tablename__ = "discovery_sessions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    query_hash = Column(String(64), index=True, nullable=False)
+    campaign_name = Column(String(200), default="", nullable=False)
+    domain = Column(String(80), default="", nullable=False)
+    queries_json = Column(Text, default="[]", nullable=False)
+    provider = Column(String(64), nullable=False)
+    status = Column(String(32), default="ok", nullable=False)  # ok | degraded | error
+    error_message = Column(Text, default="", nullable=False)
+    existing_count = Column(Integer, default=0, nullable=False)
+    unseen_count = Column(Integer, default=0, nullable=False)
+    validated_count = Column(Integer, default=0, nullable=False)
+    incomplete_count = Column(Integer, default=0, nullable=False)
+    rejected_count = Column(Integer, default=0, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)

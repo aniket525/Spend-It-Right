@@ -56,6 +56,7 @@ class PlannerAgent:
         use_trend_scout: bool = True,
         use_campaign_auditor: bool = True,
         max_creators: int | None = None,
+        exact_creators: int | None = None,
         max_posts_per_creator: int | None = None,
         min_trust_score: float | None = None,
     ) -> dict:
@@ -82,10 +83,17 @@ class PlannerAgent:
         else:
             effective_max_posts = max_posts_per_creator
 
-        if max_creators is not None:
+        if exact_creators is not None:
+            if isinstance(exact_creators, bool) or not isinstance(exact_creators, int) or exact_creators < min_creators_cfg:
+                raise ValueError(f"Invalid exact_creators: {exact_creators!r} must be an integer >= {min_creators_cfg}.")
+            min_creators_cfg = exact_creators
+            effective_max_creators = exact_creators
+        elif max_creators is not None:
             if isinstance(max_creators, bool) or not isinstance(max_creators, int) or max_creators < min_creators_cfg:
                 raise ValueError(f"Invalid max_creators: {max_creators!r} must be an integer >= min_creators ({min_creators_cfg}).")
-        effective_max_creators = max_creators
+            effective_max_creators = max_creators
+        else:
+            effective_max_creators = None
 
         if min_trust_score is not None:
             if isinstance(min_trust_score, bool):

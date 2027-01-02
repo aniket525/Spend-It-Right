@@ -25,6 +25,8 @@ DEFAULT_PREDICTION_DATE = os.getenv("DEFAULT_PREDICTION_DATE", "2026-10-01T00:00
 INFLUENCER_INTEL_V2_ENABLED = os.getenv("INFLUENCER_INTEL_V2_ENABLED", "false").lower() == "true"
 CAMPAIGN_AUDITOR_P2_ENABLED = os.getenv("CAMPAIGN_AUDITOR_P2_ENABLED", "false").lower() == "true"
 TREND_SCOUT_P2_ENABLED = os.getenv("TREND_SCOUT_P2_ENABLED", "false").lower() == "true"
+UNSEEN_DISCOVERY_ENABLED = os.getenv("UNSEEN_DISCOVERY_ENABLED", "false").lower() == "true"
+MIN_CREATOR_SUBSCRIBERS = int(os.getenv("MIN_CREATOR_SUBSCRIBERS", "4000"))
 LLM_PROVIDER_DEFAULT = os.getenv("LLM_PROVIDER", "gemini" if os.getenv("GEMINI_API_KEY") else "mock")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
 GST_RATE = float(os.getenv("GST_RATE", "0.18"))

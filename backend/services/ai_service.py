@@ -232,6 +232,7 @@ class AIServiceManager:
             "avoid": campaign_dict.get("avoid", []),
             "additional_requirements": {
                 "max_creators": campaign_dict.get("max_creators"),
+                "exact_creators": int(campaign_dict["max_creators"]) if campaign_dict.get("max_creators") is not None else None,
                 "max_posts_per_creator": campaign_dict.get("max_posts_per_creator", 3),
                 "min_trust_score": campaign_dict.get("min_trust_score"),
             },
@@ -239,6 +240,42 @@ class AIServiceManager:
         t_p0 = time.perf_counter()
         plan = toolkit.generate_campaign_plan(brief, prediction_date=DEFAULT_PREDICTION_DATE)
         planner_ms = round((time.perf_counter() - t_p0) * 1000.0, 2)
+
+        # Attach authoritative campaign-context fingerprint & creator availability recommendation
+        from scripts.planner.availability_recommendation import (
+            build_creator_availability_recommendation,
+            compute_campaign_context_fingerprint,
+        )
+        sm = plan.setdefault("summary_metrics", {})
+        sm["campaign_context_fingerprint"] = compute_campaign_context_fingerprint(campaign_dict)
+        sm["campaign_id"] = campaign_dict.get("id")
+        elig_cnt = int(
+            plan.get("eligible_candidates_count")
+            if plan.get("eligible_candidates_count") is not None
+            else (sm.get("eligible_candidates_count") if sm.get("eligible_candidates_count") is not None else len(plan.get("selected_creators", [])))
+        )
+        rej_attr = sm.get("rejection_attribution") or {}
+        top_excl = []
+        for lbl, key in [
+            ("recency/coverage cutoff", "recency_rejected_count"),
+            ("insufficient history", "history_rejected_count"),
+            ("topic/niche mismatch", "topic_rejected_count"),
+            ("auditor/trust check", "auditor_rejected_count"),
+        ]:
+            v_cnt = rej_attr.get(key)
+            if v_cnt:
+                top_excl.append(f"{v_cnt} excluded for {lbl}")
+        total_eval = int(len(toolkit.creators_df)) if hasattr(toolkit, "creators_df") else elig_cnt
+        rel_cnt = max(elig_cnt, total_eval - int(rej_attr.get("topic_rejected_count") or 0))
+        sm["creator_availability_recommendation"] = build_creator_availability_recommendation(
+            requested_creators=campaign_dict.get("max_creators"),
+            eligible_count=elig_cnt,
+            total_evaluated=total_eval,
+            relevant_count=rel_cnt,
+            selected_count=len(plan.get("selected_creators", [])),
+            top_exclusion_reasons=top_excl,
+        )
+        sm["authoritative_eligible_count"] = elig_cnt
 
         # Attach individual creator pricing estimates alongside untouched official challenge rate card
         plan["selected_creators"] = [self.attach_pricing_to_creator(c) for c in plan.get("selected_creators", [])]
@@ -363,6 +400,7 @@ class AIServiceManager:
             "avoid": campaign_dict.get("avoid", []),
             "additional_requirements": {
                 "max_creators": campaign_dict.get("max_creators"),
+                "exact_creators": int(campaign_dict["max_creators"]) if campaign_dict.get("max_creators") is not None else None,
                 "max_posts_per_creator": campaign_dict.get("max_posts_per_creator", 3),
                 "min_trust_score": campaign_dict.get("min_trust_score"),
             },

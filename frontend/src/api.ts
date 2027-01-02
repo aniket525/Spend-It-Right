@@ -119,6 +119,8 @@ export const api = {
   getPlanVersion: (id: number, version: number) => apiFetch<any>(`/api/campaigns/${id}/plan?version=${version}`),
   generatePlan: (id: number, provider?: string) =>
     apiFetch<any>(`/api/campaigns/${id}/generate-plan`, { method: "POST", body: JSON.stringify({ provider: provider || null }) }),
+  acceptRecommendedCreators: (id: number) =>
+    apiFetch<any>(`/api/campaigns/${id}/accept-recommended-creators`, { method: "POST" }),
   followUp: (id: number, message: string, provider?: string) =>
     apiFetch<any>(`/api/campaigns/${id}/follow-up`, { method: "POST", body: JSON.stringify({ message, provider: provider || null }) }),
   approvePlan: (id: number) => apiFetch<any>(`/api/campaigns/${id}/approve`, { method: "POST" }),
@@ -132,4 +134,32 @@ export const api = {
     apiFetch<any>(`/api/subscription/fail-payment?status_label=${statusLabel}`, { method: "POST", body: JSON.stringify({ transaction_id }) }),
   verifyPayment: (body: any) => apiFetch<any>("/api/subscription/verify-payment", { method: "POST", body: JSON.stringify(body) }),
   cancelSubscription: () => apiFetch<any>("/api/subscription/cancel", { method: "POST" }),
+  discoverCreators: (body: {
+    campaign_name?: string;
+    domain: string;
+    subdomain?: string;
+    topics: string[];
+    avoid?: string[];
+    target_location?: string;
+    include_external?: boolean;
+    refresh?: boolean;
+    persist?: boolean;
+    min_relevance?: number;
+  }) => apiFetch<any>("/api/discovery/search", { method: "POST", body: JSON.stringify(body) }),
+  listDiscoveredCreators: (params: Record<string, string | number> = {}) => {
+    const q = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== "" && v !== "All") q.set(k, String(v));
+    });
+    return apiFetch<any>(`/api/discovery/creators?${q.toString()}`);
+  },
+  discoveryBudgetPlan: (body: {
+    domain: string;
+    topics: string[];
+    budget_inr: number;
+    min_creators?: number;
+    target_posts?: number;
+    max_posts_per_creator?: number;
+    include_external?: boolean;
+  }) => apiFetch<any>("/api/discovery/budget-plan", { method: "POST", body: JSON.stringify(body) }),
 };

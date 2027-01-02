@@ -23,31 +23,52 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
 }) => {
   const isEdit = Boolean(editingCampaign);
   const [step, setStep] = useState(1);
-  const [campaignName, setCampaignName] = useState("Budget Gaming Headset Launch");
-  const [brandDesc, setBrandDesc] = useState("Wireless low-latency gaming headset for Indian PC & mobile gamers.");
+  const [campaignName, setCampaignName] = useState("");
+  const [brandDesc, setBrandDesc] = useState("");
   const [objective, setObjective] = useState("Brand Awareness");
   const [customObjective, setCustomObjective] = useState("");
-  const [domain, setDomain] = useState("Gaming");
-  const [description, setDescription] = useState("Promote product launch with authentic creator reviews.");
+  const [domain, setDomain] = useState("Technology");
+  const [nicheFocus, setNicheFocus] = useState("");
+  const [description, setDescription] = useState("");
   const [ageGroup, setAgeGroup] = useState("18-34");
   const [location, setLocation] = useState("India");
-  const [audienceDesc, setAudienceDesc] = useState("Tech-savvy Indian YouTube viewers interested in gaming and gadgets.");
-  const [topicsText, setTopicsText] = useState("gaming, technology, review");
-  const [avoidText, setAvoidText] = useState("gambling");
+  const [audienceDesc, setAudienceDesc] = useState("");
+  const [topicsText, setTopicsText] = useState("");
+  const [avoidText, setAvoidText] = useState("");
   const [budgetInr, setBudgetInr] = useState(1000000);
-  const [letAiDecideCreators, setLetAiDecideCreators] = useState(true);
   const [maxCreators, setMaxCreators] = useState<number>(8);
   const [maxPosts, setMaxPosts] = useState<number>(3);
   const [durationDays, setDurationDays] = useState<number>(28);
+
+  const maxAllowedCreators = Math.max(4, Math.min(50, totalDatasetCreators && totalDatasetCreators >= 4 ? totalDatasetCreators : 50));
 
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
 
-  // Restore ALL existing fields when editing an existing campaign
+  // Restore ALL existing fields when editing, OR cleanly reset ALL fields for a brand-new campaign
   useEffect(() => {
-    if (!editingCampaign) return;
     setStep(1);
+    setError(null);
+    if (!editingCampaign) {
+      setCampaignName("");
+      setBrandDesc("");
+      setObjective("Brand Awareness");
+      setCustomObjective("");
+      setDomain("Technology");
+      setNicheFocus("");
+      setDescription("");
+      setAgeGroup("18-34");
+      setLocation("India");
+      setAudienceDesc("");
+      setTopicsText("");
+      setAvoidText("");
+      setBudgetInr(1000000);
+      setMaxCreators(8);
+      setMaxPosts(3);
+      setDurationDays(28);
+      return;
+    }
     setCampaignName(editingCampaign.campaign_name);
     setBrandDesc(editingCampaign.brand_description || "");
     if (OBJECTIVES.slice(0, 4).includes(editingCampaign.objective)) {
@@ -58,6 +79,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
       setCustomObjective(editingCampaign.objective);
     }
     setDomain(editingCampaign.domain);
+    setNicheFocus("");
     setDescription(editingCampaign.description || "");
     setAgeGroup(editingCampaign.target_age_group || "18-34");
     setLocation(editingCampaign.target_location || "India");
@@ -65,7 +87,6 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
     setTopicsText((editingCampaign.topics || []).join(", "));
     setAvoidText((editingCampaign.avoid || []).join(", "));
     setBudgetInr(editingCampaign.budget_inr);
-    setLetAiDecideCreators(editingCampaign.max_creators === null);
     setMaxCreators(editingCampaign.max_creators ?? 8);
     setMaxPosts(editingCampaign.max_posts_per_creator ?? 3);
     setDurationDays(editingCampaign.duration_days ?? 28);
@@ -73,13 +94,18 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
 
   const handleDomainChange = (newDom: string) => {
     setDomain(newDom);
-    if (!isEdit && newDom === "Fashion") {
-      setTopicsText("fashion, style, outfit, beauty, lifestyle");
+    if (!isEdit) {
+      setNicheFocus("");
+      setTopicsText(newDom === "Fashion" ? "fashion, style, outfit, beauty, lifestyle" : "");
     }
   };
 
   const resolvedObjective = objective === "Other" ? customObjective.trim() || "Custom Objective" : objective;
-  const topics = topicsText.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const nicheTerms = nicheFocus.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const topics = Array.from(new Set([
+    ...nicheTerms,
+    ...topicsText.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
+  ]));
   const avoid = avoidText.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 
   const buildPayload = () => ({
@@ -94,7 +120,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
     topics: topics.length ? topics : [domain.toLowerCase()],
     avoid,
     budget_inr: Number(budgetInr),
-    max_creators: letAiDecideCreators ? null : Number(maxCreators),
+    max_creators: Number(maxCreators),
     max_posts_per_creator: Number(maxPosts),
     duration_days: Number(durationDays),
     platform: "YouTube",
@@ -148,7 +174,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             {isEdit ? `Edit Campaign #${editingCampaign?.id}` : "Create AI Campaign Plan"}
           </h2>
           <p className="text-xs text-slate-500">
-            Step {step} of 5 • {isEdit ? "Updates existing campaign & preserves prior plan versions" : `Evaluates all eligible creators (${totalDatasetCreators ?? "verified"} in dataset)`}
+            Step {step} of 5 • {isEdit ? "Updates existing campaign & preserves prior plan versions" : "Configure your campaign brief, target audience, budget, and creator count"}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -201,6 +227,16 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             </div>
           </div>
           <div>
+            <label className="block text-xs font-semibold text-slate-700">Specific Niche / Industry Focus (Optional)</label>
+            <input
+              value={nicheFocus}
+              onChange={(e) => setNicheFocus(e.target.value)}
+              placeholder={domain === "Technology" ? "e.g., Electric mobility, AI automation, Smartphones, Robotics, Gaming hardware" : "e.g., specific product, industry, or sub-niche"}
+              className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
+            />
+            <p className="mt-1 text-[11px] text-slate-500">Niche focus is preserved independently so the broad primary domain does not override your actual product category.</p>
+          </div>
+          <div>
             <label className="block text-xs font-semibold text-slate-700">Campaign Description</label>
             <textarea rows={2} value={description} onChange={(e) => setDescription(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
           </div>
@@ -246,7 +282,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700">Platform</label>
-              <input disabled value={`YouTube (${totalDatasetCreators ?? "Verified"} Creators Dataset)`} className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600" />
+              <input disabled value="YouTube" className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600" />
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -260,15 +296,26 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <label className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-              <input type="checkbox" checked={letAiDecideCreators} onChange={(e) => setLetAiDecideCreators(e.target.checked)} className="rounded" />
-              Let AI decide optimal number of creators (≥ 4 creators enforced by MILP)
+            <label htmlFor="num-creators-input" className="block text-sm font-semibold text-slate-800">
+              Number of Creators (Required)
             </label>
-            {!letAiDecideCreators && (
-              <div className="mt-3">
-                <label className="block text-xs font-semibold text-slate-700">Maximum Creators</label>
-                <input type="number" min={4} max={50} value={maxCreators} onChange={(e) => setMaxCreators(Number(e.target.value))} className="mt-1 w-40 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-              </div>
+            <p className="mt-0.5 text-[11px] text-slate-500">
+              Specify the exact number of creators to include (minimum 4, maximum {maxAllowedCreators} eligible creators available). Enforced by MILP optimiser.
+            </p>
+            <input
+              id="num-creators-input"
+              type="number"
+              required
+              min={4}
+              max={maxAllowedCreators}
+              value={Number.isFinite(maxCreators) ? maxCreators : ""}
+              onChange={(e) => setMaxCreators(Number(e.target.value))}
+              className="mt-2 w-40 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            />
+            {(!Number.isInteger(maxCreators) || maxCreators < 4 || maxCreators > maxAllowedCreators) && (
+              <p className="mt-1.5 text-xs font-medium text-rose-600">
+                Please enter a whole number between 4 and {maxAllowedCreators}.
+              </p>
             )}
           </div>
         </div>
@@ -283,7 +330,7 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
             <div><span className="text-xs text-slate-500">Domain & Topics</span><p className="font-semibold">{domain} ({topics.join(", ")})</p></div>
             <div><span className="text-xs text-slate-500">Budget</span><p className="font-semibold">₹{Number(budgetInr).toLocaleString("en-IN")}</p></div>
             <div><span className="text-xs text-slate-500">Avoid Terms</span><p className="font-semibold">{avoid.join(", ") || "None"}</p></div>
-            <div><span className="text-xs text-slate-500">Platform & Duration</span><p className="font-semibold">YouTube • {durationDays} days • ≤{maxPosts} posts/creator</p></div>
+            <div><span className="text-xs text-slate-500">Platform & Duration</span><p className="font-semibold">YouTube • {maxCreators} creators • {durationDays} days • ≤{maxPosts} posts/creator</p></div>
           </div>
         </div>
       )}
@@ -326,7 +373,22 @@ export const CampaignWizard: React.FC<CampaignWizardProps> = ({
         </button>
         {step < 5 && (
           <button
-            onClick={() => setStep((s) => Math.min(5, s + 1))}
+            onClick={() => {
+              if (step === 1 && !campaignName.trim()) {
+                setError("Campaign Name is required.");
+                return;
+              }
+              if (step === 2 && topics.length === 0) {
+                setError("Please enter at least one relevant topic or specific niche focus.");
+                return;
+              }
+              if (step === 3 && (!Number.isInteger(maxCreators) || maxCreators < 4 || maxCreators > maxAllowedCreators)) {
+                setError(`Number of Creators is required and must be a whole number between 4 and ${maxAllowedCreators}.`);
+                return;
+              }
+              setError(null);
+              setStep((s) => Math.min(5, s + 1));
+            }}
             className="coral-gradient inline-flex items-center gap-1.5 rounded-xl px-5 py-2 text-sm font-semibold text-white"
           >
             Next <ArrowRight className="h-4 w-4" />

@@ -9,6 +9,7 @@ from backend.config import EVALUATOR_DEMO_MODE, PAYMENT_MODE
 from backend.database import Base, engine
 from backend.routers.auth_router import router as auth_router
 from backend.routers.campaigns_router import router as campaigns_router
+from backend.routers.discovery_router import router as discovery_router
 from backend.routers.subscription_router import router as subscription_router
 
 Base.metadata.create_all(bind=engine)
@@ -77,4 +78,5 @@ def health():
 
 app.include_router(auth_router)
 app.include_router(campaigns_router)
+app.include_router(discovery_router)
 app.include_router(subscription_router)

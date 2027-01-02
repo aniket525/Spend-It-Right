@@ -326,6 +326,74 @@ def generate_plan(
     return {"campaign": _serialize_campaign(c), "plan": _serialize_plan(cp), "integrity": out["integrity"]}
 
 
+@router.post("/campaigns/{campaign_id}/accept-recommended-creators")
+def accept_recommended_creators(
+    campaign_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Accept the recommended eligible creator count while preserving original request in history."""
+    sub = ensure_ai_access(user, db)
+    c = _get_owned_campaign(campaign_id, user, db)
+    if not c.plans:
+        raise HTTPException(status_code=400, detail="Generate a campaign plan first before accepting a creator recommendation.")
+    latest = c.plans[-1]
+    sm = json.loads(latest.summary_metrics_json or "{}")
+    rec = sm.get("creator_availability_recommendation") or {}
+    recommended = int(rec.get("recommended_creators") or 0)
+    if recommended < 4:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Cannot accept recommended count of {recommended} (minimum 4 eligible creators required; please revise targeting).",
+        )
+    original_requested = c.max_creators
+    c.max_creators = recommended
+    db.add(ConversationMessage(
+        campaign_id=c.id,
+        role="system",
+        content=(
+            f"User accepted recommended creator count: {recommended} "
+            f"(original requested count preserved: {original_requested}). Re-running MILP optimiser."
+        ),
+    ))
+    c_dict = _serialize_campaign(c)
+    out = ai_service.generate_plan_for_campaign(c_dict)
+    plan = out["plan"]
+    next_ver = latest.version + 1
+    cp = CampaignPlan(
+        campaign_id=c.id,
+        version=next_ver,
+        feasible=bool(plan["feasible"]),
+        status_reason=str(plan.get("status_reason", "")),
+        prediction_date=str(plan["prediction_date"]),
+        total_budget=float(plan["total_budget"]),
+        total_expenditure=float(plan["total_expenditure"]),
+        remaining_budget=float(plan["remaining_budget"]),
+        selected_creators_json=json.dumps(plan.get("selected_creators", [])),
+        strongest_rejected_json=json.dumps(plan.get("strongest_rejected_candidates", [])),
+        sample_rejected_json=json.dumps(plan.get("sample_rejected_reasons", [])),
+        summary_metrics_json=json.dumps(plan.get("summary_metrics", {})),
+        agent_insights_json=json.dumps(out["agent_insights"]),
+        explanation=out["explanation"],
+        approval_status="pending_approval",
+        timings_json=json.dumps(out["timings"]),
+        llm_usage_json=json.dumps(out["llm_usage"]),
+    )
+    db.add(cp)
+    c.status = "planned"
+    c.needs_recalculation = False
+    sub.ai_ops_used += 1
+    db.commit()
+    db.refresh(cp)
+    return {
+        "campaign": _serialize_campaign(c),
+        "plan": _serialize_plan(cp),
+        "original_requested_creators": original_requested,
+        "accepted_recommended_creators": recommended,
+        "integrity": out["integrity"],
+    }
+
+
 @router.get("/campaigns/{campaign_id}/plan")
 def get_plan(campaign_id: int, version: int | None = Query(default=None), user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     c = _get_owned_campaign(campaign_id, user, db)

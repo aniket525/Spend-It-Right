@@ -13,6 +13,8 @@ COPY scripts /app/scripts
 COPY models /app/models
 COPY data/master_creators.csv /app/data/master_creators.csv
 COPY data/processed/processed_videos.csv /app/data/processed/processed_videos.csv
+COPY data/discovery/unseen_creators_registry.json /app/data/discovery/unseen_creators_registry.json
+COPY data/discovery/domain_placements.json /app/data/discovery/domain_placements.json
 
 RUN mkdir -p /app/database
 

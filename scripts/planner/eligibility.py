@@ -241,7 +241,34 @@ def filter_eligible_creators(
         match_res = match_brief_topics(brief_topics, dom, all_text)
         avoid_hit = any(_word_match(a, all_text) for a in avoid_terms)
 
-        if not match_res["matched"]:
+        # Strict niche gate BEFORE MILP for EV / Automotive Mobility campaigns:
+        # Generic Technology/Gadgets/Innovation labels CANNOT bypass EV niche verification!
+        raw_ev_check = " ".join(brief_topics).lower()
+        niche_ev = None
+        if any(x in raw_ev_check for x in ("electric mobility", "electric vehicle", "electric scooter", "automotive", "e-mobility")):
+            from scripts.planner.domain_taxonomy import score_campaign_niche_relevance
+            c_sorted = c_vids.sort_values("published_dt", ascending=False).head(15)
+            ev_ok, niche_ev = score_campaign_niche_relevance(
+                {
+                    "creator_name": cname,
+                    "domain": dom,
+                    "recent_titles": c_sorted["title"].fillna("").astype(str).tolist(),
+                    "recent_descriptions": c_sorted.get("description", pd.Series([""] * len(c_sorted))).fillna("").astype(str).tolist(),
+                },
+                campaign_domain=str(campaign_brief.get("domain") or dom),
+                niche_text="Automotive & Electric Mobility",
+                topics=brief_topics,
+            )
+            if not ev_ok:
+                rejected.append({
+                    "channel_id": cid,
+                    "creator_name": cname,
+                    "stage": "topic",
+                    "reason": niche_ev.get("classification_reason", niche_ev.get("reason", "Failed strict EV/automotive niche relevance check.")),
+                })
+                continue
+
+        if not match_res["matched"] and niche_ev is None:
             rejected.append({
                 "channel_id": cid,
                 "creator_name": cname,
@@ -262,7 +289,9 @@ def filter_eligible_creators(
         rec["posts_prev_28d"] = n_prev_28d
         rec["eligible_history_count"] = n_elig_hist
         rec["topic_match_types"] = match_res["match_types"]
-        rec["topic_match_reason"] = match_res["match_reason"]
+        rec["topic_match_reason"] = niche_ev["classification_reason"] if niche_ev else match_res["match_reason"]
+        if niche_ev:
+            rec["niche_evidence"] = niche_ev
         eligible_rows.append(rec)
 
     return pd.DataFrame(eligible_rows), rejected

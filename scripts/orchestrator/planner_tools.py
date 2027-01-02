@@ -55,6 +55,7 @@ class PlannerToolkit:
             c_df = c_df[~c_df["creator_name"].str.lower().apply(lambda n: any(ex in n for ex in excluded))].copy()
 
         max_creators = add_req.get("max_creators")
+        exact_creators = add_req.get("exact_creators")
         max_posts = add_req.get("max_posts_per_creator")
         min_trust = add_req.get("min_trust_score")
 
@@ -78,6 +79,7 @@ class PlannerToolkit:
             use_trend_scout=use_trend_scout,
             use_campaign_auditor=use_campaign_auditor,
             max_creators=max_creators,
+            exact_creators=exact_creators,
             max_posts_per_creator=max_posts,
             min_trust_score=min_trust,
         )
